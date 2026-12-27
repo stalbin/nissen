@@ -9,14 +9,18 @@ struct ContentView: View {
     }
 }
 
+/// Skärmbilder till App Store: appen startas med `-demo <läge>` (map, close, aerial, hunt, guide).
+/// Startargumentet hamnar i UserDefaults och används bara av arbetsflödet för skärmbilder.
+private let demo = UserDefaults.standard.string(forKey: "demo")
+
 struct NissenView: View {
     @ObservedObject var store: Store
     @StateObject private var locator = LocationProvider()
     @State private var streetCamera: CLLocationCoordinate2D?
     @State private var streetOpen = false
     @State private var chase: Chase?
-    @State private var closeUp = false
-    @State private var aerial = false
+    @State private var closeUp = demo == "close"
+    @State private var aerial = demo == "aerial"
     // Nissedockan: föräldern märker ut var den är gömd, barnen letar med varmt och kallt
     @State private var doll: CLLocationCoordinate2D? = DollHunt.spot.map { CLLocationCoordinate2D(latitude: $0.0, longitude: $0.1) }
     @State private var parentMode = false
@@ -28,7 +32,7 @@ struct NissenView: View {
     @State private var editing = Settings.plot == nil
     @State private var showTrail = Settings.showTrail
     @State private var showAbout = false
-    @State private var showGuide = false
+    @State private var showGuide = demo == "guide"
     @State private var showSettings = false
     // Första gången: välkomstrutan och sedan introduktionen
     @State private var showWelcome = !Settings.welcomed
@@ -115,6 +119,10 @@ struct NissenView: View {
         }
         .onAppear {
             if let p = plot { focus(p, animated: false) } else if !showWelcome { locator.request() }
+            // Skärmbild av Nära nissen: börja nära honom
+            if closeUp, let p = plot {
+                camera = .camera(MapCamera(centerCoordinate: p.coordinate(nissePosition(Date()) ?? NisseWalk.Spot(x: 0, y: 0)), distance: closeUpDistance))
+            }
             locator.startLive()
         }
         // Telefonens position följs bara medan appen syns

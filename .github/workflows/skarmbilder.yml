@@ -1,0 +1,89 @@
+# Tar skärmbilder av iPhone-appen till App Store i simulatorn på en Mac hos GitHub (6,9-tumsskärm).
+# Startas för hand: Actions → Skärmbilder → Run workflow. Bilderna laddas upp som artefakten "skarmbilder".
+# Tomten är en plats på Skansen i Stockholm, inte någons hem.
+name: Skärmbilder
+
+on:
+  workflow_dispatch:
+    inputs:
+      sprak:
+        description: "Språk (mellanslag emellan)"
+        default: "sv en"
+
+jobs:
+  bilder:
+    runs-on: macos-15
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ios
+    env:
+      LAT: "59.32690"
+      LON: "18.10390"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Välj nyaste Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -E '/Xcode_[0-9]+(\.[0-9]+)*\.app$' | sort -V | tail -1)
+          if [ -n "$X" ]; then sudo xcode-select -s "$X/Contents/Developer"; fi
+          xcodebuild -version
+
+      - name: Bygg för simulatorn
+        env:
+          MAPS_API_KEY: ${{ secrets.MAPS_API_KEY }}
+        run: |
+          set -o pipefail
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild build -project Nissen.xcodeproj -scheme Nissen -configuration Debug \
+            -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath build \
+            MAPS_API_KEY="$MAPS_API_KEY" CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|\*\*" || exit 1
+
+      - name: Välj ett frö där nissen går omkring
+        run: |
+          mkdir -p /tmp/fro && cp ../tools/valj-fro.swift /tmp/fro/main.swift
+          swiftc -O Nissen/NisseWalk.swift /tmp/fro/main.swift -o /tmp/fro/valj
+          echo "SEED=$(/tmp/fro/valj)" >> "$GITHUB_ENV"
+
+      - name: Starta simulatorn
+        run: |
+          xcrun simctl list devices available | grep -E "iPhone [0-9]+ Pro Max" || true
+          DEV=$(xcrun simctl list devices available | grep -E "iPhone [0-9]+ Pro Max \(" | tail -1 | grep -oE '[0-9A-F]{8}-[0-9A-F-]{27}')
+          [ -n "$DEV" ] || { echo "Ingen iPhone Pro Max i simulatorn"; exit 1; }
+          echo "DEV=$DEV" >> "$GITHUB_ENV"
+          xcrun simctl boot "$DEV"
+          xcrun simctl bootstatus "$DEV" -b
+          xcrun simctl status_bar "$DEV" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+          xcrun simctl install "$DEV" build/Build/Products/Debug-iphonesimulator/Nissen.app
+          xcrun simctl privacy "$DEV" grant location app.nissen
+
+      - name: Ta bilderna
+        run: |
+          mkdir -p ../skarmbilder
+          # Telefonen i tomtens kant, dockan 8 meter därifrån (varmt)
+          PHONE="$(python3 -c "print(f'{$LAT+0.00018:.6f},{$LON-0.00012:.6f}')")"
+          DLAT=$(python3 -c "print(f'{$LAT+0.00011:.6f}')"); DLON=$(python3 -c "print(f'{$LON-0.00009:.6f}')")
+          xcrun simctl location "$DEV" set "$PHONE"
+          n=0
+          for L in ${{ inputs.sprak }}; do
+            i=0
+            for S in map close aerial hunt guide; do
+              i=$((i+1))
+              xcrun simctl terminate "$DEV" app.nissen 2>/dev/null || true
+              EXTRA=""
+              [ "$S" = hunt ] && EXTRA="-docka.lat $DLAT -docka.lon $DLON"
+              xcrun simctl launch "$DEV" app.nissen -demo "$S" -lat "$LAT" -lon "$LON" -radius 30 \
+                -seed "$SEED" -welcomed YES -lang "$L" $EXTRA
+              sleep 15
+              xcrun simctl io "$DEV" screenshot "../skarmbilder/$L-$i-$S.png"
+              n=$((n+1))
+            done
+          done
+          ls -l ../skarmbilder
+          sips -g pixelWidth -g pixelHeight ../skarmbilder/*.png | head -6
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skarmbilder
+          path: skarmbilder/*.png
