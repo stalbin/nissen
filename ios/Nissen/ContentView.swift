@@ -20,7 +20,7 @@ struct NissenView: View {
     @State private var streetOpen = false
     @State private var chase: Chase?
     @State private var closeUp = demo == "close"
-    @State private var aerial = demo == "aerial"
+    @State private var aerial = demo == "aerial" || demo == "close"
     // Nissedockan: föräldern märker ut var den är gömd, barnen letar med varmt och kallt
     @State private var doll: CLLocationCoordinate2D? = DollHunt.spot.map { CLLocationCoordinate2D(latitude: $0.0, longitude: $0.1) }
     @State private var parentMode = false
@@ -398,7 +398,10 @@ struct NissenView: View {
                 .toggleStyle(.button).buttonStyle(.bordered)
             }
         }
+        .padding(.horizontal, 8).padding(.vertical, 6)
         }
+        // Egen bakgrund så att knapparna syns även på flygbilden
+        .background(.regularMaterial, in: Capsule())
         }
         .tint(Color(red: 0.70, green: 0.13, blue: 0.17))
     }

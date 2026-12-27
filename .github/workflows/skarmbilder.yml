@@ -75,7 +75,8 @@ jobs:
               [ "$S" = hunt ] && EXTRA="-docka.lat $DLAT -docka.lon $DLON"
               xcrun simctl launch "$DEV" app.nissen -demo "$S" -lat "$LAT" -lon "$LON" -radius 30 \
                 -seed "$SEED" -welcomed YES -lang "$L" $EXTRA
-              sleep 15
+              # Första bilden per språk får vänta längre, så att kartan hinner laddas
+              if [ "$i" = 1 ]; then sleep 35; else sleep 18; fi
               xcrun simctl io "$DEV" screenshot "../skarmbilder/$L-$i-$S.png"
               n=$((n+1))
             done

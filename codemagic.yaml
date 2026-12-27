@@ -66,7 +66,8 @@ workflows:
               [ "$S" = hunt ] && EXTRA="-docka.lat 59.327010 -docka.lon 18.103810"
               xcrun simctl launch "$SIM" app.nissen -demo "$S" -lat "$LAT" -lon "$LON" -radius 30 \
                 -seed "$SEED" -welcomed YES -lang "$L" $EXTRA
-              sleep 15
+              # Första bilden per språk får vänta längre, så att kartan hinner laddas
+              if [ "$i" = 1 ]; then sleep 35; else sleep 18; fi
               xcrun simctl io "$SIM" screenshot "screenshots/$L-$i-$S.png"
             done
           done
