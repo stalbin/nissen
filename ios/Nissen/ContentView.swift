@@ -305,13 +305,23 @@ struct NissenView: View {
             else { StreetView.countOne(); streetOpen = true }
         } label: {
             HStack {
-                Text("sv_button").font(.headline)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("sv_button").font(.headline)
+                    if left > 0 { Text(String(format: String(localized: "sv_left"), left)).font(.footnote) }
+                }
                 Spacer()
-                if left > 0 { Text(String(format: String(localized: "sv_left"), left)).font(.footnote) }
+                // Tydlig knapp till höger
+                Text(String(localized: "sv_look") + " ›").font(.headline)
+                    .foregroundStyle(Color(red: 0.70, green: 0.13, blue: 0.17))
+                    .padding(.horizontal, 14).padding(.vertical, 8)
+                    .background(.white, in: Capsule())
             }
             .foregroundStyle(.white)
             .padding(.horizontal, 16).padding(.vertical, 12)
             .background(Color(red: 0.70, green: 0.13, blue: 0.17), in: RoundedRectangle(cornerRadius: 14))
+            .shadow(radius: 4, y: 2)
+            // Pulserar svagt så att man ser att det är en knapp
+            .phaseAnimator([1.0, 1.035]) { v, s in v.scaleEffect(s) } animation: { _ in .easeInOut(duration: 0.7) }
         }
     }
 

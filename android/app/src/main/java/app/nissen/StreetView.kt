@@ -1,5 +1,14 @@
 package app.nissen
 
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.pm.PackageManager
@@ -322,19 +331,29 @@ fun StreetViewScreen(plot: Plot, seed: Int, now: Long, onClose: () -> Unit) {
 /** Knappen på kartan som öppnar gatubilden, med hur många som är kvar i dag. */
 @Composable
 fun StreetViewButton(left: Int, onClick: () -> Unit) {
+    // Pulserar svagt så att man ser att det är en knapp
+    val pulse by rememberInfiniteTransition(label = "puls").animateFloat(
+        1f, 1.035f, infiniteRepeatable(tween(700), RepeatMode.Reverse), label = "puls",
+    )
     Card(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().graphicsLayer { scaleX = pulse; scaleY = pulse },
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary),
+        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
     ) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.sv_button), color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.SemiBold)
+                if (left > 0) Text(
+                    stringResource(R.string.sv_left, left),
+                    color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.bodySmall,
+                )
+            }
+            // Tydlig knapp till höger
             Text(
-                stringResource(R.string.sv_button), Modifier.weight(1f),
-                color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.SemiBold,
-            )
-            Text(
-                if (left > 0) stringResource(R.string.sv_left, left) else "",
-                color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.bodySmall,
+                stringResource(R.string.sv_look) + " ›",
+                Modifier.background(Color.White, RoundedCornerShape(50)).padding(horizontal = 14.dp, vertical = 8.dp),
+                color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold,
             )
         }
     }
