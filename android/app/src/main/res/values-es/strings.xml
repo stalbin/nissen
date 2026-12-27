@@ -83,6 +83,6 @@
     <string name="hunt_colder">Más frío …</string>
     <string name="hunt_title">¡Busca el muñeco del duende!</string>
     <string name="hunt_no_location">Activa la ubicación para buscar el muñeco</string>
-    <string name="g_doll_h">Busca el muñeco del duende</string>
-    <string name="g_doll_t">Un adulto esconde un muñeco del duende, mantiene pulsado tres segundos el botón de padres arriba a la derecha y toca el mapa donde está el muñeco. Después la app dice frío o caliente, y el termómetro sube del azul al rojo fuego cuando los niños se acercan.</string>
+    <string name="g_doll_h">Modo padres: Busca el muñeco del duende</string>
+    <string name="g_doll_t">1. Esconde un muñeco del duende en el terreno.\n2. Mantén pulsado tres segundos el botón de padres de arriba a la derecha.\n3. Toca el mapa donde está el muñeco y luego Listo.\n4. Deja que los niños caminen con el teléfono. El recuadro de arriba dice frío o caliente, y el termómetro sube del azul al rojo fuego cuando se acercan.\nLos últimos metros los niños buscan con los ojos, porque el GPS del teléfono suele fallar unos metros.</string>
 </resources>

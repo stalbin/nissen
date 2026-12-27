@@ -81,5 +81,5 @@
 "hunt_colder" = "Hidegebb …";
 "hunt_title" = "Keresd a manóbabát!";
 "hunt_no_location" = "Kapcsold be a helymeghatározást a baba kereséséhez";
-"g_doll_h" = "Keresd a manóbabát";
-"g_doll_t" = "Egy felnőtt elrejt egy manóbabát, három másodpercig lenyomva tartja a jobb felső sarokban lévő szülői gombot, majd a térképen oda koppint, ahol a baba van. Ezután az alkalmazás meleget vagy hideget mond, és a hőmérő kéktől tűzpirosig emelkedik, ahogy a gyerekek közelednek.";
+"g_doll_h" = "Szülői mód: Keresd a manóbabát";
+"g_doll_t" = "1. Rejts el egy manóbabát a telken.\n2. Tartsd lenyomva három másodpercig a jobb felső sarokban lévő szülői gombot.\n3. Koppints a térképen oda, ahol a baba van, majd a „Kész” gombra.\n4. Hagyd, hogy a gyerekek a telefonnal járkáljanak. A felső mező meleget vagy hideget mond, és a hőmérő kéktől tűzpirosig emelkedik, ahogy közelednek.\nAz utolsó métereken a gyerekek a szemükkel keresnek, mert a telefon GPS-e gyakran néhány métert téved.";

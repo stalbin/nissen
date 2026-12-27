@@ -83,6 +83,6 @@
     <string name="hunt_colder">Kaldare …</string>
     <string name="hunt_title">Leit etter nissedokka!</string>
     <string name="hunt_no_location">Slå på posisjon for å leite etter dokka</string>
-    <string name="g_doll_h">Leit etter nissedokka</string>
-    <string name="g_doll_t">Ein vaksen gøymer ei nissedokke, held inne foreldreknappen øvst til høgre i tre sekund og trykkjer på kartet der dokka ligg. Så seier appen varmt eller kaldt, og termometeret stig frå blått til eldraudt når borna kjem nærare.</string>
+    <string name="g_doll_h">Foreldremodus: Leit etter nissedokka</string>
+    <string name="g_doll_t">1. Gøym ei nissedokke på tomta.\n2. Hald inne foreldreknappen øvst til høgre i tre sekund.\n3. Trykk på kartet der dokka ligg, og deretter på Ferdig.\n4. La borna gå rundt med telefonen. Ruta øvst seier varmt eller kaldt, og termometeret stig frå blått til eldraudt når dei nærmar seg.\nDei siste metrane må borna leite med auga, fordi GPS-en i telefonen ofte bommar med nokre meter.</string>
 </resources>

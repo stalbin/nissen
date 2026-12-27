@@ -83,6 +83,6 @@
     <string name="hunt_colder">Mais frio …</string>
     <string name="hunt_title">Procura o boneco do duende!</string>
     <string name="hunt_no_location">Ativa a localização para procurar o boneco</string>
-    <string name="g_doll_h">Procura o boneco do duende</string>
-    <string name="g_doll_t">Um adulto esconde um boneco do duende, mantém premido durante três segundos o botão dos pais no canto superior direito e toca no mapa onde está o boneco. Depois a app diz quente ou frio, e o termómetro sobe do azul ao vermelho vivo quando as crianças se aproximam.</string>
+    <string name="g_doll_h">Modo pais: Procura o boneco do duende</string>
+    <string name="g_doll_t">1. Esconde um boneco do duende no terreno.\n2. Mantém premido durante três segundos o botão dos pais no canto superior direito.\n3. Toca no mapa onde está o boneco e depois em Concluído.\n4. Deixa as crianças andar com o telemóvel. A caixa no topo diz quente ou frio, e o termómetro sobe do azul ao vermelho vivo quando se aproximam.\nNos últimos metros as crianças procuram com os olhos, porque o GPS do telemóvel falha muitas vezes por alguns metros.</string>
 </resources>

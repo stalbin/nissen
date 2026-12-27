@@ -83,8 +83,8 @@ window.TEXTER = {
   "hunt_colder": "Colder …",
   "hunt_title": "Look for the nisse doll!",
   "hunt_no_location": "Turn on location to look for the doll",
-  "g_doll_h": "Look for the nisse doll",
-  "g_doll_t": "A grown-up hides a nisse doll, holds the parent button at the top right for three seconds and taps the map where the doll is. Then the app says warm or cold, and the thermometer rises from blue to fiery red as the children get closer."
+  "g_doll_h": "Parent mode: Look for the nisse doll",
+  "g_doll_t": "1. Hide a nisse doll in the yard.\n2. Hold the parent button at the top right for three seconds.\n3. Tap the map where the doll is, then tap Done.\n4. Let the children walk around with the phone. The box at the top says warm or cold, and the thermometer rises from blue to fiery red as they get closer.\nFor the last few metres the children search with their eyes, because the phone's GPS is often a few metres off."
  },
  "sv": {
   "app_name": "Nissen",
@@ -170,8 +170,8 @@ window.TEXTER = {
   "hunt_colder": "Kallare …",
   "hunt_title": "Leta efter nissedockan!",
   "hunt_no_location": "Slå på platsen för att leta efter dockan",
-  "g_doll_h": "Leta efter nissedockan",
-  "g_doll_t": "En vuxen gömmer en nissedocka, håller in föräldraknappen uppe till höger i tre sekunder och trycker på kartan där dockan ligger. Sedan säger appen varmt eller kallt, och termometern stiger från blått till eldrött när barnen kommer närmare."
+  "g_doll_h": "Föräldraläge: Leta efter nissedockan",
+  "g_doll_t": "1. Göm en nissedocka på tomten.\n2. Håll föräldraknappen uppe till höger intryckt i tre sekunder.\n3. Tryck på kartan där dockan ligger och sedan på Klar.\n4. Låt barnen gå runt med telefonen. Rutan överst säger varmt eller kallt, och termometern stiger från blått till eldrött när de närmar sig.\nDe sista metrarna får barnen leta med ögonen, eftersom telefonens GPS ofta missar med några meter."
  },
  "nb": {
   "app_name": "Nissen",
@@ -257,8 +257,8 @@ window.TEXTER = {
   "hunt_colder": "Kaldere …",
   "hunt_title": "Let etter nissedukken!",
   "hunt_no_location": "Slå på posisjon for å lete etter dukken",
-  "g_doll_h": "Let etter nissedukken",
-  "g_doll_t": "En voksen gjemmer en nissedukke, holder inne foreldreknappen øverst til høyre i tre sekunder og trykker på kartet der dukken ligger. Så sier appen varmt eller kaldt, og termometeret stiger fra blått til ildrødt når barna kommer nærmere."
+  "g_doll_h": "Foreldremodus: Let etter nissedukken",
+  "g_doll_t": "1. Gjem en nissedukke på tomten.\n2. Hold inne foreldreknappen øverst til høyre i tre sekunder.\n3. Trykk på kartet der dukken ligger, og deretter på Ferdig.\n4. La barna gå rundt med telefonen. Ruten øverst sier varmt eller kaldt, og termometeret stiger fra blått til ildrødt når de nærmer seg.\nDe siste meterne må barna lete med øynene, fordi GPS-en i telefonen ofte bommer med noen meter."
  },
  "da": {
   "app_name": "Nissen",
@@ -344,8 +344,8 @@ window.TEXTER = {
   "hunt_colder": "Koldere …",
   "hunt_title": "Led efter nissedukken!",
   "hunt_no_location": "Slå placering til for at lede efter dukken",
-  "g_doll_h": "Led efter nissedukken",
-  "g_doll_t": "En voksen gemmer en nissedukke, holder forældreknappen øverst til højre inde i tre sekunder og trykker på kortet, hvor dukken ligger. Så siger appen varmt eller koldt, og termometeret stiger fra blåt til ildrødt, når børnene kommer tættere på."
+  "g_doll_h": "Forældretilstand: Led efter nissedukken",
+  "g_doll_t": "1. Gem en nissedukke på grunden.\n2. Hold forældreknappen øverst til højre inde i tre sekunder.\n3. Tryk på kortet, hvor dukken ligger, og derefter på Færdig.\n4. Lad børnene gå rundt med telefonen. Feltet øverst siger varmt eller koldt, og termometeret stiger fra blåt til ildrødt, når de nærmer sig.\nDe sidste meter må børnene lede med øjnene, fordi telefonens GPS ofte rammer et par meter ved siden af."
  },
  "is": {
   "app_name": "Nissen",
@@ -431,8 +431,8 @@ window.TEXTER = {
   "hunt_colder": "Kaldara …",
   "hunt_title": "Leitaðu að búálfsdúkkunni!",
   "hunt_no_location": "Kveiktu á staðsetningu til að leita að dúkkunni",
-  "g_doll_h": "Leitaðu að búálfsdúkkunni",
-  "g_doll_t": "Fullorðinn felur búálfsdúkku, heldur foreldrahnappinum efst til hægri inni í þrjár sekúndur og ýtir á kortið þar sem dúkkan er. Svo segir appið heitt eða kalt og hitamælirinn hækkar úr bláu í eldrautt þegar börnin nálgast."
+  "g_doll_h": "Foreldrahamur: Leitaðu að búálfsdúkkunni",
+  "g_doll_t": "1. Feldu búálfsdúkku á lóðinni.\n2. Haltu foreldrahnappinum efst til hægri inni í þrjár sekúndur.\n3. Ýttu á kortið þar sem dúkkan er og svo á Lokið.\n4. Leyfðu börnunum að ganga um með símann. Reiturinn efst segir heitt eða kalt og hitamælirinn hækkar úr bláu í eldrautt þegar þau nálgast.\nSíðustu metrana leita börnin með augunum, því GPS símans skeikar oft um nokkra metra."
  },
  "fi": {
   "app_name": "Nissen",
@@ -518,8 +518,8 @@ window.TEXTER = {
   "hunt_colder": "Kylmempää …",
   "hunt_title": "Etsi tonttunukke!",
   "hunt_no_location": "Laita sijainti päälle, niin voit etsiä nukkea",
-  "g_doll_h": "Etsi tonttunukke",
-  "g_doll_t": "Aikuinen piilottaa tonttunuken, pitää oikean yläkulman vanhempien painiketta painettuna kolme sekuntia ja napauttaa karttaa nuken kohdalta. Sitten sovellus sanoo kuuma tai kylmä, ja lämpömittari nousee sinisestä tulipunaiseen, kun lapset lähestyvät."
+  "g_doll_h": "Vanhempien tila: Etsi tonttunukke",
+  "g_doll_t": "1. Piilota tonttunukke tontille.\n2. Pidä oikean yläkulman vanhempien painiketta painettuna kolme sekuntia.\n3. Napauta karttaa nuken kohdalta ja sitten Valmis.\n4. Anna lasten kulkea puhelimen kanssa. Ylhäällä oleva ruutu sanoo kuuma tai kylmä, ja lämpömittari nousee sinisestä tulipunaiseen, kun he lähestyvät.\nViimeiset metrit lapset etsivät silmillään, koska puhelimen GPS heittää usein muutaman metrin."
  },
  "de": {
   "app_name": "Nissen",
@@ -605,8 +605,8 @@ window.TEXTER = {
   "hunt_colder": "Kälter …",
   "hunt_title": "Such die Wichtelpuppe!",
   "hunt_no_location": "Schalte den Standort ein, um die Puppe zu suchen",
-  "g_doll_h": "Such die Wichtelpuppe",
-  "g_doll_t": "Ein Erwachsener versteckt eine Wichtelpuppe, hält die Elterntaste oben rechts drei Sekunden gedrückt und tippt auf die Karte, wo die Puppe liegt. Dann sagt die App warm oder kalt, und das Thermometer steigt von Blau bis Feuerrot, je näher die Kinder kommen."
+  "g_doll_h": "Elternmodus: Such die Wichtelpuppe",
+  "g_doll_t": "1. Versteck eine Wichtelpuppe auf dem Grundstück.\n2. Halte die Elterntaste oben rechts drei Sekunden gedrückt.\n3. Tippe auf die Karte, wo die Puppe liegt, und dann auf Fertig.\n4. Lass die Kinder mit dem Telefon herumgehen. Das Feld oben sagt warm oder kalt, und das Thermometer steigt von Blau bis Feuerrot, je näher sie kommen.\nDie letzten Meter suchen die Kinder mit den Augen, denn das GPS im Telefon liegt oft ein paar Meter daneben."
  },
  "fr": {
   "app_name": "Nissen",
@@ -692,8 +692,8 @@ window.TEXTER = {
   "hunt_colder": "Plus froid …",
   "hunt_title": "Cherche la poupée lutin !",
   "hunt_no_location": "Active la localisation pour chercher la poupée",
-  "g_doll_h": "Cherche la poupée lutin",
-  "g_doll_t": "Un adulte cache une poupée lutin, maintient le bouton parent en haut à droite pendant trois secondes et touche la carte là où se trouve la poupée. Ensuite, l'appli dit chaud ou froid, et le thermomètre monte du bleu au rouge vif quand les enfants s'approchent."
+  "g_doll_h": "Mode parent: Cherche la poupée lutin",
+  "g_doll_t": "1. Cache une poupée lutin sur le terrain.\n2. Maintiens le bouton parent en haut à droite pendant trois secondes.\n3. Touche la carte là où se trouve la poupée, puis OK.\n4. Laisse les enfants se promener avec le téléphone. Le cadre en haut dit chaud ou froid, et le thermomètre monte du bleu au rouge vif quand ils s'approchent.\nPour les derniers mètres, les enfants cherchent avec leurs yeux, car le GPS du téléphone se trompe souvent de quelques mètres."
  },
  "it": {
   "app_name": "Nissen",
@@ -779,8 +779,8 @@ window.TEXTER = {
   "hunt_colder": "Più freddo …",
   "hunt_title": "Cerca la bambola del folletto!",
   "hunt_no_location": "Attiva la posizione per cercare la bambola",
-  "g_doll_h": "Cerca la bambola del folletto",
-  "g_doll_t": "Un adulto nasconde una bambola del folletto, tiene premuto per tre secondi il pulsante genitori in alto a destra e tocca la mappa dove si trova la bambola. Poi l'app dice caldo o freddo e il termometro sale dal blu al rosso fuoco man mano che i bambini si avvicinano."
+  "g_doll_h": "Modalità genitori: Cerca la bambola del folletto",
+  "g_doll_t": "1. Nascondi una bambola del folletto nel terreno.\n2. Tieni premuto per tre secondi il pulsante genitori in alto a destra.\n3. Tocca la mappa dove si trova la bambola, poi Fine.\n4. Lascia che i bambini girino con il telefono. Il riquadro in alto dice caldo o freddo e il termometro sale dal blu al rosso fuoco man mano che si avvicinano.\nGli ultimi metri i bambini cercano con gli occhi, perché il GPS del telefono sbaglia spesso di qualche metro."
  },
  "es": {
   "app_name": "Nissen",
@@ -866,8 +866,8 @@ window.TEXTER = {
   "hunt_colder": "Más frío …",
   "hunt_title": "¡Busca el muñeco del duende!",
   "hunt_no_location": "Activa la ubicación para buscar el muñeco",
-  "g_doll_h": "Busca el muñeco del duende",
-  "g_doll_t": "Un adulto esconde un muñeco del duende, mantiene pulsado tres segundos el botón de padres arriba a la derecha y toca el mapa donde está el muñeco. Después la app dice frío o caliente, y el termómetro sube del azul al rojo fuego cuando los niños se acercan."
+  "g_doll_h": "Modo padres: Busca el muñeco del duende",
+  "g_doll_t": "1. Esconde un muñeco del duende en el terreno.\n2. Mantén pulsado tres segundos el botón de padres de arriba a la derecha.\n3. Toca el mapa donde está el muñeco y luego Listo.\n4. Deja que los niños caminen con el teléfono. El recuadro de arriba dice frío o caliente, y el termómetro sube del azul al rojo fuego cuando se acercan.\nLos últimos metros los niños buscan con los ojos, porque el GPS del teléfono suele fallar unos metros."
  },
  "pt": {
   "app_name": "Nissen",
@@ -953,8 +953,8 @@ window.TEXTER = {
   "hunt_colder": "Mais frio …",
   "hunt_title": "Procura o boneco do duende!",
   "hunt_no_location": "Ativa a localização para procurar o boneco",
-  "g_doll_h": "Procura o boneco do duende",
-  "g_doll_t": "Um adulto esconde um boneco do duende, mantém premido durante três segundos o botão dos pais no canto superior direito e toca no mapa onde está o boneco. Depois a app diz quente ou frio, e o termómetro sobe do azul ao vermelho vivo quando as crianças se aproximam."
+  "g_doll_h": "Modo pais: Procura o boneco do duende",
+  "g_doll_t": "1. Esconde um boneco do duende no terreno.\n2. Mantém premido durante três segundos o botão dos pais no canto superior direito.\n3. Toca no mapa onde está o boneco e depois em Concluído.\n4. Deixa as crianças andar com o telemóvel. A caixa no topo diz quente ou frio, e o termómetro sobe do azul ao vermelho vivo quando se aproximam.\nNos últimos metros as crianças procuram com os olhos, porque o GPS do telemóvel falha muitas vezes por alguns metros."
  },
  "nl": {
   "app_name": "Nissen",
@@ -1040,8 +1040,8 @@ window.TEXTER = {
   "hunt_colder": "Kouder …",
   "hunt_title": "Zoek de kabouterpop!",
   "hunt_no_location": "Zet je locatie aan om de pop te zoeken",
-  "g_doll_h": "Zoek de kabouterpop",
-  "g_doll_t": "Een volwassene verstopt een kabouterpop, houdt de ouderknop rechtsboven drie seconden ingedrukt en tikt op de kaart waar de pop ligt. Daarna zegt de app warm of koud, en de thermometer stijgt van blauw naar vuurrood als de kinderen dichterbij komen."
+  "g_doll_h": "Oudermodus: Zoek de kabouterpop",
+  "g_doll_t": "1. Verstop een kabouterpop op het erf.\n2. Houd de ouderknop rechtsboven drie seconden ingedrukt.\n3. Tik op de kaart waar de pop ligt en daarna op Klaar.\n4. Laat de kinderen met de telefoon rondlopen. Het vak bovenaan zegt warm of koud, en de thermometer stijgt van blauw naar vuurrood als ze dichterbij komen.\nDe laatste meters zoeken de kinderen met hun ogen, want de gps van de telefoon zit er vaak een paar meter naast."
  },
  "pl": {
   "app_name": "Nissen",
@@ -1127,8 +1127,8 @@ window.TEXTER = {
   "hunt_colder": "Zimniej …",
   "hunt_title": "Szukaj lalki skrzata!",
   "hunt_no_location": "Włącz lokalizację, aby szukać lalki",
-  "g_doll_h": "Szukaj lalki skrzata",
-  "g_doll_t": "Dorosły chowa lalkę skrzata, przytrzymuje przez trzy sekundy przycisk rodzica w prawym górnym rogu i dotyka mapy w miejscu, gdzie leży lalka. Potem aplikacja mówi ciepło albo zimno, a termometr rośnie od niebieskiego do ognistej czerwieni, gdy dzieci się zbliżają."
+  "g_doll_h": "Tryb rodzica: Szukaj lalki skrzata",
+  "g_doll_t": "1. Schowaj lalkę skrzata na działce.\n2. Przytrzymaj przez trzy sekundy przycisk rodzica w prawym górnym rogu.\n3. Dotknij mapy w miejscu, gdzie leży lalka, a potem Gotowe.\n4. Pozwól dzieciom chodzić z telefonem. Okienko u góry mówi ciepło albo zimno, a termometr rośnie od niebieskiego do ognistej czerwieni, gdy się zbliżają.\nOstatnie metry dzieci szukają wzrokiem, bo GPS w telefonie często myli się o kilka metrów."
  },
  "cs": {
   "app_name": "Nissen",
@@ -1214,8 +1214,8 @@ window.TEXTER = {
   "hunt_colder": "Chladněji …",
   "hunt_title": "Hledej panenku skřítka!",
   "hunt_no_location": "Zapni polohu, ať můžeš hledat panenku",
-  "g_doll_h": "Hledej panenku skřítka",
-  "g_doll_t": "Dospělý schová panenku skřítka, podrží tři sekundy rodičovské tlačítko vpravo nahoře a klepne na mapu tam, kde panenka leží. Pak aplikace říká teplo nebo zima a teploměr stoupá od modré k ohnivě červené, jak se děti přibližují."
+  "g_doll_h": "Rodičovský režim: Hledej panenku skřítka",
+  "g_doll_t": "1. Schovej na pozemku panenku skřítka.\n2. Podrž tři sekundy rodičovské tlačítko vpravo nahoře.\n3. Klepni na mapu tam, kde panenka leží, a pak na Hotovo.\n4. Nech děti chodit s telefonem. Okénko nahoře říká teplo nebo zima a teploměr stoupá od modré k ohnivě červené, jak se přibližují.\nPosledních pár metrů děti hledají očima, protože GPS v telefonu se často splete o několik metrů."
  },
  "hu": {
   "app_name": "Nissen",
@@ -1301,8 +1301,8 @@ window.TEXTER = {
   "hunt_colder": "Hidegebb …",
   "hunt_title": "Keresd a manóbabát!",
   "hunt_no_location": "Kapcsold be a helymeghatározást a baba kereséséhez",
-  "g_doll_h": "Keresd a manóbabát",
-  "g_doll_t": "Egy felnőtt elrejt egy manóbabát, három másodpercig lenyomva tartja a jobb felső sarokban lévő szülői gombot, majd a térképen oda koppint, ahol a baba van. Ezután az alkalmazás meleget vagy hideget mond, és a hőmérő kéktől tűzpirosig emelkedik, ahogy a gyerekek közelednek."
+  "g_doll_h": "Szülői mód: Keresd a manóbabát",
+  "g_doll_t": "1. Rejts el egy manóbabát a telken.\n2. Tartsd lenyomva három másodpercig a jobb felső sarokban lévő szülői gombot.\n3. Koppints a térképen oda, ahol a baba van, majd a „Kész” gombra.\n4. Hagyd, hogy a gyerekek a telefonnal járkáljanak. A felső mező meleget vagy hideget mond, és a hőmérő kéktől tűzpirosig emelkedik, ahogy közelednek.\nAz utolsó métereken a gyerekek a szemükkel keresnek, mert a telefon GPS-e gyakran néhány métert téved."
  },
  "nn": {
   "app_name": "Nissen",
@@ -1388,8 +1388,8 @@ window.TEXTER = {
   "hunt_colder": "Kaldare …",
   "hunt_title": "Leit etter nissedokka!",
   "hunt_no_location": "Slå på posisjon for å leite etter dokka",
-  "g_doll_h": "Leit etter nissedokka",
-  "g_doll_t": "Ein vaksen gøymer ei nissedokke, held inne foreldreknappen øvst til høgre i tre sekund og trykkjer på kartet der dokka ligg. Så seier appen varmt eller kaldt, og termometeret stig frå blått til eldraudt når borna kjem nærare."
+  "g_doll_h": "Foreldremodus: Leit etter nissedokka",
+  "g_doll_t": "1. Gøym ei nissedokke på tomta.\n2. Hald inne foreldreknappen øvst til høgre i tre sekund.\n3. Trykk på kartet der dokka ligg, og deretter på Ferdig.\n4. La borna gå rundt med telefonen. Ruta øvst seier varmt eller kaldt, og termometeret stig frå blått til eldraudt når dei nærmar seg.\nDei siste metrane må borna leite med auga, fordi GPS-en i telefonen ofte bommar med nokre meter."
  },
  "uk": {
   "app_name": "Nissen",
@@ -1475,8 +1475,8 @@ window.TEXTER = {
   "hunt_colder": "Холодніше …",
   "hunt_title": "Шукай ляльку-домовика!",
   "hunt_no_location": "Увімкни геолокацію, щоб шукати ляльку",
-  "g_doll_h": "Шукай ляльку-домовика",
-  "g_doll_t": "Дорослий ховає ляльку-домовика, три секунди утримує батьківську кнопку вгорі праворуч і торкається мапи там, де лежить лялька. Потім застосунок каже тепло чи холодно, а термометр піднімається від синього до вогненно-червоного, коли діти наближаються."
+  "g_doll_h": "Батьківський режим: Шукай ляльку-домовика",
+  "g_doll_t": "1. Сховай на ділянці ляльку-домовика.\n2. Утримуй три секунди батьківську кнопку вгорі праворуч.\n3. Торкнися мапи там, де лежить лялька, а потім «Готово».\n4. Нехай діти ходять із телефоном. Віконце вгорі каже тепло чи холодно, а термометр піднімається від синього до вогненно-червоного, коли вони наближаються.\nОстанні метри діти шукають очима, бо GPS телефона часто помиляється на кілька метрів."
  },
  "tr": {
   "app_name": "Nissen",
@@ -1562,7 +1562,7 @@ window.TEXTER = {
   "hunt_colder": "Soğuyor …",
   "hunt_title": "Cüce bebeği ara!",
   "hunt_no_location": "Bebeği aramak için konumu aç",
-  "g_doll_h": "Cüce bebeği ara",
-  "g_doll_t": "Bir yetişkin cüce bebeği saklar, sağ üstteki ebeveyn düğmesini üç saniye basılı tutar ve haritada bebeğin olduğu yere dokunur. Sonra uygulama sıcak ya da soğuk der ve çocuklar yaklaştıkça termometre maviden ateş kırmızısına yükselir."
+  "g_doll_h": "Ebeveyn modu: Cüce bebeği ara",
+  "g_doll_t": "1. Bahçeye bir cüce bebek sakla.\n2. Sağ üstteki ebeveyn düğmesini üç saniye basılı tut.\n3. Haritada bebeğin olduğu yere, sonra Tamam düğmesine dokun.\n4. Çocuklar telefonla dolaşsın. Üstteki kutu sıcak ya da soğuk der ve onlar yaklaştıkça termometre maviden ateş kırmızısına yükselir.\nSon birkaç metrede çocuklar gözleriyle arar, çünkü telefonun GPS'i çoğu zaman birkaç metre yanılır."
  }
 };

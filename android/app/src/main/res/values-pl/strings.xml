@@ -83,6 +83,6 @@
     <string name="hunt_colder">Zimniej …</string>
     <string name="hunt_title">Szukaj lalki skrzata!</string>
     <string name="hunt_no_location">Włącz lokalizację, aby szukać lalki</string>
-    <string name="g_doll_h">Szukaj lalki skrzata</string>
-    <string name="g_doll_t">Dorosły chowa lalkę skrzata, przytrzymuje przez trzy sekundy przycisk rodzica w prawym górnym rogu i dotyka mapy w miejscu, gdzie leży lalka. Potem aplikacja mówi ciepło albo zimno, a termometr rośnie od niebieskiego do ognistej czerwieni, gdy dzieci się zbliżają.</string>
+    <string name="g_doll_h">Tryb rodzica: Szukaj lalki skrzata</string>
+    <string name="g_doll_t">1. Schowaj lalkę skrzata na działce.\n2. Przytrzymaj przez trzy sekundy przycisk rodzica w prawym górnym rogu.\n3. Dotknij mapy w miejscu, gdzie leży lalka, a potem Gotowe.\n4. Pozwól dzieciom chodzić z telefonem. Okienko u góry mówi ciepło albo zimno, a termometr rośnie od niebieskiego do ognistej czerwieni, gdy się zbliżają.\nOstatnie metry dzieci szukają wzrokiem, bo GPS w telefonie często myli się o kilka metrów.</string>
 </resources>

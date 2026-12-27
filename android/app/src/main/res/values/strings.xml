@@ -83,6 +83,6 @@
     <string name="hunt_colder">Colder …</string>
     <string name="hunt_title">Look for the nisse doll!</string>
     <string name="hunt_no_location">Turn on location to look for the doll</string>
-    <string name="g_doll_h">Look for the nisse doll</string>
-    <string name="g_doll_t">A grown-up hides a nisse doll, holds the parent button at the top right for three seconds and taps the map where the doll is. Then the app says warm or cold, and the thermometer rises from blue to fiery red as the children get closer.</string>
+    <string name="g_doll_h">Parent mode: Look for the nisse doll</string>
+    <string name="g_doll_t">1. Hide a nisse doll in the yard.\n2. Hold the parent button at the top right for three seconds.\n3. Tap the map where the doll is, then tap Done.\n4. Let the children walk around with the phone. The box at the top says warm or cold, and the thermometer rises from blue to fiery red as they get closer.\nFor the last few metres the children search with their eyes, because the phone\'s GPS is often a few metres off.</string>
 </resources>

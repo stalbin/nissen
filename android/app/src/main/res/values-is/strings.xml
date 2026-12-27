@@ -83,6 +83,6 @@
     <string name="hunt_colder">Kaldara …</string>
     <string name="hunt_title">Leitaðu að búálfsdúkkunni!</string>
     <string name="hunt_no_location">Kveiktu á staðsetningu til að leita að dúkkunni</string>
-    <string name="g_doll_h">Leitaðu að búálfsdúkkunni</string>
-    <string name="g_doll_t">Fullorðinn felur búálfsdúkku, heldur foreldrahnappinum efst til hægri inni í þrjár sekúndur og ýtir á kortið þar sem dúkkan er. Svo segir appið heitt eða kalt og hitamælirinn hækkar úr bláu í eldrautt þegar börnin nálgast.</string>
+    <string name="g_doll_h">Foreldrahamur: Leitaðu að búálfsdúkkunni</string>
+    <string name="g_doll_t">1. Feldu búálfsdúkku á lóðinni.\n2. Haltu foreldrahnappinum efst til hægri inni í þrjár sekúndur.\n3. Ýttu á kortið þar sem dúkkan er og svo á Lokið.\n4. Leyfðu börnunum að ganga um með símann. Reiturinn efst segir heitt eða kalt og hitamælirinn hækkar úr bláu í eldrautt þegar þau nálgast.\nSíðustu metrana leita börnin með augunum, því GPS símans skeikar oft um nokkra metra.</string>
 </resources>

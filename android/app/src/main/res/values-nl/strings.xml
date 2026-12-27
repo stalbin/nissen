@@ -83,6 +83,6 @@
     <string name="hunt_colder">Kouder …</string>
     <string name="hunt_title">Zoek de kabouterpop!</string>
     <string name="hunt_no_location">Zet je locatie aan om de pop te zoeken</string>
-    <string name="g_doll_h">Zoek de kabouterpop</string>
-    <string name="g_doll_t">Een volwassene verstopt een kabouterpop, houdt de ouderknop rechtsboven drie seconden ingedrukt en tikt op de kaart waar de pop ligt. Daarna zegt de app warm of koud, en de thermometer stijgt van blauw naar vuurrood als de kinderen dichterbij komen.</string>
+    <string name="g_doll_h">Oudermodus: Zoek de kabouterpop</string>
+    <string name="g_doll_t">1. Verstop een kabouterpop op het erf.\n2. Houd de ouderknop rechtsboven drie seconden ingedrukt.\n3. Tik op de kaart waar de pop ligt en daarna op Klaar.\n4. Laat de kinderen met de telefoon rondlopen. Het vak bovenaan zegt warm of koud, en de thermometer stijgt van blauw naar vuurrood als ze dichterbij komen.\nDe laatste meters zoeken de kinderen met hun ogen, want de gps van de telefoon zit er vaak een paar meter naast.</string>
 </resources>

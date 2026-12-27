@@ -83,6 +83,6 @@
     <string name="hunt_colder">Kylmempää …</string>
     <string name="hunt_title">Etsi tonttunukke!</string>
     <string name="hunt_no_location">Laita sijainti päälle, niin voit etsiä nukkea</string>
-    <string name="g_doll_h">Etsi tonttunukke</string>
-    <string name="g_doll_t">Aikuinen piilottaa tonttunuken, pitää oikean yläkulman vanhempien painiketta painettuna kolme sekuntia ja napauttaa karttaa nuken kohdalta. Sitten sovellus sanoo kuuma tai kylmä, ja lämpömittari nousee sinisestä tulipunaiseen, kun lapset lähestyvät.</string>
+    <string name="g_doll_h">Vanhempien tila: Etsi tonttunukke</string>
+    <string name="g_doll_t">1. Piilota tonttunukke tontille.\n2. Pidä oikean yläkulman vanhempien painiketta painettuna kolme sekuntia.\n3. Napauta karttaa nuken kohdalta ja sitten Valmis.\n4. Anna lasten kulkea puhelimen kanssa. Ylhäällä oleva ruutu sanoo kuuma tai kylmä, ja lämpömittari nousee sinisestä tulipunaiseen, kun he lähestyvät.\nViimeiset metrit lapset etsivät silmillään, koska puhelimen GPS heittää usein muutaman metrin.</string>
 </resources>

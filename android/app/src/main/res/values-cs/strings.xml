@@ -83,6 +83,6 @@
     <string name="hunt_colder">Chladněji …</string>
     <string name="hunt_title">Hledej panenku skřítka!</string>
     <string name="hunt_no_location">Zapni polohu, ať můžeš hledat panenku</string>
-    <string name="g_doll_h">Hledej panenku skřítka</string>
-    <string name="g_doll_t">Dospělý schová panenku skřítka, podrží tři sekundy rodičovské tlačítko vpravo nahoře a klepne na mapu tam, kde panenka leží. Pak aplikace říká teplo nebo zima a teploměr stoupá od modré k ohnivě červené, jak se děti přibližují.</string>
+    <string name="g_doll_h">Rodičovský režim: Hledej panenku skřítka</string>
+    <string name="g_doll_t">1. Schovej na pozemku panenku skřítka.\n2. Podrž tři sekundy rodičovské tlačítko vpravo nahoře.\n3. Klepni na mapu tam, kde panenka leží, a pak na Hotovo.\n4. Nech děti chodit s telefonem. Okénko nahoře říká teplo nebo zima a teploměr stoupá od modré k ohnivě červené, jak se přibližují.\nPosledních pár metrů děti hledají očima, protože GPS v telefonu se často splete o několik metrů.</string>
 </resources>

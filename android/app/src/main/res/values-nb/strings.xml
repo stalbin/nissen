@@ -83,6 +83,6 @@
     <string name="hunt_colder">Kaldere …</string>
     <string name="hunt_title">Let etter nissedukken!</string>
     <string name="hunt_no_location">Slå på posisjon for å lete etter dukken</string>
-    <string name="g_doll_h">Let etter nissedukken</string>
-    <string name="g_doll_t">En voksen gjemmer en nissedukke, holder inne foreldreknappen øverst til høyre i tre sekunder og trykker på kartet der dukken ligger. Så sier appen varmt eller kaldt, og termometeret stiger fra blått til ildrødt når barna kommer nærmere.</string>
+    <string name="g_doll_h">Foreldremodus: Let etter nissedukken</string>
+    <string name="g_doll_t">1. Gjem en nissedukke på tomten.\n2. Hold inne foreldreknappen øverst til høyre i tre sekunder.\n3. Trykk på kartet der dukken ligger, og deretter på Ferdig.\n4. La barna gå rundt med telefonen. Ruten øverst sier varmt eller kaldt, og termometeret stiger fra blått til ildrødt når de nærmer seg.\nDe siste meterne må barna lete med øynene, fordi GPS-en i telefonen ofte bommer med noen meter.</string>
 </resources>
