@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Skapad av tools/texter.py ur texter.json. Ändra inte här. -->
+<resources>
+    <string name="app_name">Nissen</string>
+    <string name="status_walking">Il folletto gironzola per il terreno</string>
+    <string name="status_resting">Il folletto sta fermo e ascolta</string>
+    <string name="status_outside">Il folletto è sgattaiolato fuori dal terreno!</string>
+    <string name="status_sleeping">Il folletto fa un pisolino</string>
+    <string name="pretend">Ma il folletto non vuole essere visto</string>
+    <string name="first_hint">Dove abita il tuo folletto? Tocca La mia posizione o indica il tuo terreno sulla mappa.</string>
+    <string name="move_plot">Sposta il terreno</string>
+    <string name="edit_hint">Tocca la mappa dove si trova il tuo terreno e regola la dimensione con il cursore.</string>
+    <string name="size">Raggio: %1$d m</string>
+    <string name="my_location">La mia posizione</string>
+    <string name="done">Fine</string>
+    <string name="trail">Tracce</string>
+    <string name="close">Chiudi</string>
+    <string name="no_location">Impossibile trovare la tua posizione. Tocca invece la mappa dove si trova il tuo terreno.</string>
+    <string name="about_title">Informazioni su Nissen</string>
+    <string name="about_text">Nelle credenze popolari nordiche il nisse, o tomte, è il folletto custode della fattoria. È un vecchietto dalla barba grigia, non più grande di un bambino, vestito di grigio e con un berretto rosso. Vive nella stalla o nel fienile e si prende cura degli animali e della fattoria, soprattutto di notte, quando tutti dormono.\n\nIl folletto è forte e servizievole finché lo si tratta con rispetto. Ama l\'ordine e la quiete e non sopporta le imprecazioni, la trascuratezza o chi è cattivo con gli animali. La vigilia di Natale gli spetta una ciotola di porridge con una noce di burro. Se ci si dimentica il burro, può arrabbiarsi davvero. Allora può legare insieme le mucche per la coda, nascondere le cose o portarsi via la fortuna della fattoria.\n\nUn tempo si credeva che il folletto fosse colui che per primo aveva dissodato la terra su cui sorge la fattoria. Nell\'Ottocento è diventato anche il folletto di Natale, grazie tra l\'altro a biglietti d\'auguri e libri illustrati.\n\nIl folletto non vuole essere visto. Ma l\'app mostra dove potrebbe essere in questo momento. Si muove soprattutto col buio, ogni tanto si riposa, di giorno dorme e a volte sgattaiola un po\' fuori dal terreno. Se provi ad avvicinarti di soppiatto, scappa via.</string>
+    <string name="about_privacy">La tua posizione viene usata solo sul telefono per collocare il terreno sulla mappa. Per la vista stradale, la posizione del terreno viene inviata a Google. Mappa © collaboratori di OpenStreetMap, OpenFreeMap. Vista stradale © Google.</string>
+    <string name="sv_button">Il folletto si vede nella vista stradale!</string>
+    <string name="sv_left">ancora %1$d oggi</string>
+    <string name="sv_none_left">Niente più viste stradali per oggi. Domani potrai guardare di nuovo.</string>
+    <string name="sv_behind">Il folletto ora è dietro la casa</string>
+    <string name="sv_out_of_view">Il folletto è appena fuori dall\'immagine – girati</string>
+    <string name="sv_none">Google non ha una vista stradale vicino al terreno</string>
+    <string name="trial_reminder">La prova gratuita sta per finire. Poi Nissen costa %1$s all\'anno.</string>
+    <string name="locked_title">La prova gratuita è finita</string>
+    <string name="locked_text">Nissen costa %1$s all\'anno. I soldi pagano la mappa e le viste stradali.</string>
+    <string name="subscribe">Abbonati</string>
+    <string name="restore">Ripristina acquisto</string>
+    <string name="terms">Si rinnova automaticamente ogni anno finché non annulli l\'abbonamento nelle impostazioni dello store.</string>
+    <string name="privacy_link">Privacy</string>
+    <string name="eula_link">Condizioni d\'uso</string>
+    <string name="store_unavailable">Lo store non è raggiungibile al momento. Riprova più tardi.</string>
+    <string name="thanks">Grazie! Ora il folletto è tuo.</string>
+    <string name="chase">Caccia al folletto</string>
+    <string name="chase_stop">Basta caccia</string>
+    <string name="chase_waiting">Il folletto si nasconde qui – avvicinati di soppiatto</string>
+    <string name="chase_fled">Ops! Il folletto è scappato</string>
+    <string name="chase_no_location">Attiva la posizione per dare la caccia al folletto</string>
+    <string name="chase_count">Quasi preso: %1$d</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Skapad av tools/texter.py ur texter.json. Ändra inte här. -->
+<resources>
+    <string name="app_name">Nissen</string>
+    <string name="status_walking">A manó a telken totyog</string>
+    <string name="status_resting">A manó mozdulatlanul áll és fülel</string>
+    <string name="status_outside">A manó kiosont a telekről!</string>
+    <string name="status_sleeping">A manó szundikál egyet</string>
+    <string name="pretend">De a manó nem akarja, hogy meglássák</string>
+    <string name="first_hint">Hol lakik a manód? Koppints a Saját helyzetem gombra, vagy mutasd meg a telkedet a térképen.</string>
+    <string name="move_plot">Telek áthelyezése</string>
+    <string name="edit_hint">Koppints a térképen oda, ahol a telked van, és a csúszkával állítsd be a méretét.</string>
+    <string name="size">Sugár: %1$d m</string>
+    <string name="my_location">Saját helyzetem</string>
+    <string name="done">Kész</string>
+    <string name="trail">Nyomok</string>
+    <string name="close">Bezárás</string>
+    <string name="no_location">Nem sikerült megtalálni a helyzetedet. Koppints inkább a térképen oda, ahol a telked van.</string>
+    <string name="about_title">A Nissen alkalmazásról</string>
+    <string name="about_text">Az északi néphitben a nisse, más néven tomte, a tanya őrző manója. Kis, ősz szakállú öregember, nem nagyobb egy gyereknél, szürke ruhában és piros sapkában. Az istállóban vagy a szénapadláson lakik, és gondját viseli az állatoknak és a tanyának, főleg éjjel, amikor mindenki más alszik.\n\nA manó erős és segítőkész, amíg tisztelettel bánnak vele. Szereti a rendet és a csendet, és nem bírja a káromkodást, a hanyagságot, sem azt, ha valaki rosszul bánik az állatokkal. Szenteste egy tál kása jár neki egy darabka vajjal. Ha a vaj elmarad, nagyon meg tud haragudni. Ilyenkor összekötheti a tehenek farkát, elrejthet dolgokat, vagy magával viheti a tanya szerencséjét.\n\nRégen úgy hitték, hogy a manó volt az, aki elsőként megtisztította a földet, ahol a tanya áll. A 19. században karácsonyi manó is lett belőle, többek között a karácsonyi képeslapoknak és a képeskönyveknek köszönhetően.\n\nA manó nem akarja, hogy meglássák. Az alkalmazás azonban megmutatja, hol lehet éppen. Főleg sötétben jár-kel, néha megpihen, nappal alszik, és olykor kioson egy kicsit a telekről. Ha megpróbálsz odalopakodni hozzá, elszalad.</string>
+    <string name="about_privacy">A helyzetedet csak a telefon használja, hogy a telket a térképre tegye. Az utcaképhez a telek helyzetét elküldjük a Google-nek. Térkép © OpenStreetMap közreműködők, OpenFreeMap. Utcakép © Google.</string>
+    <string name="sv_button">A manó látszik az utcaképen!</string>
+    <string name="sv_left">ma még %1$d</string>
+    <string name="sv_none_left">Ma már nincs több utcakép. Holnap újra megnézheted.</string>
+    <string name="sv_behind">A manó most a ház mögött van</string>
+    <string name="sv_out_of_view">A manó épp a képen kívül van – fordulj meg</string>
+    <string name="sv_none">A Google-nek nincs utcaképe a telek közelében</string>
+    <string name="trial_reminder">Az ingyenes próbaidőd hamarosan lejár. Utána a Nissen ára évi %1$s.</string>
+    <string name="locked_title">Az ingyenes próbaidő lejárt</string>
+    <string name="locked_text">A Nissen ára évi %1$s. A pénzből a térképet és az utcaképeket fizetjük.</string>
+    <string name="subscribe">Előfizetés</string>
+    <string name="restore">Vásárlás visszaállítása</string>
+    <string name="terms">Minden évben automatikusan megújul, amíg le nem mondod az előfizetést az áruház beállításaiban.</string>
+    <string name="privacy_link">Adatvédelem</string>
+    <string name="eula_link">Felhasználási feltételek</string>
+    <string name="store_unavailable">Az áruház most nem érhető el. Próbáld újra később.</string>
+    <string name="thanks">Köszönjük! Most már a tiéd a manó.</string>
+    <string name="chase">Manóvadászat</string>
+    <string name="chase_stop">Vadászat vége</string>
+    <string name="chase_waiting">A manó itt bújik – lopakodj közelebb</string>
+    <string name="chase_fled">Hoppá! A manó elszelelt</string>
+    <string name="chase_no_location">Kapcsold be a helymeghatározást a manóvadászathoz</string>
+    <string name="chase_count">Majdnem elkapva: %1$d</string>
+</resources>

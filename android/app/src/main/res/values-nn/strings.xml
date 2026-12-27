@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Skapad av tools/texter.py ur texter.json. Ändra inte här. -->
+<resources>
+    <string name="app_name">Nissen</string>
+    <string name="status_walking">Nissen tuslar rundt på tomta</string>
+    <string name="status_resting">Nissen står stille og lyttar</string>
+    <string name="status_outside">Nissen har snike seg ut av tomta!</string>
+    <string name="status_sleeping">Nissen tek seg ein blund</string>
+    <string name="pretend">Men nissen vil ikkje bli sett</string>
+    <string name="first_hint">Kvar bur nissen din? Trykk på Min posisjon eller peik ut tomta på kartet.</string>
+    <string name="move_plot">Flytt tomta</string>
+    <string name="edit_hint">Trykk på kartet der tomta ligg, og bruk glidebrytaren for å endre storleiken.</string>
+    <string name="size">Radius: %1$d m</string>
+    <string name="my_location">Min posisjon</string>
+    <string name="done">Ferdig</string>
+    <string name="trail">Spor</string>
+    <string name="close">Lukk</string>
+    <string name="no_location">Fann ikkje posisjonen din. Trykk heller på kartet der tomta ligg.</string>
+    <string name="about_title">Om Nissen</string>
+    <string name="about_text">I nordisk folketru er nissen vaktaren på garden. Han er ein liten, gråskjeggete kar, ikkje større enn eit barn, i grå klede og raud lue. Han bur på låven eller i fjøset og stellar dyra og garden, mest om natta medan alle andre søv.\n\nNissen er sterk og hjelpsam så lenge ein viser han respekt. Han likar orden og ro og toler ikkje banning, slurv eller at nokon er slemme mot dyra. På julekvelden skal han ha ein bolle graut med ein smørklatt. Gløymer ein smøret, kan han bli skikkeleg sint. Då kan han knyte kyrne saman i halane, gøyme ting eller ta med seg lukka frå garden.\n\nFør trudde ein at nissen var den som først rydda jorda der garden ligg. På 1800-talet vart han òg julenisse, mellom anna gjennom julekort og biletbøker.\n\nNissen vil ikkje bli sett. Men appen viser kvar han kanskje er akkurat no. Han er mest på ferde når det er mørkt, kviler innimellom, søv om dagen og sniker seg av og til litt utanfor tomta. Prøver du å snike deg innpå han, stikk han av.</string>
+    <string name="about_privacy">Posisjonen blir berre brukt på telefonen for å plassere tomta på kartet. For gatebiletet blir posisjonen til tomta send til Google. Kart © OpenStreetMap-bidragsytarar, OpenFreeMap. Gatebilete © Google.</string>
+    <string name="sv_button">Nissen syner i gatebiletet!</string>
+    <string name="sv_left">%1$d att i dag</string>
+    <string name="sv_none_left">Ingen fleire gatebilete i dag. I morgon kan du sjå igjen.</string>
+    <string name="sv_behind">Nissen er på baksida av huset akkurat no</string>
+    <string name="sv_out_of_view">Nissen er rett utanfor biletet – snu deg</string>
+    <string name="sv_none">Google har ikkje noko gatebilete nær tomta</string>
+    <string name="trial_reminder">Prøveperioden sluttar snart. Etterpå kostar Nissen %1$s per år.</string>
+    <string name="locked_title">Prøveperioden er over</string>
+    <string name="locked_text">Nissen kostar %1$s per år. Pengane går til kartet og gatebileta.</string>
+    <string name="subscribe">Abonner</string>
+    <string name="restore">Gjenopprett kjøp</string>
+    <string name="terms">Blir fornya automatisk kvart år til du avsluttar abonnementet i innstillingane til butikken.</string>
+    <string name="privacy_link">Personvern</string>
+    <string name="eula_link">Vilkår for bruk</string>
+    <string name="store_unavailable">Butikken kan ikkje nåast akkurat no. Prøv igjen seinare.</string>
+    <string name="thanks">Takk! No er nissen din.</string>
+    <string name="chase">Jakt på nissen</string>
+    <string name="chase_stop">Slutt å jakte</string>
+    <string name="chase_waiting">Nissen gøymer seg her – snik deg nærare</string>
+    <string name="chase_fled">Oi! Nissen smatt unna</string>
+    <string name="chase_no_location">Slå på posisjon for å jakte på nissen</string>
+    <string name="chase_count">Nesten fanga: %1$d</string>
+</resources>

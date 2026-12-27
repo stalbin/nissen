@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Skapad av tools/texter.py ur texter.json. Ändra inte här. -->
+<resources>
+    <string name="app_name">Nissen</string>
+    <string name="status_walking">El duende corretea por el terreno</string>
+    <string name="status_resting">El duende está quieto y escucha</string>
+    <string name="status_outside">¡El duende se ha escapado fuera del terreno!</string>
+    <string name="status_sleeping">El duende se echa una siesta</string>
+    <string name="pretend">Pero el duende no quiere que lo vean</string>
+    <string name="first_hint">¿Dónde vive tu duende? Toca Mi ubicación o señala tu terreno en el mapa.</string>
+    <string name="move_plot">Mover el terreno</string>
+    <string name="edit_hint">Toca el mapa donde está tu terreno y ajusta el tamaño con el control deslizante.</string>
+    <string name="size">Radio: %1$d m</string>
+    <string name="my_location">Mi ubicación</string>
+    <string name="done">Listo</string>
+    <string name="trail">Huellas</string>
+    <string name="close">Cerrar</string>
+    <string name="no_location">No se ha podido encontrar tu ubicación. Toca el mapa donde está tu terreno.</string>
+    <string name="about_title">Acerca de Nissen</string>
+    <string name="about_text">En el folclore nórdico, el nisse, o tomte, es el duende guardián de la granja. Es un viejecito de barba gris, no más alto que un niño, vestido de gris y con un gorro rojo. Vive en el establo o en el pajar y cuida de los animales y de la granja, sobre todo de noche, cuando todos duermen.\n\nEl duende es fuerte y servicial mientras se le trate con respeto. Le gustan el orden y la tranquilidad, y no soporta las palabrotas, el descuido ni que alguien maltrate a los animales. En Nochebuena hay que dejarle un cuenco de gachas con un trocito de mantequilla. Si se olvida la mantequilla, puede enfadarse de verdad. Entonces quizá ate las vacas por la cola, esconda cosas o se lleve la suerte de la granja.\n\nAntiguamente se creía que el duende era quien había desbrozado por primera vez la tierra donde está la granja. En el siglo XIX se convirtió también en el duende de Navidad, entre otras cosas gracias a las postales navideñas y los libros ilustrados.\n\nEl duende no quiere que lo vean. Pero la app muestra dónde podría estar ahora mismo. Se mueve sobre todo cuando está oscuro, descansa de vez en cuando, duerme de día y a veces se escapa un poco fuera del terreno. Si intentas acercarte a hurtadillas, sale corriendo.</string>
+    <string name="about_privacy">Tu ubicación solo se usa en el teléfono para colocar el terreno en el mapa. Para la vista de calle, la posición del terreno se envía a Google. Mapa © colaboradores de OpenStreetMap, OpenFreeMap. Vista de calle © Google.</string>
+    <string name="sv_button">¡El duende se ve en la vista de calle!</string>
+    <string name="sv_left">quedan %1$d hoy</string>
+    <string name="sv_none_left">No quedan más vistas de calle por hoy. Mañana podrás volver a mirar.</string>
+    <string name="sv_behind">El duende está detrás de la casa ahora mismo</string>
+    <string name="sv_out_of_view">El duende está justo fuera de la imagen: date la vuelta</string>
+    <string name="sv_none">Google no tiene vista de calle cerca del terreno</string>
+    <string name="trial_reminder">Tu prueba gratuita termina pronto. Después, Nissen cuesta %1$s al año.</string>
+    <string name="locked_title">La prueba gratuita ha terminado</string>
+    <string name="locked_text">Nissen cuesta %1$s al año. El dinero paga el mapa y las vistas de calle.</string>
+    <string name="subscribe">Suscribirse</string>
+    <string name="restore">Restaurar compra</string>
+    <string name="terms">Se renueva automáticamente cada año hasta que canceles la suscripción en los ajustes de la tienda.</string>
+    <string name="privacy_link">Privacidad</string>
+    <string name="eula_link">Condiciones de uso</string>
+    <string name="store_unavailable">No se puede acceder a la tienda ahora mismo. Inténtalo más tarde.</string>
+    <string name="thanks">¡Gracias! Ahora el duende es tuyo.</string>
+    <string name="chase">Cazar al duende</string>
+    <string name="chase_stop">Dejar de cazar</string>
+    <string name="chase_waiting">El duende se esconde aquí: acércate sigilosamente</string>
+    <string name="chase_fled">¡Uy! El duende se ha escapado</string>
+    <string name="chase_no_location">Activa la ubicación para cazar al duende</string>
+    <string name="chase_count">Casi atrapado: %1$d</string>
+</resources>

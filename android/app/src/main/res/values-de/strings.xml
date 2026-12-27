@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Skapad av tools/texter.py ur texter.json. Ändra inte här. -->
+<resources>
+    <string name="app_name">Nissen</string>
+    <string name="status_walking">Der Wichtel tappt über das Grundstück</string>
+    <string name="status_resting">Der Wichtel steht still und lauscht</string>
+    <string name="status_outside">Der Wichtel ist aus dem Grundstück geschlüpft!</string>
+    <string name="status_sleeping">Der Wichtel hält ein Nickerchen</string>
+    <string name="pretend">Aber der Wichtel will nicht gesehen werden</string>
+    <string name="first_hint">Wo wohnt dein Wichtel? Tippe auf Mein Standort oder zeige dein Grundstück auf der Karte.</string>
+    <string name="move_plot">Grundstück verschieben</string>
+    <string name="edit_hint">Tippe auf die Karte, wo dein Grundstück liegt, und stelle mit dem Regler die Größe ein.</string>
+    <string name="size">Radius: %1$d m</string>
+    <string name="my_location">Mein Standort</string>
+    <string name="done">Fertig</string>
+    <string name="trail">Spuren</string>
+    <string name="close">Schließen</string>
+    <string name="no_location">Dein Standort wurde nicht gefunden. Tippe stattdessen auf die Karte, wo dein Grundstück liegt.</string>
+    <string name="about_title">Über Nissen</string>
+    <string name="about_text">In der nordischen Volkssage ist der Nisse, der Hauswichtel, der Hüter des Hofes. Er ist ein kleiner graubärtiger alter Mann, nicht größer als ein Kind, in grauer Kleidung und mit roter Zipfelmütze. Er wohnt in der Scheune oder auf dem Heuboden und kümmert sich um die Tiere und den Hof, meist nachts, wenn alle anderen schlafen.\n\nDer Wichtel ist stark und hilfsbereit, solange man ihm mit Respekt begegnet. Er mag Ordnung und Ruhe und kann Fluchen, Schlamperei oder Grausamkeit gegenüber den Tieren nicht leiden. An Heiligabend bekommt er eine Schale Grütze mit einem Stück Butter. Vergisst man die Butter, kann er richtig wütend werden. Dann bindet er vielleicht die Kühe an den Schwänzen zusammen, versteckt Dinge oder nimmt das Glück des Hofes mit.\n\nFrüher glaubte man, der Wichtel sei derjenige, der als Erster das Land gerodet hat, auf dem der Hof steht. Im 19. Jahrhundert wurde er auch zum Weihnachtswichtel, unter anderem durch Weihnachtskarten und Bilderbücher.\n\nDer Wichtel will nicht gesehen werden. Aber die App zeigt, wo er vielleicht gerade ist. Er ist vor allem im Dunkeln unterwegs, ruht sich ab und zu aus, schläft tagsüber und schlüpft manchmal ein Stück aus dem Grundstück hinaus. Versuchst du, dich an ihn heranzuschleichen, läuft er davon.</string>
+    <string name="about_privacy">Dein Standort wird nur auf dem Telefon verwendet, um das Grundstück auf der Karte zu platzieren. Für die Straßenansicht wird die Lage des Grundstücks an Google gesendet. Karte © OpenStreetMap-Mitwirkende, OpenFreeMap. Straßenansicht © Google.</string>
+    <string name="sv_button">Der Wichtel ist in der Straßenansicht zu sehen!</string>
+    <string name="sv_left">heute noch %1$d</string>
+    <string name="sv_none_left">Heute keine Straßenansichten mehr. Morgen kannst du wieder schauen.</string>
+    <string name="sv_behind">Der Wichtel ist gerade hinter dem Haus</string>
+    <string name="sv_out_of_view">Der Wichtel ist knapp außerhalb des Bildes – dreh dich um</string>
+    <string name="sv_none">Google hat keine Straßenansicht in der Nähe des Grundstücks</string>
+    <string name="trial_reminder">Dein kostenloser Test endet bald. Danach kostet Nissen %1$s pro Jahr.</string>
+    <string name="locked_title">Der kostenlose Test ist vorbei</string>
+    <string name="locked_text">Nissen kostet %1$s pro Jahr. Das Geld bezahlt die Karte und die Straßenansichten.</string>
+    <string name="subscribe">Abonnieren</string>
+    <string name="restore">Kauf wiederherstellen</string>
+    <string name="terms">Verlängert sich jedes Jahr automatisch, bis du das Abo in den Einstellungen des Stores kündigst.</string>
+    <string name="privacy_link">Datenschutz</string>
+    <string name="eula_link">Nutzungsbedingungen</string>
+    <string name="store_unavailable">Der Store ist gerade nicht erreichbar. Bitte versuche es später noch einmal.</string>
+    <string name="thanks">Danke! Jetzt gehört der Wichtel dir.</string>
+    <string name="chase">Wichtel jagen</string>
+    <string name="chase_stop">Jagd beenden</string>
+    <string name="chase_waiting">Der Wichtel versteckt sich hier – schleich dich näher</string>
+    <string name="chase_fled">Hoppla! Der Wichtel ist entwischt</string>
+    <string name="chase_no_location">Schalte den Standort ein, um den Wichtel zu jagen</string>
+    <string name="chase_count">Fast gefangen: %1$d</string>
+</resources>

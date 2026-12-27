@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Skapad av tools/texter.py ur texter.json. Ändra inte här. -->
+<resources>
+    <string name="app_name">Nissen</string>
+    <string name="status_walking">Skrzat drepcze po działce</string>
+    <string name="status_resting">Skrzat stoi nieruchomo i nasłuchuje</string>
+    <string name="status_outside">Skrzat wymknął się poza działkę!</string>
+    <string name="status_sleeping">Skrzat ucina sobie drzemkę</string>
+    <string name="pretend">Ale skrzat nie chce, żeby go widziano</string>
+    <string name="first_hint">Gdzie mieszka twój skrzat? Dotknij Moja lokalizacja albo wskaż swoją działkę na mapie.</string>
+    <string name="move_plot">Przesuń działkę</string>
+    <string name="edit_hint">Dotknij mapy w miejscu, gdzie jest twoja działka, i ustaw jej wielkość suwakiem.</string>
+    <string name="size">Promień: %1$d m</string>
+    <string name="my_location">Moja lokalizacja</string>
+    <string name="done">Gotowe</string>
+    <string name="trail">Ślady</string>
+    <string name="close">Zamknij</string>
+    <string name="no_location">Nie udało się ustalić twojej lokalizacji. Dotknij zamiast tego mapy w miejscu, gdzie jest twoja działka.</string>
+    <string name="about_title">O aplikacji Nissen</string>
+    <string name="about_text">W nordyckich wierzeniach ludowych nisse, czyli tomte, to skrzat, który strzeże gospodarstwa. To mały, siwobrody staruszek, nie większy od dziecka, w szarym ubraniu i czerwonej czapce. Mieszka w oborze albo na strychu z sianem i opiekuje się zwierzętami i gospodarstwem, głównie nocą, gdy wszyscy śpią.\n\nSkrzat jest silny i pomocny, dopóki okazuje mu się szacunek. Lubi porządek i ciszę i nie znosi przekleństw, niedbalstwa ani tego, gdy ktoś źle traktuje zwierzęta. W Wigilię należy mu się miska kaszy z kawałkiem masła. Jeśli zapomni się o maśle, potrafi się porządnie rozgniewać. Wtedy może powiązać krowy ogonami, pochować różne rzeczy albo zabrać ze sobą szczęście gospodarstwa.\n\nDawniej wierzono, że skrzat to ten, kto jako pierwszy wykarczował ziemię, na której stoi gospodarstwo. W XIX wieku stał się także skrzatem bożonarodzeniowym, między innymi dzięki kartkom świątecznym i książkom z obrazkami.\n\nSkrzat nie chce, żeby go widziano. Ale aplikacja pokazuje, gdzie może być w tej chwili. Porusza się głównie po zmroku, czasem odpoczywa, w dzień śpi, a czasem wymyka się kawałek poza działkę. Jeśli spróbujesz się do niego podkraść, ucieknie.</string>
+    <string name="about_privacy">Twoja lokalizacja jest używana tylko w telefonie, aby umieścić działkę na mapie. Na potrzeby widoku ulicy położenie działki jest wysyłane do Google. Mapa © współtwórcy OpenStreetMap, OpenFreeMap. Widok ulicy © Google.</string>
+    <string name="sv_button">Skrzata widać w widoku ulicy!</string>
+    <string name="sv_left">zostało dziś: %1$d</string>
+    <string name="sv_none_left">Na dziś koniec widoków ulicy. Jutro możesz zajrzeć znowu.</string>
+    <string name="sv_behind">Skrzat jest teraz za domem</string>
+    <string name="sv_out_of_view">Skrzat jest tuż poza kadrem – odwróć się</string>
+    <string name="sv_none">Google nie ma widoku ulicy w pobliżu działki</string>
+    <string name="trial_reminder">Twój darmowy okres próbny wkrótce się kończy. Potem Nissen kosztuje %1$s rocznie.</string>
+    <string name="locked_title">Darmowy okres próbny dobiegł końca</string>
+    <string name="locked_text">Nissen kosztuje %1$s rocznie. Pieniądze idą na mapę i widoki ulicy.</string>
+    <string name="subscribe">Subskrybuj</string>
+    <string name="restore">Przywróć zakup</string>
+    <string name="terms">Odnawia się automatycznie co roku, dopóki nie anulujesz subskrypcji w ustawieniach sklepu.</string>
+    <string name="privacy_link">Prywatność</string>
+    <string name="eula_link">Warunki korzystania</string>
+    <string name="store_unavailable">Sklep jest teraz niedostępny. Spróbuj ponownie później.</string>
+    <string name="thanks">Dziękujemy! Teraz skrzat jest twój.</string>
+    <string name="chase">Goń skrzata</string>
+    <string name="chase_stop">Przestań gonić</string>
+    <string name="chase_waiting">Skrzat chowa się tutaj – podkradnij się bliżej</string>
+    <string name="chase_fled">Ojej! Skrzat uciekł</string>
+    <string name="chase_no_location">Włącz lokalizację, aby gonić skrzata</string>
+    <string name="chase_count">Prawie złapany: %1$d</string>
+</resources>

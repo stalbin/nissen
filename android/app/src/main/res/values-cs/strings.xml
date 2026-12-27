@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Skapad av tools/texter.py ur texter.json. Ändra inte här. -->
+<resources>
+    <string name="app_name">Nissen</string>
+    <string name="status_walking">Skřítek cupitá po pozemku</string>
+    <string name="status_resting">Skřítek stojí a poslouchá</string>
+    <string name="status_outside">Skřítek vyklouzl za pozemek!</string>
+    <string name="status_sleeping">Skřítek si dává šlofíka</string>
+    <string name="pretend">Ale skřítek nechce, aby ho někdo viděl</string>
+    <string name="first_hint">Kde bydlí tvůj skřítek? Klepni na Moje poloha nebo ukaž svůj pozemek na mapě.</string>
+    <string name="move_plot">Přesunout pozemek</string>
+    <string name="edit_hint">Klepni na mapu tam, kde je tvůj pozemek, a posuvníkem nastav jeho velikost.</string>
+    <string name="size">Poloměr: %1$d m</string>
+    <string name="my_location">Moje poloha</string>
+    <string name="done">Hotovo</string>
+    <string name="trail">Stopy</string>
+    <string name="close">Zavřít</string>
+    <string name="no_location">Tvou polohu se nepodařilo zjistit. Klepni místo toho na mapu tam, kde je tvůj pozemek.</string>
+    <string name="about_title">O aplikaci Nissen</string>
+    <string name="about_text">V severské lidové víře je nisse neboli tomte skřítek, který střeží statek. Je to malý šedovousý stařeček, ne větší než dítě, v šedém oblečení a s červenou čepicí. Bydlí ve stodole nebo na seníku a stará se o zvířata a o statek, hlavně v noci, když všichni ostatní spí.\n\nSkřítek je silný a ochotný, dokud se k němu lidé chovají s úctou. Má rád pořádek a klid a nesnáší klení, lajdáctví ani když někdo ubližuje zvířatům. Na Štědrý večer mu patří miska kaše s kouskem másla. Když se na máslo zapomene, umí se pořádně rozzlobit. Pak třeba sváže krávy za ocasy, poschovává věci nebo si odnese štěstí statku.\n\nDříve se věřilo, že skřítek byl ten, kdo jako první vymýtil půdu, na které statek stojí. V 19. století se z něj stal i vánoční skřítek, mimo jiné díky vánočním přáníčkům a obrázkovým knížkám.\n\nSkřítek nechce, aby ho někdo viděl. Aplikace ale ukazuje, kde možná právě je. Pohybuje se hlavně za tmy, občas si odpočine, ve dne spí a někdy vyklouzne kousek za pozemek. Když se k němu zkusíš připlížit, uteče.</string>
+    <string name="about_privacy">Tvoje poloha se používá jen v telefonu k umístění pozemku na mapu. Kvůli pohledu z ulice se poloha pozemku posílá společnosti Google. Mapa © přispěvatelé OpenStreetMap, OpenFreeMap. Pohled z ulice © Google.</string>
+    <string name="sv_button">Skřítek je vidět v pohledu z ulice!</string>
+    <string name="sv_left">dnes zbývá %1$d</string>
+    <string name="sv_none_left">Dnes už žádné pohledy z ulice. Zítra se můžeš podívat znovu.</string>
+    <string name="sv_behind">Skřítek je teď za domem</string>
+    <string name="sv_out_of_view">Skřítek je těsně mimo záběr – otoč se</string>
+    <string name="sv_none">Google nemá v blízkosti pozemku pohled z ulice</string>
+    <string name="trial_reminder">Tvoje zkušební období brzy skončí. Potom stojí Nissen %1$s ročně.</string>
+    <string name="locked_title">Zkušební období skončilo</string>
+    <string name="locked_text">Nissen stojí %1$s ročně. Peníze jdou na mapu a pohledy z ulice.</string>
+    <string name="subscribe">Předplatit</string>
+    <string name="restore">Obnovit nákup</string>
+    <string name="terms">Obnovuje se automaticky každý rok, dokud předplatné nezrušíš v nastavení obchodu.</string>
+    <string name="privacy_link">Soukromí</string>
+    <string name="eula_link">Podmínky použití</string>
+    <string name="store_unavailable">Obchod teď není dostupný. Zkus to prosím později.</string>
+    <string name="thanks">Díky! Teď je skřítek tvůj.</string>
+    <string name="chase">Honit skřítka</string>
+    <string name="chase_stop">Přestat honit</string>
+    <string name="chase_waiting">Skřítek se tu schovává – připliž se blíž</string>
+    <string name="chase_fled">Jejda! Skřítek utekl</string>
+    <string name="chase_no_location">Zapni polohu, ať můžeš honit skřítka</string>
+    <string name="chase_count">Skoro chycen: %1$d</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Skapad av tools/texter.py ur texter.json. Ändra inte här. -->
+<resources>
+    <string name="app_name">Nissen</string>
+    <string name="status_walking">Cüce bahçede tıpış tıpış dolaşıyor</string>
+    <string name="status_resting">Cüce kıpırdamadan duruyor ve dinliyor</string>
+    <string name="status_outside">Cüce bahçenin dışına sıvıştı!</string>
+    <string name="status_sleeping">Cüce biraz kestiriyor</string>
+    <string name="pretend">Ama cüce görünmek istemiyor</string>
+    <string name="first_hint">Cücen nerede yaşıyor? Konumum\'a dokun ya da bahçeni haritada göster.</string>
+    <string name="move_plot">Bahçeyi taşı</string>
+    <string name="edit_hint">Haritada bahçenin olduğu yere dokun ve boyutunu kaydırıcıyla ayarla.</string>
+    <string name="size">Yarıçap: %1$d m</string>
+    <string name="my_location">Konumum</string>
+    <string name="done">Tamam</string>
+    <string name="trail">İzler</string>
+    <string name="close">Kapat</string>
+    <string name="no_location">Konumun bulunamadı. Bunun yerine haritada bahçenin olduğu yere dokun.</string>
+    <string name="about_title">Nissen hakkında</string>
+    <string name="about_text">İskandinav halk inancında nisse ya da tomte, çiftliği koruyan cücedir. Bir çocuktan büyük olmayan, gri giysili, kırmızı külahlı, gri sakallı küçük bir ihtiyardır. Ahırda ya da samanlıkta yaşar ve özellikle herkes uyurken, geceleri hayvanlara ve çiftliğe bakar.\n\nCüce, ona saygı gösterildiği sürece güçlü ve yardımseverdir. Düzeni ve sessizliği sever; küfre, özensizliğe ya da hayvanlara kötü davranılmasına tahammül edemez. Noel arifesinde ona bir kâse lapa ve üstüne bir parça tereyağı bırakılır. Tereyağı unutulursa çok sinirlenebilir. O zaman inekleri kuyruklarından birbirine bağlayabilir, eşyaları saklayabilir ya da çiftliğin şansını alıp götürebilir.\n\nEskiden cücenin, çiftliğin bulunduğu toprağı ilk temizleyen kişi olduğuna inanılırdı. 19. yüzyılda, başta Noel kartları ve resimli kitaplar sayesinde, Noel cücesi de oldu.\n\nCüce görünmek istemez. Ama uygulama, onun şu anda nerede olabileceğini gösterir. Çoğunlukla karanlıkta dolaşır, ara sıra dinlenir, gündüzleri uyur ve bazen bahçenin biraz dışına sıvışır. Ona gizlice yaklaşmaya çalışırsan kaçıp gider.</string>
+    <string name="about_privacy">Konumun yalnızca bahçeyi haritaya yerleştirmek için telefonda kullanılır. Sokak görünümü için bahçenin konumu Google\'a gönderilir. Harita © OpenStreetMap katkıda bulunanlar, OpenFreeMap. Sokak görünümü © Google.</string>
+    <string name="sv_button">Cüce sokak görünümünde görünüyor!</string>
+    <string name="sv_left">bugün %1$d kaldı</string>
+    <string name="sv_none_left">Bugün başka sokak görünümü yok. Yarın yeniden bakabilirsin.</string>
+    <string name="sv_behind">Cüce şu anda evin arkasında</string>
+    <string name="sv_out_of_view">Cüce resmin hemen dışında – arkana dön</string>
+    <string name="sv_none">Google\'ın bahçenin yakınında sokak görünümü yok</string>
+    <string name="trial_reminder">Ücretsiz deneme süren yakında bitiyor. Sonrasında Nissen yılda %1$s.</string>
+    <string name="locked_title">Ücretsiz deneme süresi bitti</string>
+    <string name="locked_text">Nissen yılda %1$s. Bu para haritayı ve sokak görünümlerini karşılıyor.</string>
+    <string name="subscribe">Abone ol</string>
+    <string name="restore">Satın alımı geri yükle</string>
+    <string name="terms">Mağaza ayarlarından aboneliği iptal edene kadar her yıl otomatik olarak yenilenir.</string>
+    <string name="privacy_link">Gizlilik</string>
+    <string name="eula_link">Kullanım koşulları</string>
+    <string name="store_unavailable">Mağazaya şu anda ulaşılamıyor. Lütfen daha sonra tekrar dene.</string>
+    <string name="thanks">Teşekkürler! Artık cüce senin.</string>
+    <string name="chase">Cüceyi kovala</string>
+    <string name="chase_stop">Kovalamayı bırak</string>
+    <string name="chase_waiting">Cüce burada saklanıyor – sessizce yaklaş</string>
+    <string name="chase_fled">Hoppala! Cüce kaçtı</string>
+    <string name="chase_no_location">Cüceyi kovalamak için konumu aç</string>
+    <string name="chase_count">Neredeyse yakalandı: %1$d</string>
+</resources>

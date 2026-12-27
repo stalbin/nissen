@@ -2,7 +2,7 @@
 
 En app som visar var nissen (tomten) på din gård kanske är just nu, helt på låtsas. Kartan visar i stort sett bara den egna tomten. En liten nisse med röd luva tassar runt på den, vilar ibland, sover på dagen och smiter ibland ut en bit utanför tomten.
 
-Språk: svenska, engelska, norska (bokmål), danska, isländska och finska. Engelska används när telefonens språk saknas.
+Språk (18, samma som konserthusappen): svenska, engelska, norska (bokmål och nynorska), danska, isländska, finska, tyska, franska, italienska, spanska, portugisiska, nederländska, polska, tjeckiska, ungerska, ukrainska och turkiska. Engelska används när telefonens språk saknas. Nissen heter på respektive språk nisse/tomte, tonttu, búálfur, Wichtel, lutin, folletto, duende, kabouter, skrzat, skřítek, manó, домовик och cüce.
 
 | Mapp | Innehåll |
 |---|---|

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Skapad av tools/texter.py ur texter.json. Ändra inte här. -->
+<resources>
+    <string name="app_name">Nissen</string>
+    <string name="status_walking">Домовик тупцяє ділянкою</string>
+    <string name="status_resting">Домовик стоїть нерухомо й прислухається</string>
+    <string name="status_outside">Домовик вислизнув за межі ділянки!</string>
+    <string name="status_sleeping">Домовик дрімає</string>
+    <string name="pretend">Але домовик не хоче, щоб його бачили</string>
+    <string name="first_hint">Де живе твій домовик? Торкнися «Моє місцезнаходження» або вкажи свою ділянку на мапі.</string>
+    <string name="move_plot">Перемістити ділянку</string>
+    <string name="edit_hint">Торкнися мапи там, де твоя ділянка, і налаштуй її розмір повзунком.</string>
+    <string name="size">Радіус: %1$d м</string>
+    <string name="my_location">Моє місцезнаходження</string>
+    <string name="done">Готово</string>
+    <string name="trail">Сліди</string>
+    <string name="close">Закрити</string>
+    <string name="no_location">Не вдалося визначити твоє місцезнаходження. Натомість торкнися мапи там, де твоя ділянка.</string>
+    <string name="about_title">Про Nissen</string>
+    <string name="about_text">У скандинавських народних повір\'ях нісе, або томте, — це домовик, який береже садибу. Це маленький сивобородий дідусь, не більший за дитину, у сірому вбранні та червоній шапочці. Він живе в хліві чи на сіннику й доглядає тварин і садибу, переважно вночі, коли всі інші сплять.\n\nДомовик сильний і завжди допоможе, доки до нього ставляться з повагою. Він любить порядок і тишу й терпіти не може лайки, недбалості чи коли хтось кривдить тварин. На Святвечір йому належить миска каші зі шматочком масла. Якщо про масло забудуть, він може дуже розгніватися. Тоді він може зв\'язати корів хвостами, поховати речі або забрати з собою щастя садиби.\n\nКолись вірили, що домовик — це той, хто першим розчистив землю, де стоїть садиба. У XIX столітті він став ще й різдвяним домовиком, зокрема завдяки різдвяним листівкам і книжкам з картинками.\n\nДомовик не хоче, щоб його бачили. Але застосунок показує, де він, можливо, зараз. Він ходить переважно в темряві, іноді відпочиває, вдень спить, а часом вислизає трохи за межі ділянки. Якщо спробуєш підкрастися до нього, він утече.</string>
+    <string name="about_privacy">Твоє місцезнаходження використовується лише в телефоні, щоб розмістити ділянку на мапі. Для панорами вулиці розташування ділянки надсилається до Google. Мапа © учасники OpenStreetMap, OpenFreeMap. Панорама вулиці © Google.</string>
+    <string name="sv_button">Домовика видно на панорамі вулиці!</string>
+    <string name="sv_left">сьогодні ще %1$d</string>
+    <string name="sv_none_left">Сьогодні панорам вулиці більше немає. Завтра зможеш подивитися знову.</string>
+    <string name="sv_behind">Домовик зараз за будинком</string>
+    <string name="sv_out_of_view">Домовик щойно за кадром — обернися</string>
+    <string name="sv_none">У Google немає панорами вулиці поблизу ділянки</string>
+    <string name="trial_reminder">Безкоштовний пробний період скоро закінчиться. Потім Nissen коштує %1$s на рік.</string>
+    <string name="locked_title">Безкоштовний пробний період закінчився</string>
+    <string name="locked_text">Nissen коштує %1$s на рік. Гроші йдуть на мапу та панорами вулиць.</string>
+    <string name="subscribe">Підписатися</string>
+    <string name="restore">Відновити покупку</string>
+    <string name="terms">Поновлюється автоматично щороку, доки ти не скасуєш підписку в налаштуваннях магазину.</string>
+    <string name="privacy_link">Конфіденційність</string>
+    <string name="eula_link">Умови використання</string>
+    <string name="store_unavailable">Магазин зараз недоступний. Спробуй пізніше.</string>
+    <string name="thanks">Дякуємо! Тепер домовик твій.</string>
+    <string name="chase">Полювати на домовика</string>
+    <string name="chase_stop">Припинити полювання</string>
+    <string name="chase_waiting">Домовик ховається тут — підкрадися ближче</string>
+    <string name="chase_fled">Ой! Домовик утік</string>
+    <string name="chase_no_location">Увімкни геолокацію, щоб полювати на домовика</string>
+    <string name="chase_count">Майже спіймали: %1$d</string>
+</resources>
