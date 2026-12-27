@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Skapad av tools/texter.py ur texter.json. Ändra inte här. -->
+<resources>
+    <string name="app_name">Nissen</string>
+    <string name="status_walking">Tonttu tassuttelee tontilla</string>
+    <string name="status_resting">Tonttu seisoo hiljaa ja kuuntelee</string>
+    <string name="status_outside">Tonttu on livahtanut tontin ulkopuolelle!</string>
+    <string name="status_sleeping">Tonttu ottaa nokoset</string>
+    <string name="pretend">Vain leikisti – kukaan ei oikeasti näe tonttua</string>
+    <string name="first_hint">Missä tonttusi asuu? Napauta Oma sijainti tai osoita tonttisi kartalta.</string>
+    <string name="move_plot">Siirrä tonttia</string>
+    <string name="edit_hint">Napauta kartalta kohtaa, jossa tonttisi on, ja muuta kokoa liukusäätimellä.</string>
+    <string name="size">Säde: %1$d m</string>
+    <string name="my_location">Oma sijainti</string>
+    <string name="done">Valmis</string>
+    <string name="trail">Jäljet</string>
+    <string name="close">Sulje</string>
+    <string name="no_location">Sijaintia ei löytynyt. Napauta sen sijaan kartalta kohtaa, jossa tonttisi on.</string>
+    <string name="about_title">Tietoa Nissenistä</string>
+    <string name="about_text">Pohjoismaisessa kansanperinteessä tonttu on pieni, harmaapartainen ukko punaisessa myssyssä. Hän asuu talossa ja vartioi sitä, enimmäkseen öisin. Kun häntä kohtelee hyvin – kulhollinen puuroa voisilmällä jouluaattona – talolla menee hyvin. Jos hänet unohtaa, hän voi tehdä kepposia.\n\nSovellus näyttää, missä tonttusi ehkä on juuri nyt. Kaikki on leikkiä: tonttu liikkuu sattumanvaraisesti, enimmäkseen pimeällä, lepää välillä, nukkuu päivisin ja livahtaa joskus vähän tontin ulkopuolelle.</string>
+    <string name="about_privacy">Sijaintia käytetään vain puhelimessa tontin sijoittamiseen kartalle. Katunäkymää varten tontin sijainti lähetetään Googlelle. Kartta © OpenStreetMapin tekijät, OpenFreeMap. Katunäkymä © Google.</string>
+    <string name="sv_button">Tonttu näkyy katunäkymässä!</string>
+    <string name="sv_left">%1$d jäljellä tänään</string>
+    <string name="sv_none_left">Ei enempää katunäkymiä tänään. Huomenna voit katsoa taas.</string>
+    <string name="sv_behind">Tonttu on juuri nyt talon takana</string>
+    <string name="sv_out_of_view">Tonttu on aivan kuvan ulkopuolella – käänny ympäri</string>
+    <string name="sv_none">Googlella ei ole katunäkymää tontin lähellä</string>
+    <string name="trial_reminder">Kokeilujakso päättyy pian. Sen jälkeen Nissen maksaa %1$s vuodessa.</string>
+    <string name="locked_title">Kokeilujakso on päättynyt</string>
+    <string name="locked_text">Nissen maksaa %1$s vuodessa. Rahat menevät karttaan ja katunäkymiin.</string>
+    <string name="subscribe">Tilaa</string>
+    <string name="restore">Palauta osto</string>
+    <string name="terms">Uusiutuu automaattisesti joka vuosi, kunnes peruutat tilauksen kaupan asetuksista.</string>
+    <string name="privacy_link">Tietosuoja</string>
+    <string name="eula_link">Käyttöehdot</string>
+    <string name="store_unavailable">Kauppaan ei saada juuri nyt yhteyttä. Yritä myöhemmin uudelleen.</string>
+    <string name="thanks">Kiitos! Nyt tonttu on sinun.</string>
+</resources>

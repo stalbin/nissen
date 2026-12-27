@@ -1,0 +1,246 @@
+import MapKit
+import SwiftUI
+
+struct ContentView: View {
+    @StateObject private var store = Store()
+
+    var body: some View {
+        if store.phase == .locked { LockedView(store: store) } else { NissenView(store: store) }
+    }
+}
+
+struct NissenView: View {
+    @ObservedObject var store: Store
+    @StateObject private var locator = LocationProvider()
+    @State private var streetCamera: CLLocationCoordinate2D?
+    @State private var streetOpen = false
+    @State private var plot: Plot? = Settings.plot
+    @State private var editing = Settings.plot == nil
+    @State private var showTrail = Settings.showTrail
+    @State private var showAbout = false
+    @State private var message: String?
+    @State private var camera: MapCameraPosition = .region(MKCoordinateRegion(
+        center: CLLocationCoordinate2D(latitude: 62, longitude: 15),
+        span: MKCoordinateSpan(latitudeDelta: 18, longitudeDelta: 18)
+    ))
+    private let seed = Settings.seed
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { context in
+            ZStack {
+                map(now: context.date)
+                VStack(spacing: 8) {
+                    status(now: context.date)
+                    Spacer()
+                    if !editing, let p = plot, let cam = streetCamera,
+                       StreetView.nisseInFront(cam, p, NisseWalk.position(seed, context.date)) {
+                        streetButton
+                    }
+                    if let m = message { messageCard(m) }
+                    if editing { editCard } else { buttons }
+                }
+                .padding(12)
+            }
+        }
+        .onAppear {
+            if let p = plot { focus(p, animated: false) } else { locator.request() }
+        }
+        .onChange(of: locator.location) { _, loc in
+            guard let loc else { return }
+            save(Plot(lat: loc.coordinate.latitude, lon: loc.coordinate.longitude, radius: plot?.radius ?? Plot.defaultRadius))
+        }
+        .onChange(of: locator.failed) { _, failed in
+            if failed { message = String(localized: "no_location"); editing = true }
+        }
+        .sheet(isPresented: $showAbout) { about }
+        .fullScreenCover(isPresented: $streetOpen) {
+            if let p = plot { StreetViewScreen(plot: p, seed: seed) { streetOpen = false } }
+        }
+        // Var Googles närmaste gatubild togs (gratis att fråga); behövs för att veta om nissen syns från vägen
+        .task(id: plot) { streetCamera = nil; if let p = plot { streetCamera = await StreetView.nearestCamera(p) } }
+        .onAppear { if store.phase == .reminder { message = String(format: String(localized: "trial_reminder"), store.price) } }
+        .onChange(of: store.message) { _, m in if let m { message = m; store.message = nil } }
+    }
+
+    // MARK: Kartan
+
+    private func map(now: Date) -> some View {
+        MapReader { proxy in
+            Map(position: $camera) {
+                if let p = plot {
+                    MapCircle(center: p.center, radius: p.radius)
+                        .foregroundStyle(Color.green.opacity(0.10))
+                        .stroke(Color.green.opacity(0.8), style: StrokeStyle(lineWidth: 2.5, dash: [8, 6]))
+                    if showTrail {
+                        MapPolyline(coordinates: trail(p, now))
+                            .stroke(Color.brown.opacity(0.75), style: StrokeStyle(lineWidth: 3, lineCap: .round, dash: [1, 7]))
+                    }
+                    Annotation("", coordinate: p.coordinate(NisseWalk.position(seed, now)), anchor: .bottom) {
+                        TomteView().frame(width: 44, height: 50).allowsHitTesting(false)
+                    }
+                }
+            }
+            .mapStyle(.standard(elevation: .flat, pointsOfInterest: .excludingAll))
+            .mapControls { MapCompass(); MapScaleView() }
+            .onTapGesture { pt in
+                guard editing, let c = proxy.convert(pt, from: .local) else { return }
+                save(Plot(lat: c.latitude, lon: c.longitude, radius: plot?.radius ?? Plot.defaultRadius))
+            }
+        }
+        .ignoresSafeArea()
+    }
+
+    /// Spåret räknas om bara en gång i minuten.
+    @State private var trailCache: (minute: Int, plot: Plot, coords: [CLLocationCoordinate2D])?
+    private func trail(_ p: Plot, _ now: Date) -> [CLLocationCoordinate2D] {
+        let minute = Int(now.timeIntervalSince1970 / 60)
+        if let c = trailCache, c.minute == minute, c.plot == p { return c.coords }
+        let coords = NisseWalk.trail(seed, now).map(p.coordinate)
+        DispatchQueue.main.async { trailCache = (minute, p, coords) }
+        return coords
+    }
+
+    private func save(_ p: Plot) {
+        plot = p
+        Settings.plot = p
+        focus(p, animated: true)
+    }
+
+    private func focus(_ p: Plot, animated: Bool) {
+        let region = MKCoordinateRegion(center: p.center, latitudinalMeters: p.radius * 4, longitudinalMeters: p.radius * 4)
+        if animated { withAnimation(.easeInOut(duration: 0.6)) { camera = .region(region) } } else { camera = .region(region) }
+    }
+
+    // MARK: Rutorna
+
+    private func status(now: Date) -> some View {
+        let key: String
+        if plot == nil { key = "first_hint" }
+        else if editing { key = "move_plot" }
+        else {
+            switch NisseWalk.state(seed, now) {
+            case .walking: key = "status_walking"
+            case .resting: key = "status_resting"
+            case .outside: key = "status_outside"
+            case .sleeping: key = "status_sleeping"
+            }
+        }
+        return VStack(alignment: .leading, spacing: 2) {
+            Text(LocalizedStringKey(key)).font(.headline)
+            Text("pretend").font(.footnote).foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 16).padding(.vertical, 12)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
+    }
+
+    private var streetButton: some View {
+        let left = StreetView.leftToday
+        return Button {
+            if left == 0 { message = String(localized: "sv_none_left") }
+            else { StreetView.countOne(); streetOpen = true }
+        } label: {
+            HStack {
+                Text("sv_button").font(.headline)
+                Spacer()
+                if left > 0 { Text(String(format: String(localized: "sv_left"), left)).font(.footnote) }
+            }
+            .foregroundStyle(.white)
+            .padding(.horizontal, 16).padding(.vertical, 12)
+            .background(Color(red: 0.70, green: 0.13, blue: 0.17), in: RoundedRectangle(cornerRadius: 14))
+        }
+    }
+
+    private func messageCard(_ m: String) -> some View {
+        HStack {
+            Text(m).font(.subheadline)
+            Spacer()
+            Button("close") { message = nil }
+        }
+        .padding(12)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
+    }
+
+    private var editCard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("edit_hint").font(.subheadline)
+            let r = plot?.radius ?? Plot.defaultRadius
+            Text(String(format: String(localized: "size"), Int(r)))
+            Slider(
+                value: Binding(get: { r }, set: { v in if var p = plot { p.radius = v; plot = p; Settings.plot = p; focus(p, animated: false) } }),
+                in: Plot.minRadius...Plot.maxRadius
+            )
+            .disabled(plot == nil)
+            HStack {
+                Button { locator.request() } label: { Label("my_location", systemImage: "location.fill") }
+                    .buttonStyle(.bordered)
+                Spacer()
+                Button("done") { editing = false }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(plot == nil)
+            }
+        }
+        .padding(12)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
+        .tint(Color(red: 0.70, green: 0.13, blue: 0.17))
+    }
+
+    private var buttons: some View {
+        HStack {
+            Button("move_plot") { editing = true }.buttonStyle(.borderedProminent)
+            Toggle(isOn: Binding(get: { showTrail }, set: { showTrail = $0; Settings.showTrail = $0 })) {
+                Text("trail")
+            }
+            .toggleStyle(.button).buttonStyle(.bordered)
+            Spacer()
+            Button { showAbout = true } label: { Image(systemName: "info.circle") }
+                .buttonStyle(.bordered)
+        }
+        .tint(Color(red: 0.70, green: 0.13, blue: 0.17))
+    }
+
+    private var about: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    TomteView().frame(width: 70, height: 80).frame(maxWidth: .infinity)
+                    Text("about_text")
+                    Text("about_privacy").font(.footnote).foregroundStyle(.secondary)
+                }
+                .padding()
+            }
+            .navigationTitle(Text("about_title"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("close") { showAbout = false } } }
+        }
+        .presentationDetents([.medium, .large])
+    }
+}
+
+/// Nissen som kartmarkering: grå rock, vitt skägg och röd luva. Samma figur som i Android-appen.
+struct TomteView: View {
+    var body: some View {
+        Canvas { ctx, size in
+            let w = size.width, h = size.height
+            func pt(_ x: Double, _ y: Double) -> CGPoint { CGPoint(x: w * x, y: h * y) }
+            func circle(_ x: Double, _ y: Double, _ r: Double) -> Path {
+                Path(ellipseIn: CGRect(x: w * (x - r), y: h * y - w * r, width: w * 2 * r, height: w * 2 * r))
+            }
+            ctx.fill(Path(ellipseIn: CGRect(x: w * 0.2, y: h * 0.88, width: w * 0.6, height: h * 0.11)), with: .color(.black.opacity(0.27)))
+            ctx.fill(Path { p in p.move(to: pt(0.5, 0.45)); p.addLine(to: pt(0.82, 0.93)); p.addLine(to: pt(0.18, 0.93)); p.closeSubpath() },
+                     with: .color(Color(red: 0.43, green: 0.43, blue: 0.46)))
+            ctx.fill(circle(0.5, 0.47, 0.13), with: .color(Color(red: 0.95, green: 0.78, blue: 0.67)))
+            ctx.fill(Path { p in p.move(to: pt(0.34, 0.5)); p.addQuadCurve(to: pt(0.66, 0.5), control: pt(0.5, 0.9)); p.closeSubpath() },
+                     with: .color(.white))
+            ctx.fill(circle(0.5, 0.5, 0.035), with: .color(Color(red: 0.87, green: 0.59, blue: 0.51)))
+            ctx.fill(Path { p in
+                p.move(to: pt(0.3, 0.44))
+                p.addQuadCurve(to: pt(0.78, 0.12), control: pt(0.42, 0.05))
+                p.addQuadCurve(to: pt(0.7, 0.44), control: pt(0.6, 0.22))
+                p.closeSubpath()
+            }, with: .color(Color(red: 0.78, green: 0.12, blue: 0.16)))
+            ctx.fill(circle(0.8, 0.13, 0.06), with: .color(.white))
+            ctx.stroke(circle(0.5, 0.47, 0.13), with: .color(.black.opacity(0.35)), lineWidth: 1)
+        }
+    }
+}

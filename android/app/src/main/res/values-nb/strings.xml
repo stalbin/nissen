@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Skapad av tools/texter.py ur texter.json. Ändra inte här. -->
+<resources>
+    <string name="app_name">Nissen</string>
+    <string name="status_walking">Nissen tusler rundt på tomten</string>
+    <string name="status_resting">Nissen står stille og lytter</string>
+    <string name="status_outside">Nissen har sneket seg ut av tomten!</string>
+    <string name="status_sleeping">Nissen tar seg en blund</string>
+    <string name="pretend">Bare på liksom – ingen kan se nissen på ordentlig</string>
+    <string name="first_hint">Hvor bor nissen din? Trykk på Min posisjon eller pek ut tomten på kartet.</string>
+    <string name="move_plot">Flytt tomten</string>
+    <string name="edit_hint">Trykk på kartet der tomten ligger, og bruk glidebryteren for å endre størrelsen.</string>
+    <string name="size">Radius: %1$d m</string>
+    <string name="my_location">Min posisjon</string>
+    <string name="done">Ferdig</string>
+    <string name="trail">Spor</string>
+    <string name="close">Lukk</string>
+    <string name="no_location">Fant ikke posisjonen din. Trykk heller på kartet der tomten ligger.</string>
+    <string name="about_title">Om Nissen</string>
+    <string name="about_text">I nordisk folketro er nissen en liten, gråskjegget kar med rød lue som bor på gården og passer på den, mest om natten. Steller man godt med ham – en bolle grøt med en smørklatt på julaften – går det godt med gården. Glemmer man ham, kan han finne på mye rart.\n\nAppen viser hvor nissen din kanskje er akkurat nå. Alt er på liksom: nissen vandrer på måfå, mest når det er mørkt, hviler innimellom, sover om dagen og sniker seg av og til litt utenfor tomten.</string>
+    <string name="about_privacy">Posisjonen brukes bare på telefonen for å plassere tomten på kartet. For gatebildet sendes tomtens posisjon til Google. Kart © OpenStreetMap-bidragsytere, OpenFreeMap. Gatebilde © Google.</string>
+    <string name="sv_button">Nissen synes i gatebildet!</string>
+    <string name="sv_left">%1$d igjen i dag</string>
+    <string name="sv_none_left">Ingen flere gatebilder i dag. I morgen kan du se igjen.</string>
+    <string name="sv_behind">Nissen er på baksiden av huset akkurat nå</string>
+    <string name="sv_out_of_view">Nissen er rett utenfor bildet – snu deg</string>
+    <string name="sv_none">Google har ikke noe gatebilde nær tomten</string>
+    <string name="trial_reminder">Prøveperioden slutter snart. Deretter koster Nissen %1$s per år.</string>
+    <string name="locked_title">Prøveperioden er over</string>
+    <string name="locked_text">Nissen koster %1$s per år. Pengene går til kartet og gatebildene.</string>
+    <string name="subscribe">Abonner</string>
+    <string name="restore">Gjenopprett kjøp</string>
+    <string name="terms">Fornyes automatisk hvert år til du avslutter abonnementet i butikkens innstillinger.</string>
+    <string name="privacy_link">Personvern</string>
+    <string name="eula_link">Vilkår for bruk</string>
+    <string name="store_unavailable">Butikken kan ikke nås akkurat nå. Prøv igjen senere.</string>
+    <string name="thanks">Takk! Nå er nissen din.</string>
+</resources>

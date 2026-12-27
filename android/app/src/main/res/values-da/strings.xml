@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Skapad av tools/texter.py ur texter.json. Ändra inte här. -->
+<resources>
+    <string name="app_name">Nissen</string>
+    <string name="status_walking">Nissen lister rundt på grunden</string>
+    <string name="status_resting">Nissen står stille og lytter</string>
+    <string name="status_outside">Nissen er smuttet uden for grunden!</string>
+    <string name="status_sleeping">Nissen tager sig en lur</string>
+    <string name="pretend">Kun for sjov – ingen kan se nissen i virkeligheden</string>
+    <string name="first_hint">Hvor bor din nisse? Tryk på Min placering, eller peg på din grund på kortet.</string>
+    <string name="move_plot">Flyt grunden</string>
+    <string name="edit_hint">Tryk på kortet, hvor din grund ligger, og brug skyderen til at ændre størrelsen.</string>
+    <string name="size">Radius: %1$d m</string>
+    <string name="my_location">Min placering</string>
+    <string name="done">Færdig</string>
+    <string name="trail">Spor</string>
+    <string name="close">Luk</string>
+    <string name="no_location">Din placering kunne ikke findes. Tryk i stedet på kortet, hvor din grund ligger.</string>
+    <string name="about_title">Om Nissen</string>
+    <string name="about_text">I nordisk folketro er nissen en lille, gråskægget gammel mand med rød hue, som bor på gården og våger over den, mest om natten. Behandler man ham godt – en skål grød med en klat smør juleaften – går det godt for gården. Glemmer man ham, kan han finde på drillerier.\n\nAppen viser, hvor din nisse måske er lige nu. Det hele er på skrømt: nissen vandrer tilfældigt rundt, mest når det er mørkt, hviler ind imellem, sover om dagen og smutter nogle gange lidt uden for grunden.</string>
+    <string name="about_privacy">Din placering bruges kun på telefonen til at placere grunden på kortet. Til gadebilledet sendes grundens placering til Google. Kort © OpenStreetMap-bidragydere, OpenFreeMap. Gadebillede © Google.</string>
+    <string name="sv_button">Nissen kan ses i gadebilledet!</string>
+    <string name="sv_left">%1$d tilbage i dag</string>
+    <string name="sv_none_left">Ikke flere gadebilleder i dag. I morgen kan du kigge igen.</string>
+    <string name="sv_behind">Nissen er bag huset lige nu</string>
+    <string name="sv_out_of_view">Nissen er lige uden for billedet – vend dig om</string>
+    <string name="sv_none">Google har intet gadebillede nær grunden</string>
+    <string name="trial_reminder">Prøveperioden slutter snart. Derefter koster Nissen %1$s om året.</string>
+    <string name="locked_title">Prøveperioden er slut</string>
+    <string name="locked_text">Nissen koster %1$s om året. Pengene går til kortet og gadebillederne.</string>
+    <string name="subscribe">Abonner</string>
+    <string name="restore">Gendan køb</string>
+    <string name="terms">Fornyes automatisk hvert år, indtil du opsiger abonnementet i butikkens indstillinger.</string>
+    <string name="privacy_link">Privatliv</string>
+    <string name="eula_link">Vilkår for brug</string>
+    <string name="store_unavailable">Butikken kan ikke nås lige nu. Prøv igen senere.</string>
+    <string name="thanks">Tak! Nu er nissen din.</string>
+</resources>

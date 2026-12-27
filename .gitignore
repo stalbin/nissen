@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.env
+*.jks
+# Android/Gradle
+/android/**/build/
+/android/.gradle/
+/android/.kotlin/
+/android/local.properties
+/android/keystore.properties
+# iPhone (skapas av XcodeGen)
+/ios/Nissen.xcodeproj/
+/ios/*.log

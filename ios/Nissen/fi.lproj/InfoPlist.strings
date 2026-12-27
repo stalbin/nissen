@@ -1,0 +1,3 @@
+/* Skapad av tools/texter.py ur texter.json. Ändra inte här. */
+"CFBundleDisplayName" = "Nissen";
+"NSLocationWhenInUseUsageDescription" = "Sijaintiasi käytetään tonttisi sijoittamiseen kartalle. Se pysyy puhelimessa.";

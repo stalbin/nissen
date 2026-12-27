@@ -1,0 +1,206 @@
+import CoreLocation
+import GoogleMaps
+import SwiftUI
+
+/// Gatubilden från Google Street View, med nissen inritad där han är på tomten. Samma regler som i Android-appen.
+///
+/// Varje gång gatubilden öppnas kostar det pengar hos Google, så den kan öppnas högst `perDay` gånger per dygn.
+/// Googles metadatatjänst (gratis) ger var kameran närmast tomten stod, så att appen vet om nissen syns från vägen.
+/// Nyckeln (GMSApiKey i Info.plist) läggs in vid bygget; saknas den finns ingen gatubild i appen.
+enum StreetView {
+    static let perDay = 2
+    private static let cameraHeight = 2.5
+    private static let nisseHeight = 0.9
+
+    static var apiKey: String {
+        let k = (Bundle.main.object(forInfoDictionaryKey: "GMSApiKey") as? String ?? "").trimmingCharacters(in: .whitespaces)
+        return k.hasPrefix("$(") ? "" : k
+    }
+    static var enabled: Bool { !apiKey.isEmpty }
+
+    static func start() { if enabled { GMSServices.provideAPIKey(apiKey) } }
+
+    /// Var Googles kamera närmast tomten stod, eller nil om det inte finns någon gatubild inom 60 meter.
+    static func nearestCamera(_ plot: Plot) async -> CLLocationCoordinate2D? {
+        guard enabled, var c = URLComponents(string: "https://maps.googleapis.com/maps/api/streetview/metadata") else { return nil }
+        c.queryItems = [
+            URLQueryItem(name: "location", value: "\(plot.lat),\(plot.lon)"),
+            URLQueryItem(name: "radius", value: "60"),
+            URLQueryItem(name: "source", value: "outdoor"),
+            URLQueryItem(name: "key", value: apiKey),
+        ]
+        guard let url = c.url else { return nil }
+        var req = URLRequest(url: url)
+        req.timeoutInterval = 10
+        // Nyckeln är låst till appen: Google kontrollerar bundle-id
+        req.setValue(Bundle.main.bundleIdentifier, forHTTPHeaderField: "X-Ios-Bundle-Identifier")
+        guard let (data, _) = try? await URLSession.shared.data(for: req),
+              let j = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              j["status"] as? String == "OK", let loc = j["location"] as? [String: Double],
+              let lat = loc["lat"], let lng = loc["lng"] else { return nil }
+        return CLLocationCoordinate2D(latitude: lat, longitude: lng)
+    }
+
+    // MARK: Geometri
+
+    private static func meters(_ from: CLLocationCoordinate2D, _ to: CLLocationCoordinate2D) -> (x: Double, y: Double) {
+        ((to.longitude - from.longitude) * 111_320 * cos(from.latitude * .pi / 180), (to.latitude - from.latitude) * 111_320)
+    }
+
+    private static func bearing(_ v: (x: Double, y: Double)) -> Double {
+        (atan2(v.x, v.y) * 180 / .pi + 360).truncatingRemainder(dividingBy: 360)
+    }
+
+    private static func angleDiff(_ a: Double, _ b: Double) -> Double {
+        abs((a - b + 540).truncatingRemainder(dividingBy: 360) - 180)
+    }
+
+    static func bearingToPlot(_ cam: CLLocationCoordinate2D, _ plot: Plot) -> Double { bearing(meters(cam, plot.center)) }
+
+    /// Nissen syns om han är närmare kameran än tomtens mitt och inte mer än 40 grader åt sidan.
+    static func nisseInFront(_ cam: CLLocationCoordinate2D, _ plot: Plot, _ spot: NisseWalk.Spot) -> Bool {
+        let n = meters(cam, plot.coordinate(spot)), p = meters(cam, plot.center)
+        let dn = hypot(n.x, n.y), dp = hypot(p.x, p.y)
+        return dn < dp - 0.15 * plot.radius && dn > 2 && angleDiff(bearing(n), bearing(p)) < 40
+    }
+
+    /// Riktningen till nissen: bäring, och lutning (grader) ner till fötterna och till luvan.
+    static func look(_ cam: CLLocationCoordinate2D, _ plot: Plot, _ spot: NisseWalk.Spot) -> (bearing: Double, feet: Double, head: Double) {
+        let v = meters(cam, plot.coordinate(spot))
+        let d = max(1.5, hypot(v.x, v.y))
+        return (bearing(v), atan(-cameraHeight / d) * 180 / .pi, atan((nisseHeight - cameraHeight) / d) * 180 / .pi)
+    }
+
+    // MARK: Högst två per dygn
+
+    private static var today: String {
+        let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"; return f.string(from: Date())
+    }
+
+    static var leftToday: Int {
+        let d = UserDefaults.standard
+        let used = d.string(forKey: "gatubild.dag") == today ? d.integer(forKey: "gatubild.antal") : 0
+        return max(0, perDay - used)
+    }
+
+    static func countOne() {
+        let d = UserDefaults.standard
+        let used = perDay - leftToday
+        d.set(today, forKey: "gatubild.dag")
+        d.set(used + 1, forKey: "gatubild.antal")
+    }
+}
+
+/// Googles gatubild som SwiftUI-vy. Rapporterar var kameran står och när den vrids.
+struct PanoramaView: UIViewRepresentable {
+    let plot: Plot
+    @Binding var camera: CLLocationCoordinate2D?
+    @Binding var missing: Bool
+    let onMove: (GMSPanoramaView) -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
+
+    func makeUIView(context: Context) -> GMSPanoramaView {
+        let v = GMSPanoramaView(frame: .zero)
+        v.delegate = context.coordinator
+        v.streetNamesHidden = true
+        v.navigationLinksHidden = true
+        v.navigationGestures = false
+        v.moveNearCoordinate(plot.center, radius: 60, source: .outside)
+        return v
+    }
+
+    func updateUIView(_ v: GMSPanoramaView, context: Context) { context.coordinator.parent = self }
+
+    final class Coordinator: NSObject, GMSPanoramaViewDelegate {
+        var parent: PanoramaView
+        init(_ p: PanoramaView) { parent = p }
+
+        func panoramaView(_ view: GMSPanoramaView, didMoveTo panorama: GMSPanorama?) {
+            guard let panorama else { parent.missing = true; return }
+            parent.camera = panorama.coordinate
+            // Titta mot tomtens mitt
+            view.camera = GMSPanoramaCamera(heading: StreetView.bearingToPlot(panorama.coordinate, parent.plot), pitch: -4, zoom: 1)
+            parent.onMove(view)
+        }
+
+        func panoramaView(_ view: GMSPanoramaView, error: Error, onMoveNearCoordinate coordinate: CLLocationCoordinate2D) {
+            parent.missing = true
+        }
+
+        func panoramaView(_ view: GMSPanoramaView, didMove camera: GMSPanoramaCamera) { parent.onMove(view) }
+    }
+}
+
+/// Gatubilden med nissen.
+struct StreetViewScreen: View {
+    let plot: Plot
+    let seed: Int32
+    let onClose: () -> Void
+    @State private var camera: CLLocationCoordinate2D?
+    @State private var missing = false
+    @State private var pano: GMSPanoramaView?
+    @State private var tick = 0
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { ctx in
+            let spot = NisseWalk.position(seed, ctx.date)
+            let front = camera.map { StreetView.nisseInFront($0, plot, spot) || spot.dist > 1.0 } ?? false
+            let place = front ? placement(spot) : nil
+            ZStack(alignment: .topLeading) {
+                // Gatubilden och nissen i samma koordinater (hela skärmen)
+                ZStack(alignment: .topLeading) {
+                    PanoramaView(plot: plot, camera: $camera, missing: $missing) { v in pano = v; tick += 1 }
+                    if let place {
+                        TomteView()
+                            .frame(width: place.height * 0.87, height: place.height)
+                            .position(x: place.feet.x, y: place.feet.y - place.height / 2)
+                            .allowsHitTesting(false)
+                    }
+                }
+                .ignoresSafeArea()
+                HStack(alignment: .top) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(LocalizedStringKey(statusKey(spot: spot, date: ctx.date, front: front, visible: place != nil))).font(.headline)
+                        Text("pretend").font(.footnote).foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 16).padding(.vertical, 12)
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
+                    Button(action: onClose) { Image(systemName: "xmark").padding(12) }
+                        .background(.regularMaterial, in: Circle())
+                }
+                .padding(12)
+            }
+        }
+    }
+
+    private func statusKey(spot: NisseWalk.Spot, date: Date, front: Bool, visible: Bool) -> String {
+        if missing { return "sv_none" }
+        if camera == nil { return "sv_button" }
+        if !front { return "sv_behind" }
+        if !visible { return "sv_out_of_view" }
+        switch NisseWalk.state(seed, date) {
+        case .walking: return "status_walking"
+        case .resting: return "status_resting"
+        case .outside: return "status_outside"
+        case .sleeping: return "status_sleeping"
+        }
+    }
+
+    /// Var nissens fötter hamnar på skärmen och hur hög han blir, eller nil om han inte syns i bilden.
+    private func placement(_ spot: NisseWalk.Spot) -> (feet: CGPoint, height: CGFloat)? {
+        _ = tick
+        guard let pano, let cam = camera else { return nil }
+        let l = StreetView.look(cam, plot, spot)
+        // Bakom kameran eller långt åt sidan: inte i bilden
+        let fov = 90.0 / pow(2, Double(pano.camera.zoom) - 1)
+        let side = abs((l.bearing - pano.camera.orientation.heading + 540).truncatingRemainder(dividingBy: 360) - 180)
+        guard side < fov / 2 + 5 else { return nil }
+        let feet = pano.point(for: GMSOrientation(heading: l.bearing, pitch: l.feet))
+        let head = pano.point(for: GMSOrientation(heading: l.bearing, pitch: l.head))
+        let h = max(6, feet.y - head.y)
+        guard pano.bounds.insetBy(dx: -h, dy: -h).contains(feet) else { return nil }
+        return (feet, h)
+    }
+}

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nissen – gatubild (skiss)</title>
+<!-- Skiss av hur Street View-läget kan se ut. Bilden är ritad: i appen är det Googles riktiga foto av huset. -->
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #2a2a2e; display: flex; gap: 24px; justify-content: center; align-items: flex-start; padding: 20px; color: #eee; }
+  .phone { position: relative; width: 390px; height: 800px; border-radius: 44px; overflow: hidden; border: 10px solid #111; background: #000; box-shadow: 0 10px 40px #0008; }
+  svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .top { position: absolute; left: 12px; right: 12px; top: 44px; display: flex; gap: 8px; align-items: center; }
+  .card { background: rgba(255,255,255,.93); color: #111; border-radius: 14px; padding: 12px 16px; box-shadow: 0 2px 8px #0003; flex: 1; }
+  .card b { display: block; font-size: 17px; }
+  .card small { color: #666; }
+  .x { width: 40px; height: 40px; border-radius: 20px; border: 0; background: rgba(255,255,255,.93); font-size: 18px; }
+  .google { position: absolute; left: 14px; bottom: 18px; font: 600 15px/1 Arial, sans-serif; color: #fff; text-shadow: 0 1px 3px #000; letter-spacing: .2px; }
+  .copy { position: absolute; right: 12px; bottom: 18px; font-size: 10px; color: #fffc; text-shadow: 0 1px 2px #000; }
+  .compass { position: absolute; right: 14px; top: 140px; width: 40px; height: 40px; border-radius: 20px; background: rgba(255,255,255,.9); display: grid; place-items: center; color: #b3202b; font-weight: 700; }
+  .stamp { position: absolute; left: 0; right: 0; top: 46%; text-align: center; font-size: 13px; color: #fff; background: #0006; padding: 6px; }
+  .panel { width: 320px; font-size: 14px; line-height: 1.45; }
+  .panel h2 { margin: 0 0 8px; }
+  .panel button { font: inherit; border: 0; border-radius: 20px; padding: 9px 14px; margin: 0 6px 6px 0; background: #F3DDDD; color: #6b1016; cursor: pointer; }
+  .panel button.on { background: #B3202B; color: #fff; }
+  a { color: #f3b3b3; }
+  #nisse { transition: transform 0s; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <svg class="scene" viewBox="0 0 390 800" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a45"/><stop offset="1" stop-color="#5b6f8f"/></linearGradient>
+      <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9e2ec"/><stop offset="1" stop-color="#f4f7fa"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="390" height="800" fill="url(#sky)"/>
+    <!-- skog i bakgrunden -->
+    <path d="M0,360 L20,310 L35,345 L55,290 L75,350 L95,300 L115,350 L135,295 L160,355 L390,355 L390,330 L370,290 L350,340 L330,300 L310,345 L290,305 L270,350 L250,355 L0,370 Z" fill="#1d2b2a"/>
+    <!-- snö på marken -->
+    <path d="M0,360 Q195,345 390,360 L390,800 L0,800 Z" fill="url(#snow)"/>
+    <!-- huset: rött med vita knutar -->
+    <g>
+      <rect x="95" y="300" width="200" height="120" fill="#9b2423"/>
+      <path d="M80,305 L195,235 L310,305 Z" fill="#2f2f33"/>
+      <path d="M86,302 L195,236 L304,302" fill="none" stroke="#f4f7fa" stroke-width="7" stroke-linejoin="round"/>
+      <rect x="95" y="300" width="8" height="120" fill="#f1ece3"/><rect x="287" y="300" width="8" height="120" fill="#f1ece3"/>
+      <rect x="245" y="245" width="16" height="40" fill="#5a2a24"/>
+      <g fill="#ffd98a" stroke="#f1ece3" stroke-width="4">
+        <rect x="118" y="325" width="34" height="38"/><rect x="238" y="325" width="34" height="38"/>
+      </g>
+      <path d="M135,325 v38 M118,344 h34 M255,325 v38 M238,344 h34" stroke="#f1ece3" stroke-width="2.5"/>
+      <rect x="178" y="345" width="34" height="75" fill="#3c4a3a" stroke="#f1ece3" stroke-width="4"/>
+      <circle cx="207" cy="384" r="2.5" fill="#d8c27a"/>
+      <circle cx="195" cy="340" r="40" fill="url(#glow)"/>
+      <rect x="166" y="420" width="58" height="8" fill="#c9d3dd"/>
+    </g>
+    <!-- ladugården till vänster, längre bort -->
+    <g opacity=".9">
+      <rect x="10" y="335" width="70" height="45" fill="#7d1f1e"/><path d="M4,338 L45,312 L86,338 Z" fill="#2f2f33"/>
+      <rect x="35" y="352" width="20" height="28" fill="#5a2a24"/>
+    </g>
+    <!-- gran -->
+    <path d="M340,420 L318,420 L340,380 L325,380 L345,340 L332,340 L350,300 L368,340 L355,340 L375,380 L360,380 L382,420 L360,420 L360,435 L340,435 Z" fill="#203a2c"/>
+    <path d="M330,378 l40,0 M336,338 l28,0" stroke="#e8eef4" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    <!-- staket och grind mot vägen -->
+    <g stroke="#e9e4da" stroke-width="5">
+      <path d="M0,520 L150,505 M240,505 L390,520"/>
+      <path d="M0,540 L150,525 M240,525 L390,540"/>
+    </g>
+    <g fill="#f1ece3"><rect x="20" y="505" width="7" height="45"/><rect x="60" y="501" width="7" height="45"/><rect x="100" y="497" width="7" height="45"/><rect x="143" y="493" width="7" height="45"/><rect x="240" y="493" width="7" height="45"/><rect x="283" y="497" width="7" height="45"/><rect x="323" y="501" width="7" height="45"/><rect x="363" y="505" width="7" height="45"/></g>
+    <!-- gången från grinden till dörren -->
+    <path d="M150,545 L240,545 L212,428 L178,428 Z" fill="#c5ced8"/>
+    <!-- vägen i förgrunden -->
+    <path d="M0,640 Q195,600 390,640 L390,800 L0,800 Z" fill="#7a8088"/>
+    <path d="M0,700 Q195,670 390,700" stroke="#e8eef4" stroke-width="5" stroke-dasharray="30 26" fill="none"/>
+    <path d="M0,640 Q195,600 390,640" stroke="#eef2f6" stroke-width="10" fill="none" opacity=".8"/>
+    <!-- fotspår i snön -->
+    <g id="steps" fill="#a9b6c4" opacity=".7"></g>
+    <!-- nissen (placeras av skriptet) -->
+    <g id="nisse">
+      <ellipse cx="0" cy="-2" rx="15" ry="4" fill="#0004"/>
+      <path d="M0,-55 L18,-4 L-18,-4 Z" fill="#6E6E76"/>
+      <circle cx="0" cy="-53" r="9" fill="#F2C8AA"/>
+      <path d="M-11,-51 Q0,-20 11,-51 Z" fill="#fff"/>
+      <circle cx="0" cy="-49" r="2.5" fill="#DE9682"/>
+      <path d="M-14,-57 Q-8,-92 18,-84 Q6,-76 12,-57 Z" fill="#C81E28"/>
+      <circle cx="19" cy="-84" r="4.5" fill="#fff"/>
+    </g>
+    <!-- snöfall -->
+    <g id="flakes" fill="#fff"></g>
+  </svg>
+  <div class="top">
+    <div class="card"><b id="status">Nissen smyger förbi grinden</b><small>Bara på låtsas – ingen kan se nissen på riktigt</small></div>
+    <button class="x" title="Stäng">✕</button>
+  </div>
+  <div class="compass">N</div>
+  <div class="stamp" id="behind" hidden>Nissen är på baksidan av huset just nu</div>
+  <div class="google">Ritad bild · i appen Googles foto</div>
+</div>
+
+<div class="panel">
+  <h2>Gatubilden – skiss</h2>
+  <p>Så kan Street View-läget se ut. <b>Huset här är ritat</b>: i appen är det Googles riktiga foto taget från vägen, riktat mot tomtens mitt.</p>
+  <p>Nissen placeras i bilden där han är på tomten just då, mindre ju längre bort han är. På baksidan ritas han inte (han skulle synas genom huset), utan bilden säger var han är.</p>
+  <p>Prova:</p>
+  <p>
+    <button data-mode="walk" class="on">Smyger förbi</button>
+    <button data-mode="door">Vid dörren</button>
+    <button data-mode="barn">Vid ladugården</button>
+    <button data-mode="behind">På baksidan</button>
+  </p>
+  <p>I appen öppnas bilden med knappen <i>Nissen syns i gatubilden!</i>, som bara finns när han är på framsidan och Google har en gatubild nära tomten.</p>
+  <p><a href="index.html">← Tillbaka till kartan</a></p>
+</div>
+
+<script>
+const nisse = document.getElementById('nisse'), steps = document.getElementById('steps');
+const status = document.getElementById('status'), behind = document.getElementById('behind');
+let mode = 'walk', t0 = performance.now(), trail = [];
+// Vägar i bilden: [x, y] där y styr storleken (längre bort = högre upp = mindre)
+const paths = {
+  walk: [[20, 600], [120, 585], [195, 560], [200, 470], [230, 450], [330, 470], [370, 590]],
+  door: [[196, 470], [196, 445], [205, 440], [190, 445]],
+  barn: [[90, 420], [60, 395], [40, 392], [70, 400]],
+};
+const texts = { walk: 'Nissen smyger förbi grinden', door: 'Nissen tittar in genom dörren', barn: 'Nissen går mot ladugården', behind: 'Nissen är bakom huset' };
+function at(p, f) {
+  const n = p.length - 1, x = f * n, i = Math.min(n - 1, Math.floor(x)), g = x - i, s = g * g * (3 - 2 * g);
+  return [p[i][0] + (p[i + 1][0] - p[i][0]) * s, p[i][1] + (p[i + 1][1] - p[i][1]) * s];
+}
+function scaleFor(y) { return 0.35 + (y - 380) / 260 * 0.75; }
+function frame(now) {
+  const hidden = mode === 'behind';
+  nisse.style.display = hidden ? 'none' : '';
+  behind.hidden = !hidden;
+  if (!hidden) {
+    const p = paths[mode], dur = mode === 'walk' ? 16000 : 9000;
+    const f = ((now - t0) % (dur * 2)) / dur, ff = f > 1 ? 2 - f : f; // fram och tillbaka
+    const [x, y] = at(p, ff);
+    const bob = Math.abs(Math.sin(now / 180)) * 2.5;
+    const sc = scaleFor(y);
+    const dir = (f > 1 ? -1 : 1) * (p[p.length - 1][0] >= p[0][0] ? 1 : -1);
+    nisse.setAttribute('transform', `translate(${x},${y - bob * sc}) scale(${sc * dir},${sc})`);
+    if (!trail.length || Math.hypot(trail[trail.length - 1][0] - x, trail[trail.length - 1][1] - y) > 9 * sc) {
+      trail.push([x, y, sc]); if (trail.length > 40) trail.shift();
+      steps.innerHTML = trail.map(([a, b, s], i) => `<ellipse cx="${a + (i % 2 ? 3 : -3) * s}" cy="${b}" rx="${3 * s}" ry="${1.5 * s}"/>`).join('');
+    }
+  }
+  status.textContent = texts[mode];
+  requestAnimationFrame(frame);
+}
+// snöfall
+const flakes = document.getElementById('flakes'), fl = Array.from({ length: 70 }, () => [Math.random() * 390, Math.random() * 800, 0.6 + Math.random() * 1.8, Math.random() * 6]);
+setInterval(() => {
+  fl.forEach(f => { f[1] += f[2] * 0.9; f[0] += Math.sin((f[1] + f[3] * 50) / 40) * 0.3; if (f[1] > 800) { f[1] = -5; f[0] = Math.random() * 390; } });
+  flakes.innerHTML = fl.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" opacity=".8"/>`).join('');
+}, 40);
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+  mode = b.dataset.mode; t0 = performance.now(); trail = []; steps.innerHTML = '';
+  document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x === b));
+});
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

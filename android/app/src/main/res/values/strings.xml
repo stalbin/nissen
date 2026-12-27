@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Skapad av tools/texter.py ur texter.json. Ändra inte här. -->
+<resources>
+    <string name="app_name">Nissen</string>
+    <string name="status_walking">The nisse is padding around the yard</string>
+    <string name="status_resting">The nisse is standing still, listening</string>
+    <string name="status_outside">The nisse has slipped outside the yard!</string>
+    <string name="status_sleeping">The nisse is taking a nap</string>
+    <string name="pretend">Just pretend – nobody can really see the nisse</string>
+    <string name="first_hint">Where does your nisse live? Tap My location or point out your yard on the map.</string>
+    <string name="move_plot">Move the yard</string>
+    <string name="edit_hint">Tap the map where your yard is and use the slider to set its size.</string>
+    <string name="size">Radius: %1$d m</string>
+    <string name="my_location">My location</string>
+    <string name="done">Done</string>
+    <string name="trail">Tracks</string>
+    <string name="close">Close</string>
+    <string name="no_location">Your location could not be found. Tap the map where your yard is instead.</string>
+    <string name="about_title">About Nissen</string>
+    <string name="about_text">In Nordic folklore the nisse, or tomte, is a small grey-bearded old man in a red cap who lives on the farm and watches over it, mostly at night. Treat him well – a bowl of porridge with a knob of butter on Christmas Eve – and the farm prospers. Forget him, and he may play tricks on you.\n\nThis app shows where your nisse might be right now. It is all make-believe: the nisse wanders at random, mostly after dark, rests now and then, sleeps during the day and sometimes sneaks just outside the yard.</string>
+    <string name="about_privacy">Your location is only used on the phone to place the yard on the map. For the street view, the yard\'s position is sent to Google. Map © OpenStreetMap contributors, OpenFreeMap. Street view © Google.</string>
+    <string name="sv_button">The nisse can be seen in the street view!</string>
+    <string name="sv_left">%1$d left today</string>
+    <string name="sv_none_left">No more street views today. You can look again tomorrow.</string>
+    <string name="sv_behind">The nisse is behind the house right now</string>
+    <string name="sv_out_of_view">The nisse is just outside the picture – turn around</string>
+    <string name="sv_none">Google has no street view near the yard</string>
+    <string name="trial_reminder">Your free trial ends soon. After that Nissen costs %1$s a year.</string>
+    <string name="locked_title">The free trial is over</string>
+    <string name="locked_text">Nissen costs %1$s a year. The money pays for the map and the street views.</string>
+    <string name="subscribe">Subscribe</string>
+    <string name="restore">Restore purchase</string>
+    <string name="terms">Renews automatically every year until you cancel it in the store\'s subscription settings.</string>
+    <string name="privacy_link">Privacy</string>
+    <string name="eula_link">Terms of use</string>
+    <string name="store_unavailable">The store cannot be reached right now. Please try again later.</string>
+    <string name="thanks">Thank you! The nisse is yours.</string>
+</resources>

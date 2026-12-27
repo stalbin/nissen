@@ -1,0 +1,430 @@
+package app.nissen
+
+import android.Manifest
+import android.annotation.SuppressLint
+import android.content.Context
+import android.content.pm.PackageManager
+import android.location.Location
+import android.location.LocationManager
+import android.os.Bundle
+import android.os.CancellationSignal
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.content.ContextCompat
+import androidx.core.location.LocationManagerCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import kotlinx.coroutines.delay
+import org.maplibre.android.MapLibre
+import org.maplibre.android.camera.CameraUpdateFactory
+import org.maplibre.android.geometry.LatLng
+import org.maplibre.android.geometry.LatLngBounds
+import org.maplibre.android.maps.MapLibreMap
+import org.maplibre.android.maps.MapView
+import org.maplibre.android.maps.Style
+import org.maplibre.android.style.layers.FillLayer
+import org.maplibre.android.style.layers.LineLayer
+import org.maplibre.android.style.layers.PropertyFactory
+import org.maplibre.android.style.layers.SymbolLayer
+import org.maplibre.android.style.sources.GeoJsonSource
+import org.maplibre.geojson.Feature
+import org.maplibre.geojson.FeatureCollection
+import org.maplibre.geojson.LineString
+import org.maplibre.geojson.Point
+import org.maplibre.geojson.Polygon
+
+/** Kartbilder från OpenFreeMap: gratis, utan nyckel, byggda på OpenStreetMap. */
+private const val STYLE = "https://tiles.openfreemap.org/styles/liberty"
+
+class MainActivity : ComponentActivity() {
+    private lateinit var billing: Billing
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        val settings = Settings(this)
+        val store = TrialStore(this)
+        billing = Billing(this, store)
+        setContent {
+            val dark = isSystemInDarkTheme()
+            val colors = if (dark) darkColorScheme(primary = Color(0xFFE05A5A))
+            else lightColorScheme(primary = Color(0xFFB3202B))
+            MaterialTheme(colorScheme = colors) {
+                val subscribed by billing.subscribed.collectAsState()
+                val now = remember { mutableLongStateOf(System.currentTimeMillis()) }
+                LaunchedEffect(Unit) { while (true) { delay(60_000); now.longValue = System.currentTimeMillis() } }
+                val phase = remember(subscribed, now.longValue) { store.phase() }
+                if (phase == TrialPolicy.Phase.LOCKED) LockedScreen(billing) { billing.buy(this) }
+                else NissenScreen(settings, billing, reminder = phase == TrialPolicy.Phase.REMINDER)
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        billing.refresh()
+    }
+}
+
+@Composable
+fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
+    val context = LocalContext.current
+    val price by billing.price.collectAsState()
+    val billingMessage by billing.message.collectAsState()
+    var streetOpen by remember { mutableStateOf(false) }
+    var camera by remember { mutableStateOf<StreetView.Camera?>(null) }
+    var plot by remember { mutableStateOf(settings.plot) }
+    var editing by remember { mutableStateOf(false) }
+    var showTrail by remember { mutableStateOf(settings.showTrail) }
+    var showAbout by remember { mutableStateOf(false) }
+    var message by remember { mutableStateOf<String?>(null) }
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    val noLocation = stringResource(R.string.no_location)
+    val noneLeft = stringResource(R.string.sv_none_left)
+    val reminderText = stringResource(R.string.trial_reminder, price ?: "1 €")
+    val thanks = stringResource(R.string.thanks)
+    val unavailable = stringResource(R.string.store_unavailable)
+    LaunchedEffect(reminder) { if (reminder) message = reminderText }
+    LaunchedEffect(billingMessage) {
+        when (billingMessage) {
+            Billing.Message.THANKS -> message = thanks
+            Billing.Message.UNAVAILABLE -> message = unavailable
+            null -> {}
+        }
+        billing.clearMessage()
+    }
+    // Var Googles närmaste gatubild togs (gratis att fråga); behövs för att veta om nissen syns från vägen
+    LaunchedEffect(plot) { camera = plot?.let { StreetView.nearestCamera(context, it) } }
+    BackHandler(streetOpen) { streetOpen = false }
+
+    LaunchedEffect(Unit) {
+        while (true) {
+            now = System.currentTimeMillis()
+            delay(1000)
+        }
+    }
+
+    fun savePlot(p: Plot) {
+        plot = p
+        settings.plot = p
+    }
+
+    val askLocation = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { res ->
+        if (res.values.any { it }) currentLocation(context) { loc ->
+            if (loc == null) message = noLocation
+            else savePlot(Plot(loc.latitude, loc.longitude, plot?.radius ?: Plot.DEFAULT_RADIUS))
+        } else {
+            message = noLocation
+            editing = true
+        }
+    }
+    fun locate() = askLocation.launch(
+        arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+    )
+
+    Box(Modifier.fillMaxSize()) {
+        NisseMap(
+            plot = plot,
+            seed = settings.seed,
+            now = now,
+            showTrail = showTrail,
+            onTap = { ll ->
+                if (editing) savePlot(Plot(ll.latitude, ll.longitude, plot?.radius ?: Plot.DEFAULT_RADIUS))
+            },
+        )
+
+        Column(
+            Modifier.fillMaxSize().safeDrawingPadding().padding(12.dp),
+            verticalArrangement = Arrangement.SpaceBetween,
+        ) {
+            StatusCard(plot, settings.seed, now, editing)
+
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                val cam = camera
+                val p = plot
+                if (!editing && cam != null && p != null &&
+                    StreetView.nisseInFront(cam, p, NisseWalk.position(settings.seed, now))
+                ) {
+                    val left = StreetView.leftToday(context)
+                    StreetViewButton(left) {
+                        if (left == 0) message = noneLeft
+                        else { StreetView.countOne(context); streetOpen = true }
+                    }
+                }
+                message?.let {
+                    Card(Modifier.fillMaxWidth()) {
+                        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(it, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                            TextButton({ message = null }) { Text(stringResource(R.string.close)) }
+                        }
+                    }
+                }
+                if (editing) {
+                    Card(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(12.dp)) {
+                            Text(stringResource(R.string.edit_hint), style = MaterialTheme.typography.bodyMedium)
+                            val r = plot?.radius ?: Plot.DEFAULT_RADIUS
+                            Text(stringResource(R.string.size, r.toInt()), Modifier.padding(top = 8.dp))
+                            Slider(
+                                value = r.toFloat(),
+                                onValueChange = { v -> plot?.let { savePlot(it.copy(radius = v.toDouble())) } },
+                                valueRange = Plot.MIN_RADIUS.toFloat()..Plot.MAX_RADIUS.toFloat(),
+                                enabled = plot != null,
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                FilledTonalButton(::locate) { Text(stringResource(R.string.my_location)) }
+                                Spacer(Modifier.weight(1f))
+                                Button({ editing = false }, enabled = plot != null) { Text(stringResource(R.string.done)) }
+                            }
+                        }
+                    }
+                } else {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        FilledTonalButton({ editing = true }) { Text(stringResource(R.string.move_plot)) }
+                        FilterChip(
+                            selected = showTrail,
+                            onClick = { showTrail = !showTrail; settings.showTrail = showTrail },
+                            label = { Text(stringResource(R.string.trail)) },
+                        )
+                        Spacer(Modifier.weight(1f))
+                        FilledTonalButton({ showAbout = true }) { Text("i") }
+                    }
+                }
+            }
+        }
+    }
+
+    plot?.let { p -> if (streetOpen) StreetViewScreen(p, settings.seed, now) { streetOpen = false } }
+
+    // Första gången: fråga efter platsen så att tomten hamnar rätt
+    LaunchedEffect(Unit) { if (plot == null) { editing = true; locate() } }
+
+    if (showAbout) AlertDialog(
+        onDismissRequest = { showAbout = false },
+        confirmButton = { TextButton({ showAbout = false }) { Text(stringResource(R.string.close)) } },
+        title = { Text(stringResource(R.string.about_title)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text(stringResource(R.string.about_text))
+                Spacer(Modifier.height(12.dp))
+                Text(stringResource(R.string.about_privacy), style = MaterialTheme.typography.bodySmall)
+            }
+        },
+    )
+}
+
+@Composable
+private fun StatusCard(plot: Plot?, seed: Int, now: Long, editing: Boolean) {
+    val text = when {
+        plot == null -> stringResource(R.string.first_hint)
+        editing -> stringResource(R.string.move_plot)
+        else -> when (NisseWalk.state(seed, now)) {
+            NisseWalk.State.WALKING -> stringResource(R.string.status_walking)
+            NisseWalk.State.RESTING -> stringResource(R.string.status_resting)
+            NisseWalk.State.OUTSIDE -> stringResource(R.string.status_outside)
+            NisseWalk.State.SLEEPING -> stringResource(R.string.status_sleeping)
+        }
+    }
+    Card(
+        Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.93f)),
+    ) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+            Text(text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text(
+                stringResource(R.string.pretend),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+private fun latLng(p: Pair<Double, Double>) = LatLng(p.first, p.second)
+private fun point(p: Pair<Double, Double>) = Point.fromLngLat(p.second, p.first)
+
+@Composable
+private fun NisseMap(plot: Plot?, seed: Int, now: Long, showTrail: Boolean, onTap: (LatLng) -> Unit) {
+    val context = LocalContext.current
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    var map by remember { mutableStateOf<MapLibreMap?>(null) }
+    var style by remember { mutableStateOf<Style?>(null) }
+    val tap by rememberUpdatedState(onTap)
+
+    val mapView = remember {
+        MapLibre.getInstance(context)
+        MapView(context).apply { onCreate(null) }
+    }
+    DisposableEffect(lifecycle) {
+        val obs = LifecycleEventObserver { _, e ->
+            when (e) {
+                Lifecycle.Event.ON_START -> mapView.onStart()
+                Lifecycle.Event.ON_RESUME -> mapView.onResume()
+                Lifecycle.Event.ON_PAUSE -> mapView.onPause()
+                Lifecycle.Event.ON_STOP -> mapView.onStop()
+                else -> {}
+            }
+        }
+        lifecycle.addObserver(obs)
+        if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) mapView.onStart()
+        if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) mapView.onResume()
+        onDispose {
+            lifecycle.removeObserver(obs)
+            mapView.onPause(); mapView.onStop(); mapView.onDestroy()
+        }
+    }
+
+    LaunchedEffect(mapView) {
+        mapView.getMapAsync { m ->
+            map = m
+            m.uiSettings.isRotateGesturesEnabled = false
+            m.uiSettings.isTiltGesturesEnabled = false
+            m.addOnMapClickListener { tap(it); true }
+            // Utan tomt: hela Norden
+            m.cameraPosition = org.maplibre.android.camera.CameraPosition.Builder()
+                .target(LatLng(62.0, 15.0)).zoom(3.5).build()
+            m.setStyle(Style.Builder().fromUri(STYLE)) { s ->
+                s.addImage("tomte", TomteIcon.bitmap(context.resources.displayMetrics.density))
+                s.addSource(GeoJsonSource("tomt"))
+                s.addSource(GeoJsonSource("spar"))
+                s.addSource(GeoJsonSource("nisse"))
+                s.addLayer(FillLayer("tomt-yta", "tomt").withProperties(
+                    PropertyFactory.fillColor("#2E7D32"), PropertyFactory.fillOpacity(0.10f),
+                ))
+                s.addLayer(LineLayer("tomt-kant", "tomt").withProperties(
+                    PropertyFactory.lineColor("#2E7D32"), PropertyFactory.lineWidth(2.5f),
+                    PropertyFactory.lineDasharray(arrayOf(2f, 1.5f)), PropertyFactory.lineOpacity(0.8f),
+                ))
+                s.addLayer(LineLayer("spar-linje", "spar").withProperties(
+                    PropertyFactory.lineColor("#6D4C41"), PropertyFactory.lineWidth(3f),
+                    PropertyFactory.lineDasharray(arrayOf(0.2f, 1.6f)), PropertyFactory.lineOpacity(0.75f),
+                    PropertyFactory.lineCap("round"),
+                ))
+                s.addLayer(SymbolLayer("nisse-ikon", "nisse").withProperties(
+                    PropertyFactory.iconImage("tomte"), PropertyFactory.iconAnchor("bottom"),
+                    PropertyFactory.iconAllowOverlap(true), PropertyFactory.iconIgnorePlacement(true),
+                ))
+                style = s
+            }
+        }
+    }
+
+    // Kameran följer tomten när den flyttas eller ändrar storlek
+    LaunchedEffect(map, plot) {
+        val m = map ?: return@LaunchedEffect
+        val p = plot ?: return@LaunchedEffect
+        val wide = p.copy(radius = p.radius * 1.9)
+        val b = LatLngBounds.Builder().includes(wide.ring(16).map(::latLng)).build()
+        m.animateCamera(CameraUpdateFactory.newLatLngBounds(b, 40), 600)
+    }
+
+    // Tomtgränsen
+    LaunchedEffect(style, plot) {
+        val s = style ?: return@LaunchedEffect
+        val src = s.getSourceAs<GeoJsonSource>("tomt") ?: return@LaunchedEffect
+        val p = plot
+        src.setGeoJson(
+            if (p == null) FeatureCollection.fromFeatures(emptyList())
+            else FeatureCollection.fromFeature(Feature.fromGeometry(Polygon.fromLngLats(listOf(p.ring().map(::point)))))
+        )
+    }
+
+    // Spåret räknas om en gång i minuten
+    val minute = now / 60_000
+    LaunchedEffect(style, plot, showTrail, minute) {
+        val s = style ?: return@LaunchedEffect
+        val src = s.getSourceAs<GeoJsonSource>("spar") ?: return@LaunchedEffect
+        val p = plot
+        src.setGeoJson(
+            if (p == null || !showTrail) FeatureCollection.fromFeatures(emptyList())
+            else FeatureCollection.fromFeature(
+                Feature.fromGeometry(LineString.fromLngLats(NisseWalk.trail(seed, now).map { point(p.toLatLon(it)) }))
+            )
+        )
+    }
+
+    // Nissen själv, varje sekund
+    LaunchedEffect(style, plot, now) {
+        val s = style ?: return@LaunchedEffect
+        val src = s.getSourceAs<GeoJsonSource>("nisse") ?: return@LaunchedEffect
+        val p = plot
+        src.setGeoJson(
+            if (p == null) FeatureCollection.fromFeatures(emptyList())
+            else FeatureCollection.fromFeature(Feature.fromGeometry(point(p.toLatLon(NisseWalk.position(seed, now)))))
+        )
+    }
+
+    AndroidView({ mapView }, Modifier.fillMaxSize())
+}
+
+/** Hämtar telefonens position en gång. Den används bara för att lägga tomten rätt och lämnar aldrig telefonen. */
+@SuppressLint("MissingPermission")
+private fun currentLocation(context: Context, done: (Location?) -> Unit) {
+    val granted = listOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+        .any { ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED }
+    if (!granted) return done(null)
+    val lm = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+    val providers = listOf(LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER)
+        .filter { runCatching { lm.isProviderEnabled(it) }.getOrDefault(false) }
+    val provider = providers.firstOrNull() ?: return done(null)
+    var answered = false
+    val fallback = providers.mapNotNull { runCatching { lm.getLastKnownLocation(it) }.getOrNull() }
+        .maxByOrNull { it.time }
+    LocationManagerCompat.getCurrentLocation(
+        lm, provider, CancellationSignal(), ContextCompat.getMainExecutor(context),
+    ) { loc ->
+        if (!answered) { answered = true; done(loc ?: fallback) }
+    }
+}

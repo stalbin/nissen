@@ -1,0 +1,3 @@
+/* Skapad av tools/texter.py ur texter.json. Ändra inte här. */
+"CFBundleDisplayName" = "Nissen";
+"NSLocationWhenInUseUsageDescription" = "Din placering bruges til at placere din grund på kortet. Den bliver på telefonen.";

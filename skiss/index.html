@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nissen – skiss</title>
+<!-- Klickbar skiss av appen: samma karta som Android (MapLibre + OpenFreeMap) och samma regler som NisseWalk.kt. -->
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #2a2a2e; display: flex; gap: 24px; justify-content: center; align-items: flex-start; padding: 20px; }
+  .phone { position: relative; width: 390px; height: 800px; border-radius: 44px; overflow: hidden; border: 10px solid #111; background: #F4F1EA; box-shadow: 0 10px 40px #0008; }
+  #map { position: absolute; inset: 0; }
+  .ui { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 44px 12px 24px; pointer-events: none; }
+  .ui > * { pointer-events: auto; }
+  .card { background: rgba(255,255,255,.93); border-radius: 14px; padding: 12px 16px; box-shadow: 0 2px 8px #0002; }
+  .card b { display: block; font-size: 17px; }
+  .card small { color: #666; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  button { font: inherit; border: 0; border-radius: 20px; padding: 9px 16px; background: #F3DDDD; color: #6b1016; cursor: pointer; }
+  button.on, button.main { background: #B3202B; color: #fff; }
+  .spacer { flex: 1; }
+  .bottom { display: flex; flex-direction: column; gap: 8px; }
+  input[type=range] { width: 100%; accent-color: #B3202B; }
+  .panel { width: 300px; color: #eee; font-size: 14px; line-height: 1.45; }
+  .panel h2 { margin: 0 0 8px; }
+  .panel select, .panel input { font: inherit; }
+  dialog { border: 0; border-radius: 16px; max-width: 320px; }
+  .maplibregl-ctrl-attrib { font-size: 10px; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div id="map"></div>
+  <div class="ui">
+    <div class="card"><b id="status"></b><small id="pretend"></small></div>
+    <div class="bottom">
+      <div class="card" id="edit" hidden>
+        <div id="editHint"></div>
+        <div id="size" style="margin-top:8px"></div>
+        <input type="range" id="radius" min="10" max="150" value="30">
+        <div class="row"><button id="myLoc"></button><span class="spacer"></span><button class="main" id="done"></button></div>
+      </div>
+      <div class="row" id="buttons">
+        <button id="move"></button><button id="trailBtn" class="on"></button><span class="spacer"></span><button id="info">i</button>
+      </div>
+    </div>
+  </div>
+  <dialog id="about"><h3 id="aboutTitle"></h3><p id="aboutText" style="white-space:pre-line"></p><p><small id="aboutPrivacy"></small></p><button id="closeAbout"></button></dialog>
+</div>
+
+<div class="panel">
+  <h2>Nissen – skiss</h2>
+  <p>Så här ser appen ut i telefonen. Samma karta som Android-versionen och samma regler för hur nissen rör sig.</p>
+  <p><label>Språk <select id="lang"><option>sv</option><option>en</option><option>nb</option><option>da</option><option>is</option><option>fi</option></select></label></p>
+  <p><label>Tid som går <select id="speed"><option value="1">vanlig fart</option><option value="20">20 gånger fortare</option><option value="120" selected>120 gånger fortare</option><option value="600">600 gånger fortare</option></select></label></p>
+  <p>Klockan i skissen: <b id="clock"></b></p>
+  <p>Tryck på <i>Flytta tomten</i> och sedan på kartan för att lägga tomten någon annanstans. Den här skissen startar vid Skansen i Stockholm.</p>
+</div>
+
+<script src="texter.js"></script>
+<script>
+const T = window.TEXTER; // från texter.js, som tools/texter.py skriver ur texter.json
+
+// ---- NisseWalk, samma som NisseWalk.kt ----
+const imul = Math.imul;
+function mix(v) { let h = v | 0; h ^= h >>> 16; h = imul(h, 0x7feb352d); h ^= h >>> 15; h = imul(h, 0x846ca68b | 0); h ^= h >>> 16; return h; }
+function rnd(seed, k, salt) { return (mix(seed ^ mix((k | 0) ^ mix(salt))) >>> 0) / 4294967296; }
+const SEG = 5;
+const hourOf = k => new Date(k * SEG * 60000).getHours();
+const restChance = h => (h >= 10 && h <= 13) ? 0.9 : (h === 8 || h === 9 || h === 14 || h === 15) ? 0.55 : 0.25;
+function favorite(seed, i) { const a = 2 * Math.PI * rnd(seed, -1000 - i, 21), d = 0.25 + 0.6 * rnd(seed, -1000 - i, 22); return [d * Math.cos(a), d * Math.sin(a)]; }
+function target(seed, k) {
+  const r3 = rnd(seed, k, 3);
+  if (r3 < 0.07) { const a = 2 * Math.PI * rnd(seed, k, 1), d = 1.08 + 0.5 * rnd(seed, k, 2); return [d * Math.cos(a), d * Math.sin(a)]; }
+  if (r3 < 0.40) return favorite(seed, Math.min(2, Math.max(0, Math.floor(rnd(seed, k, 4) * 3))));
+  const a = 2 * Math.PI * rnd(seed, k, 1), d = 0.92 * Math.sqrt(rnd(seed, k, 2)); return [d * Math.cos(a), d * Math.sin(a)];
+}
+function waypoint(seed, k) { let j = k; while (j > k - 288 && rnd(seed, j, 5) < restChance(hourOf(j))) j--; return target(seed, j); }
+const smooth = f => f * f * (3 - 2 * f);
+function position(seed, ms) {
+  const m = ms / 60000, k = Math.floor(m / SEG), f = (m - k * SEG) / SEG;
+  const a = waypoint(seed, k), b = waypoint(seed, k + 1), wf = 0.35 + 0.3 * rnd(seed, k, 6);
+  const s = f < wf ? 0 : smooth((f - wf) / (1 - wf));
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]), mv = len > 0.01;
+  const wob = mv ? 0.06 * len * Math.sin(Math.PI * s) * Math.sin(7 * s + rnd(seed, k, 7) * 6) : 0;
+  const nx = mv ? -(b[1] - a[1]) / len : 0, ny = mv ? (b[0] - a[0]) / len : 0;
+  return [a[0] + (b[0] - a[0]) * s + nx * wob, a[1] + (b[1] - a[1]) * s + ny * wob];
+}
+function state(seed, ms) {
+  const p = position(seed, ms), q = position(seed, ms - 4000);
+  if (Math.hypot(...p) > 1) return 'status_outside';
+  if (Math.hypot(p[0] - q[0], p[1] - q[1]) > 0.0005) return 'status_walking';
+  const h = new Date(ms).getHours(); return (h >= 10 && h <= 13) ? 'status_sleeping' : 'status_resting';
+}
+function trail(seed, ms) { const end = Math.floor(ms / 60000) * 60000, out = []; for (let i = 180; i >= 0; i--) out.push(position(seed, end - i * 60000)); out.push(position(seed, ms)); return out; }
+
+// ---- Skissen ----
+const seed = 12345;
+let plot = { lat: 59.3266, lon: 18.1036, radius: 30 }, editing = false, showTrail = true, lang = 'sv';
+let speed = 120, simStart = Date.now(), realStart = Date.now();
+const now = () => simStart + (Date.now() - realStart) * speed;
+const ll = (p, s) => [p.lon + s[0] * p.radius / (111320 * Math.cos(p.lat * Math.PI / 180)), p.lat + s[1] * p.radius / 111320];
+const t = k => (T[lang] || T.en)[k];
+const $ = id => document.getElementById(id);
+
+function tomteImage() {
+  const w = 88, h = 101, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+  const P = (pts, col) => { g.fillStyle = col; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(w * x, h * y) : g.moveTo(w * x, h * y)); g.fill(); };
+  const C = (x, y, r, col) => { g.fillStyle = col; g.beginPath(); g.arc(w * x, h * y, w * r, 0, 7); g.fill(); };
+  g.fillStyle = 'rgba(0,0,0,.27)'; g.beginPath(); g.ellipse(w * .5, h * .935, w * .3, h * .055, 0, 0, 7); g.fill();
+  P([[.5, .45], [.82, .93], [.18, .93]], '#6E6E76');
+  C(.5, .47, .13, '#F2C8AA');
+  g.fillStyle = '#fff'; g.beginPath(); g.moveTo(w * .34, h * .5); g.quadraticCurveTo(w * .5, h * .9, w * .66, h * .5); g.fill();
+  C(.5, .5, .035, '#DE9682');
+  g.fillStyle = '#C81E28'; g.beginPath(); g.moveTo(w * .3, h * .44); g.quadraticCurveTo(w * .42, h * .05, w * .78, h * .12); g.quadraticCurveTo(w * .6, h * .22, w * .7, h * .44); g.fill();
+  C(.8, .13, .06, '#fff');
+  return g.getImageData(0, 0, w, h);
+}
+
+let map;
+function ring(p) { const r = []; for (let i = 0; i <= 72; i++) { const a = 2 * Math.PI * i / 72; r.push(ll(p, [Math.cos(a), Math.sin(a)])); } return r; }
+function focus() { const wide = { ...plot, radius: plot.radius * 1.9 }, r = ring(wide); const b = new maplibregl.LngLatBounds(r[0], r[0]); r.forEach(x => b.extend(x)); map.fitBounds(b, { padding: 20, duration: 600 }); }
+function drawPlot() { map.getSource('tomt').setData({ type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring(plot)] } }); }
+let lastMinute = -1;
+function tick() {
+  const ms = now();
+  $('clock').textContent = new Date(ms).toLocaleString('sv-SE', { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+  $('status').textContent = editing ? t('move_plot') : t(state(seed, ms));
+  if (!map || !map.getSource('nisse')) return;
+  map.getSource('nisse').setData({ type: 'Feature', geometry: { type: 'Point', coordinates: ll(plot, position(seed, ms)) } });
+  const minute = Math.floor(ms / 60000);
+  if (minute !== lastMinute) {
+    lastMinute = minute;
+    map.getSource('spar').setData(showTrail ? { type: 'Feature', geometry: { type: 'LineString', coordinates: trail(seed, ms).map(s => ll(plot, s)) } } : { type: 'FeatureCollection', features: [] });
+  }
+}
+function texts() {
+  $('pretend').textContent = t('pretend'); $('move').textContent = t('move_plot'); $('trailBtn').textContent = t('trail');
+  $('editHint').textContent = t('edit_hint'); $('size').textContent = t('size').replace('%d', plot.radius);
+  $('myLoc').textContent = t('my_location'); $('done').textContent = t('done'); $('closeAbout').textContent = t('close');
+  $('aboutTitle').textContent = t('about_title'); $('aboutText').textContent = t('about_text'); $('aboutPrivacy').textContent = t('about_privacy');
+  tick();
+}
+function start() {
+  map = new maplibregl.Map({ container: 'map', style: 'https://tiles.openfreemap.org/styles/liberty', center: [plot.lon, plot.lat], zoom: 17, dragRotate: false, attributionControl: { compact: true } });
+  map.on('load', () => {
+    map.addImage('tomte', tomteImage(), { pixelRatio: 2 });
+    ['tomt', 'spar', 'nisse'].forEach(id => map.addSource(id, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }));
+    map.addLayer({ id: 'tomt-yta', type: 'fill', source: 'tomt', paint: { 'fill-color': '#2E7D32', 'fill-opacity': 0.10 } });
+    map.addLayer({ id: 'tomt-kant', type: 'line', source: 'tomt', paint: { 'line-color': '#2E7D32', 'line-width': 2.5, 'line-dasharray': [2, 1.5], 'line-opacity': .8 } });
+    map.addLayer({ id: 'spar-linje', type: 'line', source: 'spar', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#6D4C41', 'line-width': 3, 'line-dasharray': [0.2, 1.6], 'line-opacity': .75 } });
+    map.addLayer({ id: 'nisse-ikon', type: 'symbol', source: 'nisse', layout: { 'icon-image': 'tomte', 'icon-anchor': 'bottom', 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
+    drawPlot(); focus(); lastMinute = -1; tick();
+  });
+  map.on('click', e => { if (!editing) return; plot = { ...plot, lat: e.lngLat.lat, lon: e.lngLat.lng }; drawPlot(); focus(); lastMinute = -1; });
+  texts(); setInterval(tick, 1000 / Math.min(4, Math.max(1, speed / 60)));
+}
+$('move').onclick = () => { editing = true; $('edit').hidden = false; $('buttons').hidden = true; tick(); };
+$('done').onclick = () => { editing = false; $('edit').hidden = true; $('buttons').hidden = false; tick(); };
+$('myLoc').onclick = () => { plot = { ...plot, lat: 59.3266, lon: 18.1036 }; drawPlot(); focus(); lastMinute = -1; };
+$('radius').oninput = e => { plot = { ...plot, radius: +e.target.value }; texts(); drawPlot(); focus(); lastMinute = -1; };
+$('trailBtn').onclick = () => { showTrail = !showTrail; $('trailBtn').classList.toggle('on', showTrail); lastMinute = -1; tick(); };
+$('info').onclick = () => $('about').showModal();
+$('closeAbout').onclick = () => $('about').close();
+$('lang').onchange = e => { lang = e.target.value; document.documentElement.lang = lang; texts(); };
+start();
+$('speed').onchange = e => { simStart = now(); realStart = Date.now(); speed = +e.target.value; };
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Själva utseendet sätts i Compose; detta är bara fönstret innan appen ritats. -->
+    <style name="Theme.Nissen" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/bakgrund</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+    <color name="bakgrund">#F4F1EA</color>
+    <color name="ikon_bakgrund">#1F3A5F</color>
+</resources>

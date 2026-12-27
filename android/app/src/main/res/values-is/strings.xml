@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Skapad av tools/texter.py ur texter.json. Ändra inte här. -->
+<resources>
+    <string name="app_name">Nissen</string>
+    <string name="status_walking">Búálfurinn læðist um lóðina</string>
+    <string name="status_resting">Búálfurinn stendur kyrr og hlustar</string>
+    <string name="status_outside">Búálfurinn hefur laumast út fyrir lóðina!</string>
+    <string name="status_sleeping">Búálfurinn fær sér blund</string>
+    <string name="pretend">Bara í plati – enginn getur í alvöru séð búálfinn</string>
+    <string name="first_hint">Hvar býr búálfurinn þinn? Ýttu á Staðsetningin mín eða bentu á lóðina á kortinu.</string>
+    <string name="move_plot">Færa lóðina</string>
+    <string name="edit_hint">Ýttu á kortið þar sem lóðin þín er og notaðu sleðann til að breyta stærðinni.</string>
+    <string name="size">Radíus: %1$d m</string>
+    <string name="my_location">Staðsetningin mín</string>
+    <string name="done">Lokið</string>
+    <string name="trail">Spor</string>
+    <string name="close">Loka</string>
+    <string name="no_location">Ekki tókst að finna staðsetninguna. Ýttu frekar á kortið þar sem lóðin þín er.</string>
+    <string name="about_title">Um Nissen</string>
+    <string name="about_text">Í norrænni þjóðtrú er nissinn, eða búálfurinn, lítill gráskeggjaður karl með rauða húfu sem býr á bænum og gætir hans, aðallega á nóttunni. Ef vel er farið með hann – skál af graut með smjörklípu á aðfangadagskvöld – vegnar bænum vel. Ef hann gleymist getur hann gert ýmsan óskunda.\n\nAppið sýnir hvar búálfurinn þinn gæti verið einmitt núna. Þetta er allt í plati: búálfurinn fer um af handahófi, mest þegar dimmt er, hvílir sig inn á milli, sefur á daginn og laumast stundum aðeins út fyrir lóðina.</string>
+    <string name="about_privacy">Staðsetningin er aðeins notuð í símanum til að setja lóðina á kortið. Vegna götumyndarinnar er staðsetning lóðarinnar send til Google. Kort © OpenStreetMap-framlagsaðilar, OpenFreeMap. Götumynd © Google.</string>
+    <string name="sv_button">Búálfurinn sést á götumyndinni!</string>
+    <string name="sv_left">%1$d eftir í dag</string>
+    <string name="sv_none_left">Ekki fleiri götumyndir í dag. Á morgun geturðu litið aftur.</string>
+    <string name="sv_behind">Búálfurinn er bak við húsið einmitt núna</string>
+    <string name="sv_out_of_view">Búálfurinn er rétt utan myndarinnar – snúðu þér við</string>
+    <string name="sv_none">Google er ekki með götumynd nálægt lóðinni</string>
+    <string name="trial_reminder">Prufutímanum lýkur bráðum. Eftir það kostar Nissen %1$s á ári.</string>
+    <string name="locked_title">Prufutímanum er lokið</string>
+    <string name="locked_text">Nissen kostar %1$s á ári. Peningarnir fara í kortið og götumyndirnar.</string>
+    <string name="subscribe">Gerast áskrifandi</string>
+    <string name="restore">Endurheimta kaup</string>
+    <string name="terms">Endurnýjast sjálfkrafa á hverju ári þar til þú segir áskriftinni upp í stillingum verslunarinnar.</string>
+    <string name="privacy_link">Persónuvernd</string>
+    <string name="eula_link">Notkunarskilmálar</string>
+    <string name="store_unavailable">Ekki næst samband við verslunina núna. Reyndu aftur síðar.</string>
+    <string name="thanks">Takk! Nú er búálfurinn þinn.</string>
+</resources>
