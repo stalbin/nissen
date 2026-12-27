@@ -166,16 +166,25 @@ object StreetView {
     /** Hela minuter tills nästa besök vid vägen börjar, eller 0 om han redan är på väg dit eller tillbaka. */
     fun minutesToVisit(now: Long): Int {
         val t = Math.floorMod(now, VISIT_PERIOD)
-        if (t < VISIT_LENGTH) return 0
+        if (t < VISIT_WALK) return 0
         return ((VISIT_PERIOD - t + 59_999) / 60_000).toInt()
     }
 
-    /** Platsen där nissen tittar ut: 60 % av radien från mitten, mot kameran på vägen. */
+    /**
+     * Platsen där nissen tittar ut: 60 % av radien från mitten mot kameran på vägen,
+     * men alltid minst 5 meter framför kameran (om fotot är taget nära eller inne på tomten).
+     */
     private fun frontSpot(cam: Camera, plot: Plot): NisseWalk.Spot {
         val (px, py) = meters(cam, plot.lat, plot.lon)
         val d = hypot(px, py)
-        return if (d < 1) NisseWalk.Spot(0.0, 0.0) else NisseWalk.Spot(-px / d * 0.6, -py / d * 0.6)
+        if (d < 1) return NisseWalk.Spot(0.0, 0.0)
+        val s = minOf(0.6 * plot.radius, d - 5).coerceAtLeast(0.0) / plot.radius
+        return NisseWalk.Spot(-px / d * s, -py / d * s)
     }
+
+    /** Om nissen syns i gatubilden: framme vid vägen under ett besök, eller på framsidan av huset. */
+    fun visible(cam: Camera, plot: Plot, spot: NisseWalk.Spot, now: Long) =
+        visitWeight(now) >= 1.0 || nisseInFront(cam, plot, spot)
 
     /** Var nissen är, med besöken vid vägen när det finns en gatubild. */
     fun position(seed: Int, now: Long, cam: Camera?, plot: Plot?): NisseWalk.Spot {
@@ -284,7 +293,7 @@ fun StreetViewScreen(plot: Plot, seed: Int, now: Long, onClose: () -> Unit) {
     var front = false
     if (loc != null) {
         val cam = StreetView.Camera(loc.position.latitude, loc.position.longitude)
-        front = StreetView.nisseInFront(cam, plot, spot) || spot.dist > 1.0
+        front = StreetView.visible(cam, plot, spot, now) || spot.dist > 1.0
         if (front) {
             val (b, feet, head) = StreetView.look(cam.lat, cam.lon, plot, spot)
             val f = pano?.orientationToPoint(StreetViewPanoramaOrientation(feet, b))

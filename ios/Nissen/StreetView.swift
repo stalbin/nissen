@@ -79,14 +79,22 @@ enum StreetView {
         let p = visitPeriod * 1000
         let ms = (now.timeIntervalSince1970 * 1000).rounded(.down)
         let t = (ms.truncatingRemainder(dividingBy: p) + p).truncatingRemainder(dividingBy: p) / 1000
-        if t < visitLength { return 0 }
+        if t < visitWalk { return 0 }
         return Int(((visitPeriod - t) / 60).rounded(.up))
     }
 
-    /// Platsen där nissen tittar ut: 60 % av radien från mitten, mot kameran på vägen.
+    /// Platsen där nissen tittar ut: 60 % av radien från mitten mot kameran på vägen,
+    /// men alltid minst 5 meter framför kameran (om fotot är taget nära eller inne på tomten).
     private static func frontSpot(_ cam: CLLocationCoordinate2D, _ plot: Plot) -> NisseWalk.Spot {
         let p = meters(cam, plot.center), d = hypot(p.x, p.y)
-        return d < 1 ? NisseWalk.Spot(x: 0, y: 0) : NisseWalk.Spot(x: -p.x / d * 0.6, y: -p.y / d * 0.6)
+        if d < 1 { return NisseWalk.Spot(x: 0, y: 0) }
+        let s = max(0, min(0.6 * plot.radius, d - 5)) / plot.radius
+        return NisseWalk.Spot(x: -p.x / d * s, y: -p.y / d * s)
+    }
+
+    /// Om nissen syns i gatubilden: framme vid vägen under ett besök, eller på framsidan av huset.
+    static func visible(_ cam: CLLocationCoordinate2D, _ plot: Plot, _ spot: NisseWalk.Spot, _ now: Date) -> Bool {
+        visitWeight(now) >= 1 || nisseInFront(cam, plot, spot)
     }
 
     /// Var nissen är, med besöken vid vägen när det finns en gatubild.
@@ -186,7 +194,7 @@ struct StreetViewScreen: View {
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { ctx in
             let spot = StreetView.position(seed, ctx.date, camera, plot)
-            let front = camera.map { StreetView.nisseInFront($0, plot, spot) || spot.dist > 1.0 } ?? false
+            let front = camera.map { StreetView.visible($0, plot, spot, ctx.date) || spot.dist > 1.0 } ?? false
             let place = front ? placement(spot) : nil
             ZStack(alignment: .topLeading) {
                 // Gatubilden och nissen i samma koordinater (hela skärmen)

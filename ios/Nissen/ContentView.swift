@@ -74,7 +74,7 @@ struct NissenView: View {
                     Spacer()
                     // Gatubilden: knappen när nissen syns från vägen, annars en rad om att han är på baksidan
                     if !editing, !parentMode, chase == nil, let p = plot, let cam = streetCamera {
-                        if StreetView.nisseInFront(cam, p, StreetView.position(seed, context.date, cam, p)) {
+                        if StreetView.visible(cam, p, StreetView.position(seed, context.date, cam, p), context.date) {
                             streetButton
                         } else {
                             let min = StreetView.minutesToVisit(context.date)

@@ -303,7 +303,7 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
                 val p = plot
                 // Gatubilden: knappen när nissen syns från vägen, annars en rad om att han är på baksidan
                 if (!editing && !parentMode && chase == null && cam != null && p != null) {
-                    if (StreetView.nisseInFront(cam, p, StreetView.position(settings.seed, now, cam, p))) {
+                    if (StreetView.visible(cam, p, StreetView.position(settings.seed, now, cam, p), now)) {
                         val left = StreetView.leftToday(context)
                         StreetViewButton(left) {
                             if (left == 0) message = noneLeft
