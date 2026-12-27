@@ -32,6 +32,9 @@ object DollHunt {
         }
     }
 
+    /** Hur högt termometern står: 0 = iskallt (35 m eller mer), 1 = dockan hittad (3 m). */
+    fun warmth(meters: Double): Float = ((35.0 - meters) / 32.0).coerceIn(0.04, 1.0).toFloat()
+
     fun distance(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
         val dx = (lon2 - lon1) * 111_320 * kotlin.math.cos(lat1 * Math.PI / 180)
         val dy = (lat2 - lat1) * 111_320

@@ -214,6 +214,10 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
         else -> NisseWalk.position(settings.seed, now)
     }
 
+    // Avståndet till dockan när barnen letar (för termometern)
+    val huntMeters: Double? = doll?.takeIf { !parentMode && !editing && chase == null }?.let { d ->
+        phone?.let { DollHunt.distance(it.latitude, it.longitude, d.first, d.second) }
+    }
     val hunt: Pair<String, String?>? = doll?.takeIf { !parentMode && !editing && chase == null }?.let { d ->
         val ph = phone
         if (ph == null) stringResource(R.string.hunt_no_location) to null
@@ -283,6 +287,7 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
                     FilledTonalButton({ showSettings = true }, contentPadding = PaddingValues(0.dp), modifier = Modifier.size(44.dp)) {
                         Text("⚙")
                     }
+                    huntMeters?.let { Thermometer(DollHunt.warmth(it), Modifier.padding(top = 6.dp)) }
                 }
             }
 

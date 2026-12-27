@@ -44,6 +44,9 @@ enum DollHunt {
         }
     }
 
+    /// Hur högt termometern står: 0 = iskallt (35 m eller mer), 1 = dockan hittad (3 m).
+    static func warmth(_ meters: Double) -> Double { min(1, max(0.04, (35 - meters) / 32)) }
+
     static func distance(_ a: (Double, Double), _ b: (Double, Double)) -> Double {
         let dx = (b.1 - a.1) * 111_320 * cos(a.0 * .pi / 180), dy = (b.0 - a.0) * 111_320
         return hypot(dx, dy)

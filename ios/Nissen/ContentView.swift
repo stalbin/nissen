@@ -56,6 +56,12 @@ struct NissenView: View {
                         .buttonStyle(.borderedProminent)
                         .tint(Color(.systemBackground).opacity(0.93))
                         .foregroundStyle(Color(red: 0.70, green: 0.13, blue: 0.17))
+                        .overlay(alignment: .top) {
+                            // Termometern när barnen letar efter dockan
+                            if let m = huntMeters() {
+                                ThermometerView(warmth: DollHunt.warmth(m)).offset(y: 112)
+                            }
+                        }
                     }
                     Spacer()
                     if !editing, chase == nil, let p = plot, let cam = streetCamera,
@@ -212,6 +218,12 @@ struct NissenView: View {
         case .none: nil
         }
         return (DollHunt.key(DollHunt.level(m)), trend)
+    }
+
+    /// Avståndet till dockan när barnen letar (för termometern).
+    private func huntMeters() -> Double? {
+        guard let doll, !parentMode, !editing, chase == nil, let live = locator.live else { return nil }
+        return DollHunt.distance((live.coordinate.latitude, live.coordinate.longitude), (doll.latitude, doll.longitude))
     }
 
     private func setDoll(_ c: CLLocationCoordinate2D) {

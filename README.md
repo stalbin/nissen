@@ -75,4 +75,4 @@ Barnen ser sedan i statusrutan hur långt telefonen är från dockan:
 | 20–35 m | Kallt |
 | över 35 m | Iskallt |
 
-*Varmare …* och *Kallare …* visas när avståndet har ändrats med minst 1,5 meter. GPS:en missar ofta några meter, så de sista metrarna får barnen leta med ögonen.
+Under kugghjulet visas en termometer som stiger från blått (iskallt, 35 m eller mer) till eldrött (dockan inom 3 m). *Varmare …* och *Kallare …* visas när avståndet har ändrats med minst 1,5 meter. GPS:en missar ofta några meter, så de sista metrarna får barnen leta med ögonen.
