@@ -17,6 +17,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -262,8 +263,14 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
                         }
                     }
                 } else {
+                    // (i) och kugghjulet syns alltid till höger; de andra knapparna kan skrollas i sidled
                     Row(
-                        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                    Row(
+                        Modifier.weight(1f).horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -287,8 +294,9 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
                             onClick = { showTrail = !showTrail; settings.showTrail = showTrail },
                             label = { Text(stringResource(R.string.trail)) },
                         )
-                        FilledTonalButton({ showGuide = true }) { Text("i") }
-                        FilledTonalButton({ showSettings = true }) { Text("⚙") }
+                    }
+                        FilledTonalButton({ showGuide = true }, contentPadding = PaddingValues(horizontal = 14.dp)) { Text("i", fontWeight = FontWeight.Bold) }
+                        FilledTonalButton({ showSettings = true }, contentPadding = PaddingValues(horizontal = 12.dp)) { Text("⚙") }
                     }
                 }
             }

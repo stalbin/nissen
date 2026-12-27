@@ -246,7 +246,8 @@ struct NissenView: View {
     }
 
     private var buttons: some View {
-        // Kan skrollas i sidled om knapparna inte får plats
+        // (i) och kugghjulet syns alltid till höger; de andra knapparna kan skrollas i sidled
+        HStack {
         ScrollView(.horizontal, showsIndicators: false) {
         HStack {
             Button("move_plot") { editing = true }.buttonStyle(.borderedProminent)
@@ -266,11 +267,12 @@ struct NissenView: View {
                 }
                 .toggleStyle(.button).buttonStyle(.bordered)
             }
+        }
+        }
             Button { showGuide = true } label: { Image(systemName: "info.circle") }
                 .buttonStyle(.bordered)
             Button { showSettings = true } label: { Image(systemName: "gearshape") }
                 .buttonStyle(.bordered)
-        }
         }
         .tint(Color(red: 0.70, green: 0.13, blue: 0.17))
     }
