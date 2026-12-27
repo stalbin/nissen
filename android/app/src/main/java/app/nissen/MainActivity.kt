@@ -309,7 +309,7 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
                             if (left == 0) message = noneLeft
                             else { StreetView.countOne(context); streetOpen = true }
                         }
-                    } else StreetViewWaiting()
+                    } else StreetViewWaiting(now)
                 }
                 message?.let {
                     Card(Modifier.fillMaxWidth()) {

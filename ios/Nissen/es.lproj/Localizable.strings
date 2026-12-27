@@ -85,3 +85,5 @@
 "g_doll_t" = "1. Esconde un muñeco del duende en el terreno.\n2. Mantén pulsado tres segundos el botón de padres de arriba a la derecha.\n3. Toca el mapa donde está el muñeco y luego Listo.\n4. Deja que los niños caminen con el teléfono. El recuadro de arriba dice frío o caliente, y el termómetro sube del azul al rojo fuego cuando se acercan.\nLos últimos metros los niños buscan con los ojos, porque el GPS del teléfono suele fallar unos metros.";
 "status_peeking" = "El duende se asoma a la calle";
 "sv_look" = "Mirar";
+"sv_next_in" = "Se asomará a la calle en %d min";
+"sv_coming" = "Va de camino a la calle";

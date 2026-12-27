@@ -163,6 +163,13 @@ object StreetView {
         return f * f * (3 - 2 * f)
     }
 
+    /** Hela minuter tills nästa besök vid vägen börjar, eller 0 om han redan är på väg dit eller tillbaka. */
+    fun minutesToVisit(now: Long): Int {
+        val t = Math.floorMod(now, VISIT_PERIOD)
+        if (t < VISIT_LENGTH) return 0
+        return ((VISIT_PERIOD - t + 59_999) / 60_000).toInt()
+    }
+
     /** Platsen där nissen tittar ut: 60 % av radien från mitten, mot kameran på vägen. */
     private fun frontSpot(cam: Camera, plot: Plot): NisseWalk.Spot {
         val (px, py) = meters(cam, plot.lat, plot.lon)
@@ -361,16 +368,23 @@ fun StreetViewButton(left: Int, onClick: () -> Unit) {
 
 /** Syns när Google har en gatubild men nissen inte syns från vägen just nu. */
 @Composable
-fun StreetViewWaiting() {
+fun StreetViewWaiting(now: Long) {
+    val min = StreetView.minutesToVisit(now)
     Card(
         Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.93f)),
     ) {
-        Text(
-            stringResource(R.string.sv_behind),
-            Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
+            Text(
+                stringResource(R.string.sv_behind),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            // Nedräkning till nästa besök vid vägen
+            Text(
+                if (min > 0) stringResource(R.string.sv_next_in, min) else stringResource(R.string.sv_coming),
+                style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold,
+            )
+        }
     }
 }

@@ -85,3 +85,5 @@
 "g_doll_t" = "1. Gjem en nissedukke på tomten.\n2. Hold inne foreldreknappen øverst til høyre i tre sekunder.\n3. Trykk på kartet der dukken ligger, og deretter på Ferdig.\n4. La barna gå rundt med telefonen. Ruten øverst sier varmt eller kaldt, og termometeret stiger fra blått til ildrødt når de nærmer seg.\nDe siste meterne må barna lete med øynene, fordi GPS-en i telefonen ofte bommer med noen meter.";
 "status_peeking" = "Nissen kikker ut mot veien";
 "sv_look" = "Se";
+"sv_next_in" = "Han kikker ut mot veien om %d min";
+"sv_coming" = "Han er på vei mot veien";

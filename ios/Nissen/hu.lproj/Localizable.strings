@@ -85,3 +85,5 @@
 "g_doll_t" = "1. Rejts el egy manóbabát a telken.\n2. Tartsd lenyomva három másodpercig a jobb felső sarokban lévő szülői gombot.\n3. Koppints a térképen oda, ahol a baba van, majd a „Kész” gombra.\n4. Hagyd, hogy a gyerekek a telefonnal járkáljanak. A felső mező meleget vagy hideget mond, és a hőmérő kéktől tűzpirosig emelkedik, ahogy közelednek.\nAz utolsó métereken a gyerekek a szemükkel keresnek, mert a telefon GPS-e gyakran néhány métert téved.";
 "status_peeking" = "A manó kikukucskál az útra";
 "sv_look" = "Megnézem";
+"sv_next_in" = "%d perc múlva kikukucskál az útra";
+"sv_coming" = "Úton van az út felé";

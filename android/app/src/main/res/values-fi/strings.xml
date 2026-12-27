@@ -87,4 +87,6 @@
     <string name="g_doll_t">1. Piilota tonttunukke tontille.\n2. Pidä oikean yläkulman vanhempien painiketta painettuna kolme sekuntia.\n3. Napauta karttaa nuken kohdalta ja sitten Valmis.\n4. Anna lasten kulkea puhelimen kanssa. Ylhäällä oleva ruutu sanoo kuuma tai kylmä, ja lämpömittari nousee sinisestä tulipunaiseen, kun he lähestyvät.\nViimeiset metrit lapset etsivät silmillään, koska puhelimen GPS heittää usein muutaman metrin.</string>
     <string name="status_peeking">Tonttu kurkistaa tielle</string>
     <string name="sv_look">Katso</string>
+    <string name="sv_next_in">Hän kurkistaa tielle %1$d min kuluttua</string>
+    <string name="sv_coming">Hän on matkalla tielle</string>
 </resources>

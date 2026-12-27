@@ -74,6 +74,15 @@ enum StreetView {
         return f * f * (3 - 2 * f)
     }
 
+    /// Hela minuter tills nästa besök vid vägen börjar, eller 0 om han redan är på väg dit eller tillbaka.
+    static func minutesToVisit(_ now: Date) -> Int {
+        let p = visitPeriod * 1000
+        let ms = (now.timeIntervalSince1970 * 1000).rounded(.down)
+        let t = (ms.truncatingRemainder(dividingBy: p) + p).truncatingRemainder(dividingBy: p) / 1000
+        if t < visitLength { return 0 }
+        return Int(((visitPeriod - t) / 60).rounded(.up))
+    }
+
     /// Platsen där nissen tittar ut: 60 % av radien från mitten, mot kameran på vägen.
     private static func frontSpot(_ cam: CLLocationCoordinate2D, _ plot: Plot) -> NisseWalk.Spot {
         let p = meters(cam, plot.center), d = hypot(p.x, p.y)

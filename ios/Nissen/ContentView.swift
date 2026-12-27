@@ -77,7 +77,13 @@ struct NissenView: View {
                         if StreetView.nisseInFront(cam, p, StreetView.position(seed, context.date, cam, p)) {
                             streetButton
                         } else {
-                            Text("sv_behind").font(.subheadline).foregroundStyle(.secondary)
+                            let min = StreetView.minutesToVisit(context.date)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("sv_behind").font(.subheadline).foregroundStyle(.secondary)
+                                // Nedräkning till nästa besök vid vägen
+                                Text(min > 0 ? String(format: String(localized: "sv_next_in"), min) : String(localized: "sv_coming"))
+                                    .font(.subheadline.weight(.semibold))
+                            }
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .padding(.horizontal, 16).padding(.vertical, 10)
                                 .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))

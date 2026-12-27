@@ -87,4 +87,6 @@
     <string name="g_doll_t">1. Gøym ei nissedokke på tomta.\n2. Hald inne foreldreknappen øvst til høgre i tre sekund.\n3. Trykk på kartet der dokka ligg, og deretter på Ferdig.\n4. La borna gå rundt med telefonen. Ruta øvst seier varmt eller kaldt, og termometeret stig frå blått til eldraudt når dei nærmar seg.\nDei siste metrane må borna leite med auga, fordi GPS-en i telefonen ofte bommar med nokre meter.</string>
     <string name="status_peeking">Nissen kikar ut mot vegen</string>
     <string name="sv_look">Sjå</string>
+    <string name="sv_next_in">Han kikar ut mot vegen om %1$d min</string>
+    <string name="sv_coming">Han er på veg mot vegen</string>
 </resources>

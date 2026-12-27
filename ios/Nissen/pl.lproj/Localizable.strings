@@ -85,3 +85,5 @@
 "g_doll_t" = "1. Schowaj lalkę skrzata na działce.\n2. Przytrzymaj przez trzy sekundy przycisk rodzica w prawym górnym rogu.\n3. Dotknij mapy w miejscu, gdzie leży lalka, a potem Gotowe.\n4. Pozwól dzieciom chodzić z telefonem. Okienko u góry mówi ciepło albo zimno, a termometr rośnie od niebieskiego do ognistej czerwieni, gdy się zbliżają.\nOstatnie metry dzieci szukają wzrokiem, bo GPS w telefonie często myli się o kilka metrów.";
 "status_peeking" = "Skrzat zerka na drogę";
 "sv_look" = "Zobacz";
+"sv_next_in" = "Zerknie na drogę za %d min";
+"sv_coming" = "Idzie w stronę drogi";

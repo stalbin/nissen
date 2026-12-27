@@ -85,3 +85,5 @@
 "g_doll_t" = "1. Cache une poupée lutin sur le terrain.\n2. Maintiens le bouton parent en haut à droite pendant trois secondes.\n3. Touche la carte là où se trouve la poupée, puis OK.\n4. Laisse les enfants se promener avec le téléphone. Le cadre en haut dit chaud ou froid, et le thermomètre monte du bleu au rouge vif quand ils s'approchent.\nPour les derniers mètres, les enfants cherchent avec leurs yeux, car le GPS du téléphone se trompe souvent de quelques mètres.";
 "status_peeking" = "Le lutin jette un œil vers la route";
 "sv_look" = "Voir";
+"sv_next_in" = "Il jettera un œil vers la route dans %d min";
+"sv_coming" = "Il se dirige vers la route";

@@ -85,3 +85,5 @@
 "g_doll_t" = "1. Esconde um boneco do duende no terreno.\n2. Mantém premido durante três segundos o botão dos pais no canto superior direito.\n3. Toca no mapa onde está o boneco e depois em Concluído.\n4. Deixa as crianças andar com o telemóvel. A caixa no topo diz quente ou frio, e o termómetro sobe do azul ao vermelho vivo quando se aproximam.\nNos últimos metros as crianças procuram com os olhos, porque o GPS do telemóvel falha muitas vezes por alguns metros.";
 "status_peeking" = "O duende espreita para a rua";
 "sv_look" = "Ver";
+"sv_next_in" = "Vai espreitar para a rua daqui a %d min";
+"sv_coming" = "Está a caminho da rua";
