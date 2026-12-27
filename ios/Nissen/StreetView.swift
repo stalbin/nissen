@@ -20,12 +20,12 @@ enum StreetView {
 
     static func start() { if enabled { GMSServices.provideAPIKey(apiKey) } }
 
-    /// Var Googles kamera närmast tomten stod, eller nil om det inte finns någon gatubild inom 60 meter.
+    /// Var Googles kamera närmast tomten stod, eller nil om det inte finns någon gatubild inom 150 meter.
     static func nearestCamera(_ plot: Plot) async -> CLLocationCoordinate2D? {
         guard enabled, var c = URLComponents(string: "https://maps.googleapis.com/maps/api/streetview/metadata") else { return nil }
         c.queryItems = [
             URLQueryItem(name: "location", value: "\(plot.lat),\(plot.lon)"),
-            URLQueryItem(name: "radius", value: "60"),
+            URLQueryItem(name: "radius", value: "150"),
             URLQueryItem(name: "source", value: "outdoor"),
             URLQueryItem(name: "key", value: apiKey),
         ]

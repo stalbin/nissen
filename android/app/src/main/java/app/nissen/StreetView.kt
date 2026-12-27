@@ -78,13 +78,13 @@ object StreetView {
 
     data class Camera(val lat: Double, val lon: Double)
 
-    /** Var Googles kamera närmast tomten stod, eller null om det inte finns någon gatubild inom 60 meter. */
+    /** Var Googles kamera närmast tomten stod, eller null om det inte finns någon gatubild inom 150 meter. */
     suspend fun nearestCamera(context: Context, plot: Plot): Camera? = withContext(Dispatchers.IO) {
         if (!enabled) return@withContext null
         runCatching {
             val url = URL(
                 "https://maps.googleapis.com/maps/api/streetview/metadata?location=${plot.lat},${plot.lon}" +
-                    "&radius=60&source=outdoor&key=${BuildConfig.MAPS_API_KEY}"
+                    "&radius=150&source=outdoor&key=${BuildConfig.MAPS_API_KEY}"
             )
             val c = url.openConnection() as HttpURLConnection
             c.connectTimeout = 10_000
