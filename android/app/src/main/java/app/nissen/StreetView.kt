@@ -286,9 +286,9 @@ fun StreetViewScreen(plot: Plot, seed: Int, now: Long, onClose: () -> Unit) {
 @Composable
 fun StreetViewButton(left: Int, onClick: () -> Unit) {
     Card(
-        Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary),
         onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary),
     ) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(
