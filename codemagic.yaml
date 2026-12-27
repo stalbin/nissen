@@ -71,8 +71,9 @@ workflows:
               xcrun simctl io "$SIM" screenshot "screenshots/$L-$i-$S.png"
             done
           done
-          # App Store vill ha bilder utan alfakanal
+          # App Store: 1206×2622 (6,3 tum) utan alfakanal
           for f in screenshots/*.png; do
+            sips -z 2622 1206 "$f" >/dev/null
             sips -s format jpeg "$f" --out "${f%.png}.jpg" >/dev/null && sips -s format png "${f%.png}.jpg" --out "$f" >/dev/null && rm "${f%.png}.jpg"
           done
           sips -g pixelWidth -g pixelHeight screenshots/sv-1-map.png
