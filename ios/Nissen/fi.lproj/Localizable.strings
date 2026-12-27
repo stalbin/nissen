@@ -4,7 +4,7 @@
 "status_resting" = "Tonttu seisoo hiljaa ja kuuntelee";
 "status_outside" = "Tonttu on livahtanut tontin ulkopuolelle!";
 "status_sleeping" = "Tonttu ottaa nokoset";
-"pretend" = "Vain leikisti – kukaan ei oikeasti näe tonttua";
+"pretend" = "Mutta tonttu ei halua tulla nähdyksi";
 "first_hint" = "Missä tonttusi asuu? Napauta Oma sijainti tai osoita tonttisi kartalta.";
 "move_plot" = "Siirrä tonttia";
 "edit_hint" = "Napauta kartalta kohtaa, jossa tonttisi on, ja muuta kokoa liukusäätimellä.";

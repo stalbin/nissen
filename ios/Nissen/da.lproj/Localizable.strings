@@ -4,7 +4,7 @@
 "status_resting" = "Nissen står stille og lytter";
 "status_outside" = "Nissen er smuttet uden for grunden!";
 "status_sleeping" = "Nissen tager sig en lur";
-"pretend" = "Kun for sjov – ingen kan se nissen i virkeligheden";
+"pretend" = "Men nissen vil ikke ses";
 "first_hint" = "Hvor bor din nisse? Tryk på Min placering, eller peg på din grund på kortet.";
 "move_plot" = "Flyt grunden";
 "edit_hint" = "Tryk på kortet, hvor din grund ligger, og brug skyderen til at ændre størrelsen.";

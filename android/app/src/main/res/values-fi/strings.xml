@@ -6,7 +6,7 @@
     <string name="status_resting">Tonttu seisoo hiljaa ja kuuntelee</string>
     <string name="status_outside">Tonttu on livahtanut tontin ulkopuolelle!</string>
     <string name="status_sleeping">Tonttu ottaa nokoset</string>
-    <string name="pretend">Vain leikisti – kukaan ei oikeasti näe tonttua</string>
+    <string name="pretend">Mutta tonttu ei halua tulla nähdyksi</string>
     <string name="first_hint">Missä tonttusi asuu? Napauta Oma sijainti tai osoita tonttisi kartalta.</string>
     <string name="move_plot">Siirrä tonttia</string>
     <string name="edit_hint">Napauta kartalta kohtaa, jossa tonttisi on, ja muuta kokoa liukusäätimellä.</string>

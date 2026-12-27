@@ -4,7 +4,7 @@
 "status_resting" = "The nisse is standing still, listening";
 "status_outside" = "The nisse has slipped outside the yard!";
 "status_sleeping" = "The nisse is taking a nap";
-"pretend" = "Just pretend – nobody can really see the nisse";
+"pretend" = "But the nisse doesn't want to be seen";
 "first_hint" = "Where does your nisse live? Tap My location or point out your yard on the map.";
 "move_plot" = "Move the yard";
 "edit_hint" = "Tap the map where your yard is and use the slider to set its size.";

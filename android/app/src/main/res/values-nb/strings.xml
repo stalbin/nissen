@@ -6,7 +6,7 @@
     <string name="status_resting">Nissen står stille og lytter</string>
     <string name="status_outside">Nissen har sneket seg ut av tomten!</string>
     <string name="status_sleeping">Nissen tar seg en blund</string>
-    <string name="pretend">Bare på liksom – ingen kan se nissen på ordentlig</string>
+    <string name="pretend">Men nissen vil ikke bli sett</string>
     <string name="first_hint">Hvor bor nissen din? Trykk på Min posisjon eller pek ut tomten på kartet.</string>
     <string name="move_plot">Flytt tomten</string>
     <string name="edit_hint">Trykk på kartet der tomten ligger, og bruk glidebryteren for å endre størrelsen.</string>

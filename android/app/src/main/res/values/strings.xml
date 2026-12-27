@@ -6,7 +6,7 @@
     <string name="status_resting">The nisse is standing still, listening</string>
     <string name="status_outside">The nisse has slipped outside the yard!</string>
     <string name="status_sleeping">The nisse is taking a nap</string>
-    <string name="pretend">Just pretend – nobody can really see the nisse</string>
+    <string name="pretend">But the nisse doesn\'t want to be seen</string>
     <string name="first_hint">Where does your nisse live? Tap My location or point out your yard on the map.</string>
     <string name="move_plot">Move the yard</string>
     <string name="edit_hint">Tap the map where your yard is and use the slider to set its size.</string>

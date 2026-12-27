@@ -4,7 +4,7 @@
 "status_resting" = "Búálfurinn stendur kyrr og hlustar";
 "status_outside" = "Búálfurinn hefur laumast út fyrir lóðina!";
 "status_sleeping" = "Búálfurinn fær sér blund";
-"pretend" = "Bara í plati – enginn getur í alvöru séð búálfinn";
+"pretend" = "En búálfurinn vill ekki láta sjá sig";
 "first_hint" = "Hvar býr búálfurinn þinn? Ýttu á Staðsetningin mín eða bentu á lóðina á kortinu.";
 "move_plot" = "Færa lóðina";
 "edit_hint" = "Ýttu á kortið þar sem lóðin þín er og notaðu sleðann til að breyta stærðinni.";

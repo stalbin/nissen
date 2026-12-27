@@ -4,7 +4,7 @@
 "status_resting" = "Nissen står stilla och lyssnar";
 "status_outside" = "Nissen har smitit ut utanför tomten!";
 "status_sleeping" = "Nissen tar sig en tupplur";
-"pretend" = "Bara på låtsas – ingen kan se nissen på riktigt";
+"pretend" = "Men nissen vill inte bli sedd";
 "first_hint" = "Var bor din nisse? Tryck på Min plats eller peka ut tomten på kartan.";
 "move_plot" = "Flytta tomten";
 "edit_hint" = "Tryck på kartan där tomten ligger och dra i reglaget för att ändra storleken.";

@@ -4,7 +4,7 @@
 "status_resting" = "Nissen står stille og lytter";
 "status_outside" = "Nissen har sneket seg ut av tomten!";
 "status_sleeping" = "Nissen tar seg en blund";
-"pretend" = "Bare på liksom – ingen kan se nissen på ordentlig";
+"pretend" = "Men nissen vil ikke bli sett";
 "first_hint" = "Hvor bor nissen din? Trykk på Min posisjon eller pek ut tomten på kartet.";
 "move_plot" = "Flytt tomten";
 "edit_hint" = "Trykk på kartet der tomten ligger, og bruk glidebryteren for å endre størrelsen.";
