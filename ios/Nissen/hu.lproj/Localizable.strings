@@ -87,3 +87,5 @@
 "sv_look" = "Megnézem";
 "sv_next_in" = "%d perc múlva kikukucskál az útra";
 "sv_coming" = "Úton van az út felé";
+"sv_close" = "Vissza a térképhez";
+"sv_gone" = "A manó visszament. Az utcakép mindjárt bezárul.";

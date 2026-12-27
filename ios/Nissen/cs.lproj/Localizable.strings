@@ -87,3 +87,5 @@
 "sv_look" = "Podívat se";
 "sv_next_in" = "Na silnici vykoukne za %d min";
 "sv_coming" = "Je na cestě k silnici";
+"sv_close" = "Zpět na mapu";
+"sv_gone" = "Skřítek odešel zpět. Pohled z ulice se brzy zavře.";

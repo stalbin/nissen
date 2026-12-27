@@ -87,3 +87,5 @@
 "sv_look" = "Voir";
 "sv_next_in" = "Il jettera un œil vers la route dans %d min";
 "sv_coming" = "Il se dirige vers la route";
+"sv_close" = "Retour à la carte";
+"sv_gone" = "Le lutin est reparti. La vue de la rue va se fermer.";

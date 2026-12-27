@@ -87,3 +87,5 @@
 "sv_look" = "Mirar";
 "sv_next_in" = "Se asomará a la calle en %d min";
 "sv_coming" = "Va de camino a la calle";
+"sv_close" = "Volver al mapa";
+"sv_gone" = "El duende se ha ido. La vista de la calle se cerrará en breve.";

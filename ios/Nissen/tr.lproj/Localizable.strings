@@ -87,3 +87,5 @@
 "sv_look" = "Bak";
 "sv_next_in" = "%d dakika sonra yola bakacak";
 "sv_coming" = "Yola doğru gidiyor";
+"sv_close" = "Haritaya dön";
+"sv_gone" = "Cüce geri gitti. Sokak görünümü birazdan kapanacak.";

@@ -87,3 +87,5 @@
 "sv_look" = "Ansehen";
 "sv_next_in" = "Er späht in %d Min. zur Straße";
 "sv_coming" = "Er ist auf dem Weg zur Straße";
+"sv_close" = "Zurück zur Karte";
+"sv_gone" = "Der Wichtel ist zurückgegangen. Die Straßenansicht schließt gleich.";

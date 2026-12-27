@@ -87,3 +87,5 @@
 "sv_look" = "Zobacz";
 "sv_next_in" = "Zerknie na drogę za %d min";
 "sv_coming" = "Idzie w stronę drogi";
+"sv_close" = "Wróć do mapy";
+"sv_gone" = "Skrzat wrócił. Widok ulicy zaraz się zamknie.";

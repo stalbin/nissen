@@ -87,3 +87,5 @@
 "sv_look" = "Skoða";
 "sv_next_in" = "Hann gægist út á veginn eftir %d mín";
 "sv_coming" = "Hann er á leið að veginum";
+"sv_close" = "Aftur á kortið";
+"sv_gone" = "Búálfurinn er farinn aftur. Götumyndin lokast brátt.";

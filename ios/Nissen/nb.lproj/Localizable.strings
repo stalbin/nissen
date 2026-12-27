@@ -87,3 +87,5 @@
 "sv_look" = "Se";
 "sv_next_in" = "Han kikker ut mot veien om %d min";
 "sv_coming" = "Han er på vei mot veien";
+"sv_close" = "Tilbake til kartet";
+"sv_gone" = "Nissen har gått tilbake. Gatebildet lukkes snart.";

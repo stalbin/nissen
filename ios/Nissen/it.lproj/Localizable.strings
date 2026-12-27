@@ -87,3 +87,5 @@
 "sv_look" = "Guarda";
 "sv_next_in" = "Sbircerà verso la strada tra %d min";
 "sv_coming" = "Sta andando verso la strada";
+"sv_close" = "Torna alla mappa";
+"sv_gone" = "Il folletto è tornato indietro. La vista stradale si chiude a breve.";

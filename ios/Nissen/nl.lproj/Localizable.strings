@@ -87,3 +87,5 @@
 "sv_look" = "Kijken";
 "sv_next_in" = "Hij gluurt over %d min naar de weg";
 "sv_coming" = "Hij is op weg naar de weg";
+"sv_close" = "Terug naar de kaart";
+"sv_gone" = "De kabouter is teruggegaan. Het straatbeeld sluit zo.";

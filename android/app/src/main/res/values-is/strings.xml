@@ -89,4 +89,6 @@
     <string name="sv_look">Skoða</string>
     <string name="sv_next_in">Hann gægist út á veginn eftir %1$d mín</string>
     <string name="sv_coming">Hann er á leið að veginum</string>
+    <string name="sv_close">Aftur á kortið</string>
+    <string name="sv_gone">Búálfurinn er farinn aftur. Götumyndin lokast brátt.</string>
 </resources>

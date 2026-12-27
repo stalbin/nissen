@@ -89,4 +89,6 @@
     <string name="sv_look">Voir</string>
     <string name="sv_next_in">Il jettera un œil vers la route dans %1$d min</string>
     <string name="sv_coming">Il se dirige vers la route</string>
+    <string name="sv_close">Retour à la carte</string>
+    <string name="sv_gone">Le lutin est reparti. La vue de la rue va se fermer.</string>
 </resources>

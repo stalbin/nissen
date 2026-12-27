@@ -1,5 +1,10 @@
 package app.nissen
 
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material3.Button
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Spacer
+import kotlinx.coroutines.delay
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -302,6 +307,10 @@ fun StreetViewScreen(plot: Plot, seed: Int, now: Long, onClose: () -> Unit) {
         }
     }
 
+    // Har nissen gått tillbaka stängs gatubilden av sig själv efter några sekunder
+    val gone = loc != null && !missing && !front
+    LaunchedEffect(gone) { if (gone) { delay(6_000); onClose() } }
+
     Box(Modifier.fillMaxSize()) {
         AndroidView({ view }, Modifier.fillMaxSize())
         feetPx?.let { f ->
@@ -324,7 +333,7 @@ fun StreetViewScreen(plot: Plot, seed: Int, now: Long, onClose: () -> Unit) {
                     val text = when {
                         missing -> stringResource(R.string.sv_none)
                         loc == null -> stringResource(R.string.sv_button)
-                        !front -> stringResource(R.string.sv_behind)
+                        !front -> stringResource(R.string.sv_gone)
                         feetPx == null -> stringResource(R.string.sv_out_of_view)
                         else -> when (NisseWalk.state(seed, now)) {
                             NisseWalk.State.WALKING -> stringResource(R.string.status_walking)
@@ -339,6 +348,11 @@ fun StreetViewScreen(plot: Plot, seed: Int, now: Long, onClose: () -> Unit) {
                     }
                 }
                 FilledTonalButton(onClose, Modifier.padding(start = 8.dp)) { Text("✕") }
+            }
+            Spacer(Modifier.weight(1f))
+            // Tydlig knapp längst ner för att stänga
+            Button(onClose, Modifier.fillMaxWidth().height(52.dp)) {
+                Text("‹  " + stringResource(R.string.sv_close), fontWeight = FontWeight.SemiBold)
             }
         }
     }

@@ -89,4 +89,6 @@
     <string name="sv_look">Se</string>
     <string name="sv_next_in">Han kigger ud mod vejen om %1$d min</string>
     <string name="sv_coming">Han er på vej hen mod vejen</string>
+    <string name="sv_close">Tilbage til kortet</string>
+    <string name="sv_gone">Nissen er gået tilbage. Gadebilledet lukkes om lidt.</string>
 </resources>

@@ -87,3 +87,5 @@
 "sv_look" = "Look";
 "sv_next_in" = "He'll peek out at the road in %d min";
 "sv_coming" = "He's on his way to the road";
+"sv_close" = "Back to the map";
+"sv_gone" = "The nisse has gone back. The street view will close shortly.";

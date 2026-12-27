@@ -220,6 +220,22 @@ struct StreetViewScreen: View {
                         .background(.regularMaterial, in: Circle())
                 }
                 .padding(12)
+                // Tydlig knapp längst ner för att stänga
+                VStack {
+                    Spacer()
+                    Button(action: onClose) {
+                        Label("sv_close", systemImage: "chevron.left").font(.headline)
+                            .frame(maxWidth: .infinity).padding(.vertical, 14)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .padding(12)
+                }
+            }
+            // Har nissen gått tillbaka stängs gatubilden av sig själv efter några sekunder
+            .task(id: camera != nil && !missing && !front) {
+                guard camera != nil, !missing, !front else { return }
+                try? await Task.sleep(for: .seconds(6))
+                if !Task.isCancelled { onClose() }
             }
         }
     }
@@ -227,7 +243,7 @@ struct StreetViewScreen: View {
     private func statusKey(spot: NisseWalk.Spot, date: Date, front: Bool, visible: Bool) -> String {
         if missing { return "sv_none" }
         if camera == nil { return "sv_button" }
-        if !front { return "sv_behind" }
+        if !front { return "sv_gone" }
         if !visible { return "sv_out_of_view" }
         switch NisseWalk.state(seed, date) {
         case .walking: return "status_walking"

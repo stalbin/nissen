@@ -89,7 +89,9 @@
     "status_peeking": "The nisse is peeking out at the road",
     "sv_look": "Look",
     "sv_next_in": "He'll peek out at the road in %d min",
-    "sv_coming": "He's on his way to the road"
+    "sv_coming": "He's on his way to the road",
+    "sv_close": "Back to the map",
+    "sv_gone": "The nisse has gone back. The street view will close shortly."
   },
   "sv": {
     "app_name": "Nissen",
@@ -180,7 +182,9 @@
     "status_peeking": "Nissen tittar ut mot vägen",
     "sv_look": "Titta",
     "sv_next_in": "Han tittar ut mot vägen om %d min",
-    "sv_coming": "Han är på väg fram mot vägen"
+    "sv_coming": "Han är på väg fram mot vägen",
+    "sv_close": "Tillbaka till kartan",
+    "sv_gone": "Nissen har gått tillbaka. Gatubilden stängs strax."
   },
   "nb": {
     "app_name": "Nissen",
@@ -271,7 +275,9 @@
     "status_peeking": "Nissen kikker ut mot veien",
     "sv_look": "Se",
     "sv_next_in": "Han kikker ut mot veien om %d min",
-    "sv_coming": "Han er på vei mot veien"
+    "sv_coming": "Han er på vei mot veien",
+    "sv_close": "Tilbake til kartet",
+    "sv_gone": "Nissen har gått tilbake. Gatebildet lukkes snart."
   },
   "da": {
     "app_name": "Nissen",
@@ -362,7 +368,9 @@
     "status_peeking": "Nissen kigger ud mod vejen",
     "sv_look": "Se",
     "sv_next_in": "Han kigger ud mod vejen om %d min",
-    "sv_coming": "Han er på vej hen mod vejen"
+    "sv_coming": "Han er på vej hen mod vejen",
+    "sv_close": "Tilbage til kortet",
+    "sv_gone": "Nissen er gået tilbage. Gadebilledet lukkes om lidt."
   },
   "is": {
     "app_name": "Nissen",
@@ -453,7 +461,9 @@
     "status_peeking": "Búálfurinn gægist út á veginn",
     "sv_look": "Skoða",
     "sv_next_in": "Hann gægist út á veginn eftir %d mín",
-    "sv_coming": "Hann er á leið að veginum"
+    "sv_coming": "Hann er á leið að veginum",
+    "sv_close": "Aftur á kortið",
+    "sv_gone": "Búálfurinn er farinn aftur. Götumyndin lokast brátt."
   },
   "fi": {
     "app_name": "Nissen",
@@ -544,7 +554,9 @@
     "status_peeking": "Tonttu kurkistaa tielle",
     "sv_look": "Katso",
     "sv_next_in": "Hän kurkistaa tielle %d min kuluttua",
-    "sv_coming": "Hän on matkalla tielle"
+    "sv_coming": "Hän on matkalla tielle",
+    "sv_close": "Takaisin karttaan",
+    "sv_gone": "Tonttu on mennyt takaisin. Katunäkymä sulkeutuu pian."
   },
   "de": {
     "app_name": "Nissen",
@@ -635,7 +647,9 @@
     "status_peeking": "Der Wichtel späht zur Straße",
     "sv_look": "Ansehen",
     "sv_next_in": "Er späht in %d Min. zur Straße",
-    "sv_coming": "Er ist auf dem Weg zur Straße"
+    "sv_coming": "Er ist auf dem Weg zur Straße",
+    "sv_close": "Zurück zur Karte",
+    "sv_gone": "Der Wichtel ist zurückgegangen. Die Straßenansicht schließt gleich."
   },
   "fr": {
     "app_name": "Nissen",
@@ -726,7 +740,9 @@
     "status_peeking": "Le lutin jette un œil vers la route",
     "sv_look": "Voir",
     "sv_next_in": "Il jettera un œil vers la route dans %d min",
-    "sv_coming": "Il se dirige vers la route"
+    "sv_coming": "Il se dirige vers la route",
+    "sv_close": "Retour à la carte",
+    "sv_gone": "Le lutin est reparti. La vue de la rue va se fermer."
   },
   "it": {
     "app_name": "Nissen",
@@ -817,7 +833,9 @@
     "status_peeking": "Il folletto sbircia verso la strada",
     "sv_look": "Guarda",
     "sv_next_in": "Sbircerà verso la strada tra %d min",
-    "sv_coming": "Sta andando verso la strada"
+    "sv_coming": "Sta andando verso la strada",
+    "sv_close": "Torna alla mappa",
+    "sv_gone": "Il folletto è tornato indietro. La vista stradale si chiude a breve."
   },
   "es": {
     "app_name": "Nissen",
@@ -908,7 +926,9 @@
     "status_peeking": "El duende se asoma a la calle",
     "sv_look": "Mirar",
     "sv_next_in": "Se asomará a la calle en %d min",
-    "sv_coming": "Va de camino a la calle"
+    "sv_coming": "Va de camino a la calle",
+    "sv_close": "Volver al mapa",
+    "sv_gone": "El duende se ha ido. La vista de la calle se cerrará en breve."
   },
   "pt": {
     "app_name": "Nissen",
@@ -999,7 +1019,9 @@
     "status_peeking": "O duende espreita para a rua",
     "sv_look": "Ver",
     "sv_next_in": "Vai espreitar para a rua daqui a %d min",
-    "sv_coming": "Está a caminho da rua"
+    "sv_coming": "Está a caminho da rua",
+    "sv_close": "Voltar ao mapa",
+    "sv_gone": "O duende voltou para trás. A vista da rua vai fechar já."
   },
   "nl": {
     "app_name": "Nissen",
@@ -1090,7 +1112,9 @@
     "status_peeking": "De kabouter gluurt naar de weg",
     "sv_look": "Kijken",
     "sv_next_in": "Hij gluurt over %d min naar de weg",
-    "sv_coming": "Hij is op weg naar de weg"
+    "sv_coming": "Hij is op weg naar de weg",
+    "sv_close": "Terug naar de kaart",
+    "sv_gone": "De kabouter is teruggegaan. Het straatbeeld sluit zo."
   },
   "pl": {
     "app_name": "Nissen",
@@ -1181,7 +1205,9 @@
     "status_peeking": "Skrzat zerka na drogę",
     "sv_look": "Zobacz",
     "sv_next_in": "Zerknie na drogę za %d min",
-    "sv_coming": "Idzie w stronę drogi"
+    "sv_coming": "Idzie w stronę drogi",
+    "sv_close": "Wróć do mapy",
+    "sv_gone": "Skrzat wrócił. Widok ulicy zaraz się zamknie."
   },
   "cs": {
     "app_name": "Nissen",
@@ -1272,7 +1298,9 @@
     "status_peeking": "Skřítek vykukuje na silnici",
     "sv_look": "Podívat se",
     "sv_next_in": "Na silnici vykoukne za %d min",
-    "sv_coming": "Je na cestě k silnici"
+    "sv_coming": "Je na cestě k silnici",
+    "sv_close": "Zpět na mapu",
+    "sv_gone": "Skřítek odešel zpět. Pohled z ulice se brzy zavře."
   },
   "hu": {
     "app_name": "Nissen",
@@ -1363,7 +1391,9 @@
     "status_peeking": "A manó kikukucskál az útra",
     "sv_look": "Megnézem",
     "sv_next_in": "%d perc múlva kikukucskál az útra",
-    "sv_coming": "Úton van az út felé"
+    "sv_coming": "Úton van az út felé",
+    "sv_close": "Vissza a térképhez",
+    "sv_gone": "A manó visszament. Az utcakép mindjárt bezárul."
   },
   "nn": {
     "app_name": "Nissen",
@@ -1454,7 +1484,9 @@
     "status_peeking": "Nissen kikar ut mot vegen",
     "sv_look": "Sjå",
     "sv_next_in": "Han kikar ut mot vegen om %d min",
-    "sv_coming": "Han er på veg mot vegen"
+    "sv_coming": "Han er på veg mot vegen",
+    "sv_close": "Tilbake til kartet",
+    "sv_gone": "Nissen har gått tilbake. Gatebiletet blir lukka snart."
   },
   "uk": {
     "app_name": "Nissen",
@@ -1545,7 +1577,9 @@
     "status_peeking": "Домовик визирає на дорогу",
     "sv_look": "Подивитися",
     "sv_next_in": "Він визирне на дорогу за %d хв",
-    "sv_coming": "Він іде до дороги"
+    "sv_coming": "Він іде до дороги",
+    "sv_close": "Назад до мапи",
+    "sv_gone": "Домовик пішов назад. Панорама вулиці скоро закриється."
   },
   "tr": {
     "app_name": "Nissen",
@@ -1636,6 +1670,8 @@
     "status_peeking": "Cüce yola doğru bakıyor",
     "sv_look": "Bak",
     "sv_next_in": "%d dakika sonra yola bakacak",
-    "sv_coming": "Yola doğru gidiyor"
+    "sv_coming": "Yola doğru gidiyor",
+    "sv_close": "Haritaya dön",
+    "sv_gone": "Cüce geri gitti. Sokak görünümü birazdan kapanacak."
   }
 }

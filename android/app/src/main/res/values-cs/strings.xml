@@ -89,4 +89,6 @@
     <string name="sv_look">Podívat se</string>
     <string name="sv_next_in">Na silnici vykoukne za %1$d min</string>
     <string name="sv_coming">Je na cestě k silnici</string>
+    <string name="sv_close">Zpět na mapu</string>
+    <string name="sv_gone">Skřítek odešel zpět. Pohled z ulice se brzy zavře.</string>
 </resources>

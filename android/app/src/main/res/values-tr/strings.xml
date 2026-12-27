@@ -89,4 +89,6 @@
     <string name="sv_look">Bak</string>
     <string name="sv_next_in">%1$d dakika sonra yola bakacak</string>
     <string name="sv_coming">Yola doğru gidiyor</string>
+    <string name="sv_close">Haritaya dön</string>
+    <string name="sv_gone">Cüce geri gitti. Sokak görünümü birazdan kapanacak.</string>
 </resources>

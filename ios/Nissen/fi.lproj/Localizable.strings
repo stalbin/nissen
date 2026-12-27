@@ -87,3 +87,5 @@
 "sv_look" = "Katso";
 "sv_next_in" = "Hän kurkistaa tielle %d min kuluttua";
 "sv_coming" = "Hän on matkalla tielle";
+"sv_close" = "Takaisin karttaan";
+"sv_gone" = "Tonttu on mennyt takaisin. Katunäkymä sulkeutuu pian.";

@@ -89,4 +89,6 @@
     <string name="sv_look">Ansehen</string>
     <string name="sv_next_in">Er späht in %1$d Min. zur Straße</string>
     <string name="sv_coming">Er ist auf dem Weg zur Straße</string>
+    <string name="sv_close">Zurück zur Karte</string>
+    <string name="sv_gone">Der Wichtel ist zurückgegangen. Die Straßenansicht schließt gleich.</string>
 </resources>

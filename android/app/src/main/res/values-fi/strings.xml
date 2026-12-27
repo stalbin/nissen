@@ -89,4 +89,6 @@
     <string name="sv_look">Katso</string>
     <string name="sv_next_in">Hän kurkistaa tielle %1$d min kuluttua</string>
     <string name="sv_coming">Hän on matkalla tielle</string>
+    <string name="sv_close">Takaisin karttaan</string>
+    <string name="sv_gone">Tonttu on mennyt takaisin. Katunäkymä sulkeutuu pian.</string>
 </resources>
