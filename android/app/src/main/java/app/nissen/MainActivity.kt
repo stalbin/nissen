@@ -248,7 +248,10 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
     )
 
     Box(Modifier.fillMaxSize()) {
-        if (aerial) AerialMap(
+        // Kartan tas bort medan gatubilden är öppen och byggs upp på nytt när den stängs.
+        // Annars kunde gatubildens grafik ta kartans med sig, så att nissen och spåret försvann.
+        if (streetOpen) Box(Modifier.fillMaxSize())
+        else if (aerial) AerialMap(
             plot = plot,
             seed = settings.seed,
             now = now,
