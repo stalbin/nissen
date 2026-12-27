@@ -17,7 +17,7 @@
     <string name="close">Zavřít</string>
     <string name="no_location">Tvou polohu se nepodařilo zjistit. Klepni místo toho na mapu tam, kde je tvůj pozemek.</string>
     <string name="about_title">O aplikaci Nissen</string>
-    <string name="about_text">V severské lidové víře je nisse neboli tomte skřítek, který střeží statek. Je to malý šedovousý stařeček, ne větší než dítě, v šedém oblečení a s červenou čepicí. Bydlí ve stodole nebo na seníku a stará se o zvířata a o statek, hlavně v noci, když všichni ostatní spí.\n\nSkřítek je silný a ochotný, dokud se k němu lidé chovají s úctou. Má rád pořádek a klid a nesnáší klení, lajdáctví ani když někdo ubližuje zvířatům. Na Štědrý večer mu patří miska kaše s kouskem másla. Když se na máslo zapomene, umí se pořádně rozzlobit. Pak třeba sváže krávy za ocasy, poschovává věci nebo si odnese štěstí statku.\n\nDříve se věřilo, že skřítek byl ten, kdo jako první vymýtil půdu, na které statek stojí. V 19. století se z něj stal i vánoční skřítek, mimo jiné díky vánočním přáníčkům a obrázkovým knížkám.\n\nSkřítek nechce, aby ho někdo viděl. Aplikace ale ukazuje, kde možná právě je. Pohybuje se hlavně za tmy, občas si odpočine, ve dne spí a někdy vyklouzne kousek za pozemek. Když se k němu zkusíš připlížit, uteče.</string>
+    <string name="about_text">V severské lidové víře je nisse neboli tomte skřítek, který střeží statek. Je to malý šedovousý stařeček, ne větší než dítě, v šedém oblečení a s červenou čepicí. Bydlí ve stodole nebo na seníku a stará se o zvířata a o statek, hlavně v noci, když všichni ostatní spí.\n\nSkřítek je silný a ochotný, dokud se k němu lidé chovají s úctou. Má rád pořádek a klid a nesnáší klení, lajdáctví ani když někdo ubližuje zvířatům. Na Štědrý večer mu patří miska kaše s kouskem másla. Když se na máslo zapomene, umí se pořádně rozzlobit. Pak třeba sváže krávy za ocasy, poschovává věci nebo si odnese štěstí statku.\n\nDříve se věřilo, že skřítek byl ten, kdo jako první vymýtil půdu, na které statek stojí. V 19. století se z něj stal i vánoční skřítek, mimo jiné díky vánočním přáníčkům a obrázkovým knížkám.\n\nSkřítek je plachý a nechce, aby ho někdo viděl, a protože je tak malý, je těžké ho zahlédnout. Aplikace ale ukazuje, kde možná právě je. Pohybuje se hlavně za tmy, občas si odpočine, ve dne spí a někdy vyklouzne kousek za pozemek. Když se k němu zkusíš připlížit, uteče.</string>
     <string name="about_privacy">Tvoje poloha se používá jen v telefonu k umístění pozemku na mapu. Kvůli pohledu z ulice se poloha pozemku posílá společnosti Google. Mapa © přispěvatelé OpenStreetMap, OpenFreeMap. Pohled z ulice © Google.</string>
     <string name="sv_button">Skřítek je vidět v pohledu z ulice!</string>
     <string name="sv_left">dnes zbývá %1$d</string>
@@ -57,7 +57,7 @@
     <string name="g_chase_h">Honit skřítka</string>
     <string name="g_chase_t">Modrá tečka je tvůj telefon. Klepni na Honit skřítka a jdi k němu. Stojí na místě, dokud nejsi opravdu blízko, a pak kousek uteče.</string>
     <string name="g_sv_h">Pohled z ulice</string>
-    <string name="g_sv_t">Když je skřítek před domem, můžeš ho vidět v pohledu z ulice od Googlu, nejvýš dvakrát denně.</string>
+    <string name="g_sv_t">Když je skřítek před domem, můžeš ho vidět v pohledu z ulice od Googlu, nejvýš dvakrát denně. Je malý a plachý, tak se dívej pozorně.</string>
     <string name="g_lang_h">Jazyk</string>
     <string name="g_lang_t">Ozubeným kolečkem vybereš jazyk. Jinak se použije jazyk telefonu.</string>
     <string name="guide_ok">Rozumím</string>

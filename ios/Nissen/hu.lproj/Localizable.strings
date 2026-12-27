@@ -15,7 +15,7 @@
 "close" = "Bezárás";
 "no_location" = "Nem sikerült megtalálni a helyzetedet. Koppints inkább a térképen oda, ahol a telked van.";
 "about_title" = "A Nissen alkalmazásról";
-"about_text" = "Az északi néphitben a nisse, más néven tomte, a tanya őrző manója. Kis, ősz szakállú öregember, nem nagyobb egy gyereknél, szürke ruhában és piros sapkában. Az istállóban vagy a szénapadláson lakik, és gondját viseli az állatoknak és a tanyának, főleg éjjel, amikor mindenki más alszik.\n\nA manó erős és segítőkész, amíg tisztelettel bánnak vele. Szereti a rendet és a csendet, és nem bírja a káromkodást, a hanyagságot, sem azt, ha valaki rosszul bánik az állatokkal. Szenteste egy tál kása jár neki egy darabka vajjal. Ha a vaj elmarad, nagyon meg tud haragudni. Ilyenkor összekötheti a tehenek farkát, elrejthet dolgokat, vagy magával viheti a tanya szerencséjét.\n\nRégen úgy hitték, hogy a manó volt az, aki elsőként megtisztította a földet, ahol a tanya áll. A 19. században karácsonyi manó is lett belőle, többek között a karácsonyi képeslapoknak és a képeskönyveknek köszönhetően.\n\nA manó nem akarja, hogy meglássák. Az alkalmazás azonban megmutatja, hol lehet éppen. Főleg sötétben jár-kel, néha megpihen, nappal alszik, és olykor kioson egy kicsit a telekről. Ha megpróbálsz odalopakodni hozzá, elszalad.";
+"about_text" = "Az északi néphitben a nisse, más néven tomte, a tanya őrző manója. Kis, ősz szakállú öregember, nem nagyobb egy gyereknél, szürke ruhában és piros sapkában. Az istállóban vagy a szénapadláson lakik, és gondját viseli az állatoknak és a tanyának, főleg éjjel, amikor mindenki más alszik.\n\nA manó erős és segítőkész, amíg tisztelettel bánnak vele. Szereti a rendet és a csendet, és nem bírja a káromkodást, a hanyagságot, sem azt, ha valaki rosszul bánik az állatokkal. Szenteste egy tál kása jár neki egy darabka vajjal. Ha a vaj elmarad, nagyon meg tud haragudni. Ilyenkor összekötheti a tehenek farkát, elrejthet dolgokat, vagy magával viheti a tanya szerencséjét.\n\nRégen úgy hitték, hogy a manó volt az, aki elsőként megtisztította a földet, ahol a tanya áll. A 19. században karácsonyi manó is lett belőle, többek között a karácsonyi képeslapoknak és a képeskönyveknek köszönhetően.\n\nA manó félénk, és nem akarja, hogy meglássák, és mivel olyan kicsi, nehéz észrevenni. Az alkalmazás azonban megmutatja, hol lehet éppen. Főleg sötétben jár-kel, néha megpihen, nappal alszik, és olykor kioson egy kicsit a telekről. Ha megpróbálsz odalopakodni hozzá, elszalad.";
 "about_privacy" = "A helyzetedet csak a telefon használja, hogy a telket a térképre tegye. Az utcaképhez a telek helyzetét elküldjük a Google-nek. Térkép © OpenStreetMap közreműködők, OpenFreeMap. Utcakép © Google.";
 "sv_button" = "A manó látszik az utcaképen!";
 "sv_left" = "ma még %d";
@@ -55,7 +55,7 @@
 "g_chase_h" = "Manóvadászat";
 "g_chase_t" = "A kék pont a telefonod. Koppints a „Manóvadászat” gombra, és indulj felé. Addig marad a helyén, amíg nagyon közel nem érsz, aztán elszelel egy kicsit.";
 "g_sv_h" = "Utcakép";
-"g_sv_t" = "Amikor a manó a ház előtt van, láthatod a Google utcaképén, naponta legfeljebb kétszer.";
+"g_sv_t" = "Amikor a manó a ház előtt van, láthatod a Google utcaképén, naponta legfeljebb kétszer. Kicsi és félénk, ezért nézz jól körül.";
 "g_lang_h" = "Nyelv";
 "g_lang_t" = "A fogaskerékkel választhatsz nyelvet. Egyébként a telefon nyelvét használjuk.";
 "guide_ok" = "Értem";
