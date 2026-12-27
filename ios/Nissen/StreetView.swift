@@ -25,7 +25,7 @@ enum StreetView {
         guard enabled, var c = URLComponents(string: "https://maps.googleapis.com/maps/api/streetview/metadata") else { return nil }
         c.queryItems = [
             URLQueryItem(name: "location", value: "\(plot.lat),\(plot.lon)"),
-            URLQueryItem(name: "radius", value: "150"),
+            URLQueryItem(name: "radius", value: String(searchRadius)),
             URLQueryItem(name: "source", value: "outdoor"),
             URLQueryItem(name: "key", value: apiKey),
         ]
@@ -58,6 +58,9 @@ enum StreetView {
     static func bearingToPlot(_ cam: CLLocationCoordinate2D, _ plot: Plot) -> Double { bearing(meters(cam, plot.center)) }
 
     /// Nissen syns om han är närmare kameran än tomtens mitt och inte mer än 40 grader åt sidan.
+    /// Hur långt från tomtens mitt Googles bild får vara tagen (samma när bilden söks och när den öppnas).
+    static let searchRadius = 150
+
     /// Nissen tittar ut mot vägen i 2 minuter var 7:e minut; han går dit och tillbaka på 20 sekunder.
     private static let visitPeriod = 7 * 60.0, visitLength = 2 * 60.0, visitWalk = 20.0
 
@@ -135,7 +138,7 @@ struct PanoramaView: UIViewRepresentable {
         v.streetNamesHidden = true
         v.navigationLinksHidden = true
         v.navigationGestures = false
-        v.moveNearCoordinate(plot.center, radius: 60, source: .outside)
+        v.moveNearCoordinate(plot.center, radius: UInt(StreetView.searchRadius), source: .outside)
         return v
     }
 

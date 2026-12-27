@@ -84,7 +84,7 @@ object StreetView {
         runCatching {
             val url = URL(
                 "https://maps.googleapis.com/maps/api/streetview/metadata?location=${plot.lat},${plot.lon}" +
-                    "&radius=150&source=outdoor&key=${BuildConfig.MAPS_API_KEY}"
+                    "&radius=${StreetView.SEARCH_RADIUS_M}&source=outdoor&key=${BuildConfig.MAPS_API_KEY}"
             )
             val c = url.openConnection() as HttpURLConnection
             c.connectTimeout = 10_000
@@ -134,6 +134,9 @@ object StreetView {
      * Nissen syns i gatubilden om han är närmare kameran än tomtens mitt (alltså på framsidan, eller ute på vägen)
      * och inte mer än 40 grader åt sidan från där kameran tittar.
      */
+    /** Hur långt från tomtens mitt Googles bild får vara tagen (samma när bilden söks och när den öppnas). */
+    const val SEARCH_RADIUS_M = 150
+
     /** Nissen tittar ut mot vägen i 2 minuter var 7:e minut; han går dit och tillbaka på 20 sekunder. */
     private const val VISIT_PERIOD = 7 * 60_000L
     private const val VISIT_LENGTH = 2 * 60_000L
@@ -218,7 +221,7 @@ fun StreetViewScreen(plot: Plot, seed: Int, now: Long, onClose: () -> Unit) {
         StreetViewPanoramaView(
             context,
             StreetViewPanoramaOptions()
-                .position(LatLng(plot.lat, plot.lon), 60, StreetViewSource.OUTDOOR)
+                .position(LatLng(plot.lat, plot.lon), StreetView.SEARCH_RADIUS_M, StreetViewSource.OUTDOOR)
                 .streetNamesEnabled(false)
                 .userNavigationEnabled(false),
         ).apply { onCreate(null) }
