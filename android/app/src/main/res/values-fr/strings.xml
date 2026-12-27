@@ -84,5 +84,5 @@
     <string name="hunt_title">Cherche la poupée lutin !</string>
     <string name="hunt_no_location">Active la localisation pour chercher la poupée</string>
     <string name="g_doll_h">Cherche la poupée lutin</string>
-    <string name="g_doll_t">Un adulte cache une poupée lutin et marque l\'endroit dans le Mode parent sous la roue dentée (maintenir le bouton). Ensuite, l\'appli dit chaud ou froid pendant que les enfants se promènent avec le téléphone.</string>
+    <string name="g_doll_t">Un adulte cache une poupée lutin, maintient le bouton parent en haut à droite pendant trois secondes et touche la carte là où se trouve la poupée. Ensuite, l\'appli dit chaud ou froid, et le thermomètre monte du bleu au rouge vif quand les enfants s\'approchent.</string>
 </resources>

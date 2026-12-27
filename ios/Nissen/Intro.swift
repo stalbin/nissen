@@ -37,18 +37,10 @@ struct GuideView: View {
 struct LanguageView: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage("lang") private var lang = ""
-    var onParent: () -> Void = {}
 
     var body: some View {
         NavigationStack {
             List {
-                // Föräldraläget öppnas först när knappen hållits inne i tre sekunder
-                Section(footer: Text("parent_hold")) {
-                    Label("parent_mode", systemImage: "figure.and.child.holdinghands")
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .contentShape(Rectangle())
-                        .onLongPressGesture(minimumDuration: 3) { onParent() }
-                }
                 Section(header: Text("language")) {
                     row("", Text("system_language"))
                     ForEach(AppLanguage.all, id: \.code) { l in row(l.code, Text(verbatim: l.name)) }

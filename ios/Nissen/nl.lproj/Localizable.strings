@@ -82,4 +82,4 @@
 "hunt_title" = "Zoek de kabouterpop!";
 "hunt_no_location" = "Zet je locatie aan om de pop te zoeken";
 "g_doll_h" = "Zoek de kabouterpop";
-"g_doll_t" = "Een volwassene verstopt een kabouterpop en markeert de plek in de Oudermodus onder het tandwiel (knop ingedrukt houden). Daarna zegt de app warm of koud terwijl de kinderen met de telefoon rondlopen.";
+"g_doll_t" = "Een volwassene verstopt een kabouterpop, houdt de ouderknop rechtsboven drie seconden ingedrukt en tikt op de kaart waar de pop ligt. Daarna zegt de app warm of koud, en de thermometer stijgt van blauw naar vuurrood als de kinderen dichterbij komen.";

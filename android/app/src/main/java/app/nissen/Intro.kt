@@ -18,8 +18,12 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -81,7 +85,7 @@ fun GuideDialog(onAbout: () -> Unit, onClose: () -> Unit) {
 
 /** Kugghjulet: välj språk. Aktiviteten startas om så att alla texter byts. */
 @Composable
-fun LanguageDialog(onParent: () -> Unit, onClose: () -> Unit) {
+fun LanguageDialog(onClose: () -> Unit) {
     val context = LocalContext.current
     val current = AppLanguage.get(context)
     val choices = listOf("" to stringResource(R.string.system_language)) + AppLanguage.ALL
@@ -90,8 +94,7 @@ fun LanguageDialog(onParent: () -> Unit, onClose: () -> Unit) {
         title = { Text(stringResource(R.string.settings_title)) },
         text = {
             Column {
-                ParentButton(onParent)
-                Text(stringResource(R.string.language), Modifier.padding(top = 12.dp), fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.language), fontWeight = FontWeight.SemiBold)
                 Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
                     for ((code, name) in choices) Row(
                         Modifier.fillMaxWidth().clickable {
@@ -113,27 +116,33 @@ fun LanguageDialog(onParent: () -> Unit, onClose: () -> Unit) {
     )
 }
 
-/** Föräldraläget öppnas först när knappen har hållits inne i tre sekunder, så att barnen inte råkar se dockan. */
+/**
+ * Föräldraknappen uppe till höger. Föräldraläget öppnas först när knappen har hållits inne i tre sekunder,
+ * så att barnen inte råkar se var dockan är gömd. Ett vanligt tryck visar en påminnelse.
+ */
 @Composable
-private fun ParentButton(onOpen: () -> Unit) {
+fun ParentButton(onHint: () -> Unit, onOpen: () -> Unit) {
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     var progress by remember { mutableFloatStateOf(0f) }
+    var opened by remember { mutableStateOf(false) }
     LaunchedEffect(pressed) {
-        progress = 0f
-        if (!pressed) return@LaunchedEffect
+        if (!pressed) { progress = 0f; return@LaunchedEffect }
+        opened = false
         val start = System.currentTimeMillis()
         while (true) {
             progress = ((System.currentTimeMillis() - start) / 3000f).coerceAtMost(1f)
-            if (progress >= 1f) { onOpen(); return@LaunchedEffect }
+            if (progress >= 1f) { opened = true; onOpen(); return@LaunchedEffect }
             delay(50)
         }
     }
-    Column {
-        OutlinedButton({}, Modifier.fillMaxWidth(), interactionSource = source) {
-            Text(stringResource(R.string.parent_mode))
-        }
-        if (pressed) LinearProgressIndicator(progress = { progress }, Modifier.fillMaxWidth())
-        else Text(stringResource(R.string.parent_hold), style = MaterialTheme.typography.bodySmall)
+    Box(contentAlignment = Alignment.Center) {
+        FilledTonalButton(
+            { if (!opened) onHint(); opened = false },
+            Modifier.size(44.dp),
+            contentPadding = PaddingValues(0.dp),
+            interactionSource = source,
+        ) { Text("👪") }
+        if (pressed) CircularProgressIndicator(progress = { progress }, Modifier.size(44.dp), strokeWidth = 3.dp)
     }
 }

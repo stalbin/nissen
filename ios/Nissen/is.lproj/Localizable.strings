@@ -82,4 +82,4 @@
 "hunt_title" = "Leitaðu að búálfsdúkkunni!";
 "hunt_no_location" = "Kveiktu á staðsetningu til að leita að dúkkunni";
 "g_doll_h" = "Leitaðu að búálfsdúkkunni";
-"g_doll_t" = "Fullorðinn felur búálfsdúkku og merkir staðinn í Foreldrahamur undir tannhjólinu (haltu hnappinum inni). Svo segir appið heitt eða kalt þegar börnin ganga um með símann.";
+"g_doll_t" = "Fullorðinn felur búálfsdúkku, heldur foreldrahnappinum efst til hægri inni í þrjár sekúndur og ýtir á kortið þar sem dúkkan er. Svo segir appið heitt eða kalt og hitamælirinn hækkar úr bláu í eldrautt þegar börnin nálgast.";

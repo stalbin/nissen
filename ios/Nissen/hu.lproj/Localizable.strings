@@ -82,4 +82,4 @@
 "hunt_title" = "Keresd a manóbabát!";
 "hunt_no_location" = "Kapcsold be a helymeghatározást a baba kereséséhez";
 "g_doll_h" = "Keresd a manóbabát";
-"g_doll_t" = "Egy felnőtt elrejt egy manóbabát, és a fogaskerék alatti „Szülői mód” részben megjelöli a helyét (tartsd lenyomva a gombot). Utána az alkalmazás meleget vagy hideget mond, ahogy a gyerekek a telefonnal járkálnak.";
+"g_doll_t" = "Egy felnőtt elrejt egy manóbabát, három másodpercig lenyomva tartja a jobb felső sarokban lévő szülői gombot, majd a térképen oda koppint, ahol a baba van. Ezután az alkalmazás meleget vagy hideget mond, és a hőmérő kéktől tűzpirosig emelkedik, ahogy a gyerekek közelednek.";

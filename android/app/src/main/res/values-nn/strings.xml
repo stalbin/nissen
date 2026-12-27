@@ -84,5 +84,5 @@
     <string name="hunt_title">Leit etter nissedokka!</string>
     <string name="hunt_no_location">Slå på posisjon for å leite etter dokka</string>
     <string name="g_doll_h">Leit etter nissedokka</string>
-    <string name="g_doll_t">Ein vaksen gøymer ei nissedokke og merkjer staden i Foreldremodus under tannhjulet (hald inne knappen). Så seier appen varmt eller kaldt når borna går rundt med telefonen.</string>
+    <string name="g_doll_t">Ein vaksen gøymer ei nissedokke, held inne foreldreknappen øvst til høgre i tre sekund og trykkjer på kartet der dokka ligg. Så seier appen varmt eller kaldt, og termometeret stig frå blått til eldraudt når borna kjem nærare.</string>
 </resources>

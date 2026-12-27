@@ -82,4 +82,4 @@
 "hunt_title" = "Etsi tonttunukke!";
 "hunt_no_location" = "Laita sijainti päälle, niin voit etsiä nukkea";
 "g_doll_h" = "Etsi tonttunukke";
-"g_doll_t" = "Aikuinen piilottaa tonttunuken ja merkitsee paikan hammasrattaan alta löytyvässä tilassa Vanhempien tila (pidä painiketta painettuna). Sen jälkeen sovellus sanoo kuuma tai kylmä, kun lapset kulkevat puhelimen kanssa.";
+"g_doll_t" = "Aikuinen piilottaa tonttunuken, pitää oikean yläkulman vanhempien painiketta painettuna kolme sekuntia ja napauttaa karttaa nuken kohdalta. Sitten sovellus sanoo kuuma tai kylmä, ja lämpömittari nousee sinisestä tulipunaiseen, kun lapset lähestyvät.";

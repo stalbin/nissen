@@ -82,4 +82,4 @@
 "hunt_title" = "Cerca la bambola del folletto!";
 "hunt_no_location" = "Attiva la posizione per cercare la bambola";
 "g_doll_h" = "Cerca la bambola del folletto";
-"g_doll_t" = "Un adulto nasconde una bambola del folletto e segna il punto in Modalità genitori sotto la rotella (tieni premuto il pulsante). Poi l'app dice caldo o freddo mentre i bambini girano con il telefono.";
+"g_doll_t" = "Un adulto nasconde una bambola del folletto, tiene premuto per tre secondi il pulsante genitori in alto a destra e tocca la mappa dove si trova la bambola. Poi l'app dice caldo o freddo e il termometro sale dal blu al rosso fuoco man mano che i bambini si avvicinano.";

@@ -82,4 +82,4 @@
 "hunt_title" = "Such die Wichtelpuppe!";
 "hunt_no_location" = "Schalte den Standort ein, um die Puppe zu suchen";
 "g_doll_h" = "Such die Wichtelpuppe";
-"g_doll_t" = "Ein Erwachsener versteckt eine Wichtelpuppe und markiert die Stelle im Elternmodus unter dem Zahnrad (Taste gedrückt halten). Dann sagt die App warm oder kalt, während die Kinder mit dem Telefon herumgehen.";
+"g_doll_t" = "Ein Erwachsener versteckt eine Wichtelpuppe, hält die Elterntaste oben rechts drei Sekunden gedrückt und tippt auf die Karte, wo die Puppe liegt. Dann sagt die App warm oder kalt, und das Thermometer steigt von Blau bis Feuerrot, je näher die Kinder kommen.";

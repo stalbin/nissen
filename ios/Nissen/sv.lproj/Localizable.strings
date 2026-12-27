@@ -82,4 +82,4 @@
 "hunt_title" = "Leta efter nissedockan!";
 "hunt_no_location" = "Slå på platsen för att leta efter dockan";
 "g_doll_h" = "Leta efter nissedockan";
-"g_doll_t" = "En vuxen gömmer en nissedocka och märker ut platsen i Föräldraläge under kugghjulet (håll inne knappen). Sedan säger appen varmt eller kallt när barnen går runt med telefonen.";
+"g_doll_t" = "En vuxen gömmer en nissedocka, håller in föräldraknappen uppe till höger i tre sekunder och trycker på kartan där dockan ligger. Sedan säger appen varmt eller kallt, och termometern stiger från blått till eldrött när barnen kommer närmare.";

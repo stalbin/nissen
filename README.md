@@ -62,7 +62,7 @@ Knappen *Flygbild* byter kartan mot satellitbild med vägnamn. På iPhone är de
 Nissen har korta ben och stövlar. När han flyttar sig (mer än 0,003 radier på en sekund) eller smiter under jakten byts bilden mellan vänster och höger fot lyft var 220:e millisekund.
 
 ## Leta efter nissedockan
-En vuxen gömmer en riktig nissedocka. Under kugghjulet finns *Föräldraläge*, som öppnas när man håller knappen intryckt i tre sekunder. Där trycker man på kartan där dockan ligger. Platsen sparas bara i telefonen och syns bara i föräldraläget (`DollHunt` i `Doll.kt` och `Doll.swift`).
+En vuxen gömmer en riktig nissedocka. Föräldraknappen uppe till höger (en vuxen och ett barn) öppnar *Föräldraläge* när man håller den intryckt i tre sekunder. Ett vanligt tryck visar bara en påminnelse. Där trycker man på kartan där dockan ligger. Platsen sparas bara i telefonen och syns bara i föräldraläget (`DollHunt` i `Doll.kt` och `Doll.swift`).
 
 Barnen ser sedan i statusrutan hur långt telefonen är från dockan:
 
@@ -75,4 +75,4 @@ Barnen ser sedan i statusrutan hur långt telefonen är från dockan:
 | 20–35 m | Kallt |
 | över 35 m | Iskallt |
 
-Under kugghjulet visas en termometer som stiger från blått (iskallt, 35 m eller mer) till eldrött (dockan inom 3 m). *Varmare …* och *Kallare …* visas när avståndet har ändrats med minst 1,5 meter. GPS:en missar ofta några meter, så de sista metrarna får barnen leta med ögonen.
+Under föräldraknappen visas en termometer som stiger från blått (iskallt, 35 m eller mer) till eldrött (dockan inom 3 m). *Varmare …* och *Kallare …* visas när avståndet har ändrats med minst 1,5 meter. GPS:en missar ofta några meter, så de sista metrarna får barnen leta med ögonen.

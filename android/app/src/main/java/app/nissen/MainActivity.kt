@@ -156,6 +156,7 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
     val noneLeft = stringResource(R.string.sv_none_left)
     val reminderText = stringResource(R.string.trial_reminder, price ?: "1 €")
     val thanks = stringResource(R.string.thanks)
+    val parentHold = stringResource(R.string.parent_hold)
     val unavailable = stringResource(R.string.store_unavailable)
     LaunchedEffect(reminder) { if (reminder) message = reminderText }
     LaunchedEffect(billingMessage) {
@@ -287,6 +288,8 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
                     FilledTonalButton({ showSettings = true }, contentPadding = PaddingValues(0.dp), modifier = Modifier.size(44.dp)) {
                         Text("⚙")
                     }
+                    // Föräldraläget: håll inne i tre sekunder
+                    ParentButton(onHint = { message = parentHold }) { editing = false; chase = null; parentMode = true }
                     huntMeters?.let { Thermometer(DollHunt.warmth(it), Modifier.padding(top = 6.dp)) }
                 }
             }
@@ -406,9 +409,7 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
         showWelcome = false; settings.welcomed = true; showGuide = true
     }
     if (showGuide) GuideDialog(onAbout = { showGuide = false; showAbout = true }) { showGuide = false }
-    if (showSettings) LanguageDialog(onParent = { showSettings = false; editing = false; chase = null; parentMode = true }) {
-        showSettings = false
-    }
+    if (showSettings) LanguageDialog { showSettings = false }
 
     if (showAbout) AlertDialog(
         onDismissRequest = { showAbout = false },

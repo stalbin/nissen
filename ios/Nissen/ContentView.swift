@@ -52,6 +52,14 @@ struct NissenView: View {
                         VStack(spacing: 6) {
                             Button { showGuide = true } label: { Image(systemName: "info.circle").frame(width: 24, height: 24) }
                             Button { showSettings = true } label: { Image(systemName: "gearshape").frame(width: 24, height: 24) }
+                            // Föräldraläget: håll inne i tre sekunder; ett vanligt tryck visar en påminnelse
+                            Image(systemName: "figure.and.child.holdinghands")
+                                .frame(width: 24, height: 24)
+                                .padding(.horizontal, 12).padding(.vertical, 7)
+                                .background(Color(.systemBackground).opacity(0.93), in: RoundedRectangle(cornerRadius: 8))
+                                .contentShape(Rectangle())
+                                .onTapGesture { message = String(localized: "parent_hold") }
+                                .onLongPressGesture(minimumDuration: 3) { editing = false; chase = nil; parentMode = true }
                         }
                         .buttonStyle(.borderedProminent)
                         .tint(Color(.systemBackground).opacity(0.93))
@@ -59,7 +67,7 @@ struct NissenView: View {
                         .overlay(alignment: .top) {
                             // Termometern när barnen letar efter dockan
                             if let m = huntMeters() {
-                                ThermometerView(warmth: DollHunt.warmth(m)).offset(y: 112)
+                                ThermometerView(warmth: DollHunt.warmth(m)).offset(y: 160)
                             }
                         }
                     }
@@ -110,7 +118,7 @@ struct NissenView: View {
             GuideView(onAbout: { showGuide = false; DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { showAbout = true } }) { showGuide = false }
         }
         .sheet(isPresented: $showSettings) {
-            LanguageView { showSettings = false; editing = false; chase = nil; parentMode = true }
+            LanguageView()
         }
         .alert(Text("welcome_title"), isPresented: $showWelcome) {
             Button("welcome_ok") { Settings.welcomed = true; showGuide = true }

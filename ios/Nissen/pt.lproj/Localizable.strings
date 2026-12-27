@@ -82,4 +82,4 @@
 "hunt_title" = "Procura o boneco do duende!";
 "hunt_no_location" = "Ativa a localização para procurar o boneco";
 "g_doll_h" = "Procura o boneco do duende";
-"g_doll_t" = "Um adulto esconde um boneco do duende e marca o sítio no Modo pais na roda dentada (mantém o botão premido). Depois, a app diz quente ou frio enquanto as crianças andam com o telemóvel.";
+"g_doll_t" = "Um adulto esconde um boneco do duende, mantém premido durante três segundos o botão dos pais no canto superior direito e toca no mapa onde está o boneco. Depois a app diz quente ou frio, e o termómetro sobe do azul ao vermelho vivo quando as crianças se aproximam.";

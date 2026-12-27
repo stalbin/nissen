@@ -84,5 +84,5 @@
     <string name="hunt_title">Cüce bebeği ara!</string>
     <string name="hunt_no_location">Bebeği aramak için konumu aç</string>
     <string name="g_doll_h">Cüce bebeği ara</string>
-    <string name="g_doll_t">Bir yetişkin cüce bebeği saklar ve yeri dişli çarkın altındaki Ebeveyn modu bölümünde işaretler (düğmeyi basılı tut). Sonra çocuklar telefonla dolaşırken uygulama sıcak ya da soğuk der.</string>
+    <string name="g_doll_t">Bir yetişkin cüce bebeği saklar, sağ üstteki ebeveyn düğmesini üç saniye basılı tutar ve haritada bebeğin olduğu yere dokunur. Sonra uygulama sıcak ya da soğuk der ve çocuklar yaklaştıkça termometre maviden ateş kırmızısına yükselir.</string>
 </resources>
