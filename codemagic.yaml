@@ -1,0 +1,132 @@
+# Bygger iPhone-appen hos Codemagic (codemagic.io), tar skärmbilder och laddar upp till TestFlight: en reserv när
+# GitHub saknar lediga Mac-maskiner. Samma steg som .github/workflows/ios.yml och skarmbilder.yml.
+# Startas för hand i Codemagic: "Start new build".
+#
+# Kräver en miljögrupp "app_store" i Codemagic (Teams/App → Environment variables), alla markerade "Secure":
+# ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (hela .p8-filen), ASC_TEAM_ID och MAPS_API_KEY (Google-nyckeln för gatubilden).
+#
+# Byggnumret är 1000 + Codemagics löpnummer, så att det aldrig krockar med GitHubs (som börjar på 1).
+workflows:
+  testflight:
+    name: Nissen till TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+      groups:
+        - app_store
+    scripts:
+      - name: Kontrollera Xcode 26 eller senare
+        script: |
+          xcodebuild -version
+          V=$(xcodebuild -version | awk 'NR==1 {print $2}' | cut -d. -f1)
+          [ "$V" -ge 26 ] || { echo "Xcode $V är för gammal: App Store Connect kräver Xcode 26 eller senare"; exit 1; }
+
+      - name: Skapa Xcode-projektet
+        working_directory: ios
+        script: |
+          brew install xcodegen
+          xcodegen generate
+          echo "BYGGE=$((1000 + ${BUILD_NUMBER:-0}))" >> "$CM_ENV"
+
+      - name: Bygg för simulatorn
+        working_directory: ios
+        script: |
+          set -o pipefail
+          xcodebuild build -project Nissen.xcodeproj -scheme Nissen -configuration Debug \
+            -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath build \
+            MAPS_API_KEY="$MAPS_API_KEY" CODE_SIGNING_ALLOWED=NO 2>&1 | tee xcodebuild.log | grep -E "error:|\*\*" \
+            || { tail -40 xcodebuild.log; exit 1; }
+
+      - name: Skärmbilder från simulatorn
+        working_directory: ios
+        script: |
+          # Ett frö där nissen går omkring på tomten den närmaste kvarten
+          mkdir -p /tmp/fro && cp ../tools/valj-fro.swift /tmp/fro/main.swift
+          swiftc -O Nissen/NisseWalk.swift /tmp/fro/main.swift -o /tmp/fro/valj
+          SEED=$(/tmp/fro/valj)
+          SIM=$(xcrun simctl list devices available | grep -E "iPhone [0-9]+ Pro Max \(" | tail -1 | grep -oE '[0-9A-F]{8}-[0-9A-F-]{27}')
+          [ -n "$SIM" ] || { echo "Ingen iPhone Pro Max i simulatorn"; exit 1; }
+          xcrun simctl boot "$SIM" || true
+          xcrun simctl bootstatus "$SIM" -b
+          xcrun simctl status_bar "$SIM" override --time "9:41" --batteryState charged --batteryLevel 100 \
+            --cellularMode active --cellularBars 4 --wifiBars 3 || true
+          xcrun simctl install "$SIM" build/Build/Products/Debug-iphonesimulator/Nissen.app
+          xcrun simctl privacy "$SIM" grant location app.nissen
+          # Tomten är en plats på Skansen i Stockholm, inte någons hem. Telefonen i kanten, dockan 8 m därifrån.
+          LAT=59.32690; LON=18.10390
+          xcrun simctl location "$SIM" set 59.327080,18.103780
+          mkdir -p screenshots
+          for L in sv en; do
+            i=0
+            for S in map close aerial hunt guide; do
+              i=$((i+1))
+              xcrun simctl terminate "$SIM" app.nissen || true
+              EXTRA=""
+              [ "$S" = hunt ] && EXTRA="-docka.lat 59.327010 -docka.lon 18.103810"
+              xcrun simctl launch "$SIM" app.nissen -demo "$S" -lat "$LAT" -lon "$LON" -radius 30 \
+                -seed "$SEED" -welcomed YES -lang "$L" $EXTRA
+              sleep 15
+              xcrun simctl io "$SIM" screenshot "screenshots/$L-$i-$S.png"
+            done
+          done
+          # App Store vill ha bilder utan alfakanal
+          for f in screenshots/*.png; do
+            sips -s format jpeg "$f" --out "${f%.png}.jpg" >/dev/null && sips -s format png "${f%.png}.jpg" --out "$f" >/dev/null && rm "${f%.png}.jpg"
+          done
+          sips -g pixelWidth -g pixelHeight screenshots/sv-1-map.png
+          cd screenshots && zip -qr ../iphone-skarmbilder.zip .
+
+      - name: Signera och ladda upp till TestFlight
+        working_directory: ios
+        script: |
+          ASC_KEY_ID=$(printf '%s' "$ASC_KEY_ID" | tr -d '[:space:]')
+          ASC_ISSUER_ID=$(printf '%s' "$ASC_ISSUER_ID" | tr -d '[:space:]')
+          TEAM_ID=$(printf '%s' "$ASC_TEAM_ID" | tr -d '[:space:]')
+          echo "Längder: ASC_KEY_ID ${#ASC_KEY_ID} (ska vara 10), ASC_ISSUER_ID ${#ASC_ISSUER_ID} (36), ASC_TEAM_ID ${#TEAM_ID} (10)"
+          for v in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 TEAM_ID; do
+            [ -n "${!v}" ] || { echo "Saknas i miljögruppen app_store: $v"; exit 1; }
+          done
+          TMP=$(mktemp -d)
+          KEY="$TMP/AuthKey_$ASC_KEY_ID.p8"
+          trap 'rm -rf "$TMP"' EXIT
+          # Nyckeln skrivs om till en korrekt PEM-fil; bara längd och form skrivs i loggen, aldrig själva nyckeln
+          python3 - "$KEY" <<'PY'
+          import base64, os, re, sys
+          raw = os.environ["ASC_KEY_P8"].replace("\r", "").replace("\\n", "\n")
+          body = re.sub(r"-----(BEGIN|END)[A-Z ]*-----", "", raw)
+          body = re.sub(r"[^A-Za-z0-9+/=]", "", body)
+          print(f"ASC_KEY_P8: {len(raw)} tecken, {len(body)} base64-tecken")
+          der = base64.b64decode(body, validate=True)
+          if not der.startswith(b"\x30") or len(der) < 100:
+              sys.exit("ASC_KEY_P8 ser inte ut som en privat nyckel. Klistra in hela .p8-filen igen.")
+          lines = [body[i:i + 64] for i in range(0, len(body), 64)]
+          open(sys.argv[1], "w").write("-----BEGIN PRIVATE KEY-----\n" + "\n".join(lines) + "\n-----END PRIVATE KEY-----\n")
+          PY
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          set -o pipefail
+          # Osignerat arkiv; exporten signerar med Apples molnhanterade distributionscertifikat (som i GitHub-flödet)
+          xcodebuild archive -project Nissen.xcodeproj -scheme Nissen -configuration Release \
+            -destination "generic/platform=iOS" -archivePath "$TMP/Nissen.xcarchive" \
+            DEVELOPMENT_TEAM="$TEAM_ID" MAPS_API_KEY="$MAPS_API_KEY" CURRENT_PROJECT_VERSION="$BYGGE" CODE_SIGNING_ALLOWED=NO 2>&1 \
+            | tee archive.log | grep -E "error:|\*\*" || { tail -40 archive.log; exit 1; }
+          cat > "$TMP/export.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          EOF
+          xcodebuild -exportArchive -archivePath "$TMP/Nissen.xcarchive" -exportOptionsPlist "$TMP/export.plist" \
+            -exportPath "$TMP/export" "${AUTH[@]}" 2>&1 | tee export.log | grep -E "error|Upload|\*\*" \
+            || { tail -40 export.log; exit 1; }
+          echo "Uppladdat bygge $BYGGE. Det syns i TestFlight efter Apples behandling (oftast 5–30 minuter)."
+    artifacts:
+      - ios/iphone-skarmbilder.zip
+      - ios/xcodebuild.log
+      - ios/archive.log
+      - ios/export.log
