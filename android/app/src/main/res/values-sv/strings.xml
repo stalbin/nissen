@@ -41,4 +41,5 @@
     <string name="chase_fled">Hoppsan! Nissen smet iväg</string>
     <string name="chase_no_location">Slå på platsen för att jaga nissen</string>
     <string name="chase_count">Nästan fångad: %1$d</string>
+    <string name="close_up">Nära nissen</string>
 </resources>

@@ -41,4 +41,5 @@
     <string name="chase_fled">Hoppla! Der Wichtel ist entwischt</string>
     <string name="chase_no_location">Schalte den Standort ein, um den Wichtel zu jagen</string>
     <string name="chase_count">Fast gefangen: %1$d</string>
+    <string name="close_up">Nah am Wichtel</string>
 </resources>

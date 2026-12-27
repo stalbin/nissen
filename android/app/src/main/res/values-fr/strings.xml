@@ -41,4 +41,5 @@
     <string name="chase_fled">Oups ! Le lutin s\'est échappé</string>
     <string name="chase_no_location">Active la localisation pour chasser le lutin</string>
     <string name="chase_count">Presque attrapé : %1$d</string>
+    <string name="close_up">Près du lutin</string>
 </resources>

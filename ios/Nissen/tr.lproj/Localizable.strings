@@ -39,3 +39,4 @@
 "chase_fled" = "Hoppala! Cüce kaçtı";
 "chase_no_location" = "Cüceyi kovalamak için konumu aç";
 "chase_count" = "Neredeyse yakalandı: %d";
+"close_up" = "Cüceye yakın";

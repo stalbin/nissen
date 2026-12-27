@@ -39,3 +39,4 @@
 "chase_fled" = "Oi! Nissen smatt unna";
 "chase_no_location" = "Slå på posisjon for å jakte på nissen";
 "chase_count" = "Nesten fanga: %d";
+"close_up" = "Nær nissen";

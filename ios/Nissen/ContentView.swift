@@ -15,6 +15,9 @@ struct NissenView: View {
     @State private var streetCamera: CLLocationCoordinate2D?
     @State private var streetOpen = false
     @State private var chase: Chase?
+    @State private var closeUp = false
+    /// Hur många meter kameran är från marken i läget Nära nissen (ungefär 12 meter i bredd)
+    private let closeUpDistance = 18.0
     @Environment(\.scenePhase) private var scenePhase
     @State private var plot: Plot? = Settings.plot
     @State private var editing = Settings.plot == nil
@@ -44,6 +47,24 @@ struct NissenView: View {
                     if editing { editCard } else { buttons }
                 }
                 .padding(12)
+            }
+            // Nära nissen: kameran följer honom
+            .onChange(of: nisse) { _, n in
+                guard closeUp, let n, let p = plot else { return }
+                withAnimation(.easeInOut(duration: 0.9)) {
+                    camera = .camera(MapCamera(centerCoordinate: p.coordinate(n), distance: closeUpDistance))
+                }
+            }
+        }
+        .onChange(of: closeUp) { _, on in
+            guard let p = plot else { return }
+            if on {
+                let n = nissePosition(Date()) ?? NisseWalk.Spot(x: 0, y: 0)
+                withAnimation(.easeInOut(duration: 0.9)) {
+                    camera = .camera(MapCamera(centerCoordinate: p.coordinate(n), distance: closeUpDistance))
+                }
+            } else {
+                focus(p, animated: true)
             }
         }
         .onAppear {
@@ -83,7 +104,8 @@ struct NissenView: View {
 
     private func map(now: Date, nisse: NisseWalk.Spot?) -> some View {
         MapReader { proxy in
-            Map(position: $camera) {
+            // Kameran får gå riktigt nära marken (Nära nissen)
+            Map(position: $camera, bounds: MapCameraBounds(minimumDistance: 10)) {
                 // Telefonens blå prick
                 UserAnnotation()
                 if let p = plot {
@@ -211,8 +233,12 @@ struct NissenView: View {
     }
 
     private var buttons: some View {
+        // Kan skrollas i sidled om knapparna inte får plats
+        ScrollView(.horizontal, showsIndicators: false) {
         HStack {
             Button("move_plot") { editing = true }.buttonStyle(.borderedProminent)
+            Toggle(isOn: $closeUp) { Text("close_up") }
+                .toggleStyle(.button).buttonStyle(.bordered)
             Toggle(isOn: Binding(get: { chase != nil }, set: { on in
                 if !on { chase = nil; return }
                 guard locator.allowed else { message = String(localized: "chase_no_location"); locator.startLive(); return }
@@ -227,9 +253,9 @@ struct NissenView: View {
                 }
                 .toggleStyle(.button).buttonStyle(.bordered)
             }
-            Spacer()
             Button { showAbout = true } label: { Image(systemName: "info.circle") }
                 .buttonStyle(.bordered)
+        }
         }
         .tint(Color(red: 0.70, green: 0.13, blue: 0.17))
     }

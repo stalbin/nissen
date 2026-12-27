@@ -16,7 +16,8 @@
   .card { background: rgba(255,255,255,.93); border-radius: 14px; padding: 12px 16px; box-shadow: 0 2px 8px #0002; }
   .card b { display: block; font-size: 17px; }
   .card small { color: #666; }
-  .row { display: flex; gap: 8px; align-items: center; }
+  .row { display: flex; gap: 8px; align-items: center; overflow-x: auto; }
+  .row button { white-space: nowrap; flex-shrink: 0; }
   button { font: inherit; border: 0; border-radius: 20px; padding: 9px 16px; background: #F3DDDD; color: #6b1016; cursor: pointer; }
   button.on, button.main { background: #B3202B; color: #fff; }
   .spacer { flex: 1; }
@@ -42,7 +43,7 @@
         <div class="row"><button id="myLoc"></button><span class="spacer"></span><button class="main" id="done"></button></div>
       </div>
       <div class="row" id="buttons">
-        <button id="move"></button><button id="chaseBtn"></button><button id="trailBtn" class="on"></button><span class="spacer"></span><button id="info">i</button>
+        <button id="move"></button><button id="closeBtn"></button><button id="chaseBtn"></button><button id="trailBtn" class="on"></button><span class="spacer"></span><button id="info">i</button>
       </div>
     </div>
   </div>
@@ -115,6 +116,7 @@ class Chase {
     return d <= 1.25 ? c : [c[0] / d * 1.25, c[1] / d * 1.25];
   }
 }
+let closeUp = false, lastFollow = 0;
 let chase = null, phone = null, phoneTarget = null, lastReal = Date.now();
 const toSpot = (p, lat, lon) => [(lon - p.lon) * 111320 * Math.cos(p.lat * Math.PI / 180) / p.radius, (lat - p.lat) * 111320 / p.radius];
 
@@ -159,6 +161,14 @@ function tick() {
   $('status').textContent = editing ? t('move_plot') : chase ? t(real - chase.lastDash < 4000 ? 'chase_fled' : 'chase_waiting') : t(state(seed, ms));
   $('count').textContent = chase && chase.dashes ? t('chase_count').replace('%d', chase.dashes) : '';
   if (!map || !map.getSource('nisse')) return;
+  // Nära nissen: kartan följer honom och visar ungefär 12 meter i bredd
+  if (closeUp && real - lastFollow > 900) {
+    lastFollow = real;
+    const w = map.getContainer().clientWidth, z = Math.log2(40075016.686 * Math.cos(plot.lat * Math.PI / 180) * w / (512 * 12));
+    // Första gången direkt, sedan mjukt efter nissen
+    if (Math.abs(map.getZoom() - z) > 0.5) map.jumpTo({ center: ll(plot, nisse), zoom: z });
+    else map.easeTo({ center: ll(plot, nisse), zoom: z, duration: 900 });
+  }
   map.getSource('nisse').setData({ type: 'Feature', geometry: { type: 'Point', coordinates: ll(plot, nisse) } });
   map.getSource('telefon').setData(phone ? { type: 'Feature', geometry: { type: 'Point', coordinates: ll(plot, phone) } } : { type: 'FeatureCollection', features: [] });
   const minute = Math.floor(ms / 60000);
@@ -170,7 +180,7 @@ function tick() {
 function texts() {
   $('pretend').textContent = t('pretend'); $('move').textContent = t('move_plot'); $('trailBtn').textContent = t('trail');
   $('editHint').textContent = t('edit_hint'); $('size').textContent = t('size').replace('%d', plot.radius);
-  $('myLoc').textContent = t('my_location'); $('chaseBtn').textContent = t(chase ? 'chase_stop' : 'chase'); $('done').textContent = t('done'); $('closeAbout').textContent = t('close');
+  $('myLoc').textContent = t('my_location'); $('closeBtn').textContent = t('close_up'); $('chaseBtn').textContent = t(chase ? 'chase_stop' : 'chase'); $('done').textContent = t('done'); $('closeAbout').textContent = t('close');
   $('aboutTitle').textContent = t('about_title'); $('aboutText').textContent = t('about_text'); $('aboutPrivacy').textContent = t('about_privacy');
   tick();
 }
@@ -194,6 +204,7 @@ $('done').onclick = () => { editing = false; $('edit').hidden = true; $('buttons
 $('myLoc').onclick = () => { plot = { ...plot, lat: 59.3266, lon: 18.1036 }; drawPlot(); focus(); lastMinute = -1; };
 $('radius').oninput = e => { plot = { ...plot, radius: +e.target.value }; texts(); drawPlot(); focus(); lastMinute = -1; };
 $('trailBtn').onclick = () => { showTrail = !showTrail; $('trailBtn').classList.toggle('on', showTrail); lastMinute = -1; tick(); };
+$('closeBtn').onclick = () => { closeUp = !closeUp; lastFollow = 0; $('closeBtn').classList.toggle('on', closeUp); if (!closeUp) focus(); };
 $('chaseBtn').onclick = () => {
   if (chase) { chase = null; phone = null; phoneTarget = null; }
   else { chase = new Chase(position(seed, now())); phone = [0, -1.1]; phoneTarget = null; }

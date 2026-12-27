@@ -39,3 +39,4 @@
 "chase_fled" = "Whoops! The nisse slipped away";
 "chase_no_location" = "Turn on location to chase the nisse";
 "chase_count" = "Nearly caught: %d";
+"close_up" = "Close up";

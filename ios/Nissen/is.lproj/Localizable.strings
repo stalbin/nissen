@@ -39,3 +39,4 @@
 "chase_fled" = "Úps! Búálfurinn slapp í burtu";
 "chase_no_location" = "Kveiktu á staðsetningu til að elta búálfinn";
 "chase_count" = "Næstum náð: %d";
+"close_up" = "Nálægt búálfinum";

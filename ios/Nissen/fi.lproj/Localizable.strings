@@ -39,3 +39,4 @@
 "chase_fled" = "Hups! Tonttu livahti karkuun";
 "chase_no_location" = "Ota sijainti käyttöön jahdataksesi tonttua";
 "chase_count" = "Melkein kiinni: %d";
+"close_up" = "Lähellä tonttua";

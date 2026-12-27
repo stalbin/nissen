@@ -39,3 +39,4 @@
 "chase_fled" = "Oups ! Le lutin s'est échappé";
 "chase_no_location" = "Active la localisation pour chasser le lutin";
 "chase_count" = "Presque attrapé : %d";
+"close_up" = "Près du lutin";

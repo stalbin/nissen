@@ -41,4 +41,5 @@
     <string name="chase_fled">Úps! Búálfurinn slapp í burtu</string>
     <string name="chase_no_location">Kveiktu á staðsetningu til að elta búálfinn</string>
     <string name="chase_count">Næstum náð: %1$d</string>
+    <string name="close_up">Nálægt búálfinum</string>
 </resources>

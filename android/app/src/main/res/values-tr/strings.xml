@@ -41,4 +41,5 @@
     <string name="chase_fled">Hoppala! Cüce kaçtı</string>
     <string name="chase_no_location">Cüceyi kovalamak için konumu aç</string>
     <string name="chase_count">Neredeyse yakalandı: %1$d</string>
+    <string name="close_up">Cüceye yakın</string>
 </resources>

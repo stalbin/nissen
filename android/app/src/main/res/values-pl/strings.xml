@@ -41,4 +41,5 @@
     <string name="chase_fled">Ojej! Skrzat uciekł</string>
     <string name="chase_no_location">Włącz lokalizację, aby gonić skrzata</string>
     <string name="chase_count">Prawie złapany: %1$d</string>
+    <string name="close_up">Blisko skrzata</string>
 </resources>

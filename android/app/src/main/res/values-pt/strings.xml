@@ -41,4 +41,5 @@
     <string name="chase_fled">Ups! O duende fugiu</string>
     <string name="chase_no_location">Ativa a localização para caçar o duende</string>
     <string name="chase_count">Quase apanhado: %1$d</string>
+    <string name="close_up">Perto do duende</string>
 </resources>

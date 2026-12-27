@@ -39,3 +39,4 @@
 "chase_fled" = "Jejda! Skřítek utekl";
 "chase_no_location" = "Zapni polohu, ať můžeš honit skřítka";
 "chase_count" = "Skoro chycen: %d";
+"close_up" = "Blízko skřítka";

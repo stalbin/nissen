@@ -41,4 +41,5 @@
     <string name="chase_fled">Oeps! De kabouter is ontsnapt</string>
     <string name="chase_no_location">Zet je locatie aan om op de kabouter te jagen</string>
     <string name="chase_count">Bijna gevangen: %1$d</string>
+    <string name="close_up">Dicht bij de kabouter</string>
 </resources>

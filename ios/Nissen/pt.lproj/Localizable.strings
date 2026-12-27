@@ -39,3 +39,4 @@
 "chase_fled" = "Ups! O duende fugiu";
 "chase_no_location" = "Ativa a localização para caçar o duende";
 "chase_count" = "Quase apanhado: %d";
+"close_up" = "Perto do duende";

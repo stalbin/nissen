@@ -39,3 +39,4 @@
 "chase_fled" = "Ojej! Skrzat uciekł";
 "chase_no_location" = "Włącz lokalizację, aby gonić skrzata";
 "chase_count" = "Prawie złapany: %d";
+"close_up" = "Blisko skrzata";

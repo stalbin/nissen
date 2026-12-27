@@ -39,3 +39,4 @@
 "chase_fled" = "Hoppla! Der Wichtel ist entwischt";
 "chase_no_location" = "Schalte den Standort ein, um den Wichtel zu jagen";
 "chase_count" = "Fast gefangen: %d";
+"close_up" = "Nah am Wichtel";

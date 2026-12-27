@@ -51,3 +51,6 @@ Enhetstesterna i `android/app/src/test` kontrollerar att vägen är densamma fö
 - Med *Jaga nissen* stannar nissen där han är. När telefonen kommer inom **6 meter** smiter han på 1,5 sekunder till ett nytt ställe 10–25 meter bort. Han springer ungefär bort från telefonen, men aldrig längre än 1,25 radier från tomtens mitt. Är positionen osäker räcker det att komma närmare än GPS-noggrannheten (högst 15 m).
 - Rutan överst visar *Nästan fångad* och antalet gånger han smitit. Spåret döljs under jakten, och han går tillbaka till sin vanliga runda när jakten slutar.
 - Reglerna finns i `Chase.kt` och i `Chase` i `NisseWalk.swift`. Testerna finns i `ChaseTest.kt`.
+
+## Nära nissen
+Knappen *Nära nissen* zoomar in så att kartan visar ungefär 12 meter i bredd (`CLOSE_UP_M` i Android, `closeUpDistance` på iPhone). Kartan följer sedan nissen. Trycker man igen visas hela tomten. På så nära håll har kartan få detaljer, oftast bara gräsytor, gångar och husens konturer.

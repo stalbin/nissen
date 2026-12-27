@@ -14,6 +14,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -85,6 +86,9 @@ import org.maplibre.geojson.Polygon
 /** Kartbilder från OpenFreeMap: gratis, utan nyckel, byggda på OpenStreetMap. */
 private const val STYLE = "https://tiles.openfreemap.org/styles/liberty"
 
+/** Hur många meter i bredd kartan visar i läget Nära nissen. */
+private const val CLOSE_UP_M = 12.0
+
 class MainActivity : ComponentActivity() {
     private lateinit var billing: Billing
 
@@ -129,6 +133,7 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
     var message by remember { mutableStateOf<String?>(null) }
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     var chase by remember { mutableStateOf<Chase?>(null) }
+    var closeUp by remember { mutableStateOf(false) }
     var hasLocation by remember { mutableStateOf(hasLocationPermission(context)) }
     val phone by rememberPhoneLocation(hasLocation)
     val chaseNoLocation = stringResource(R.string.chase_no_location)
@@ -197,6 +202,7 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
             nisse = nisse,
             phone = phone?.let { it.latitude to it.longitude },
             showTrail = showTrail && chase == null,
+            closeUp = closeUp,
             onTap = { ll ->
                 if (editing) savePlot(Plot(ll.latitude, ll.longitude, plot?.radius ?: Plot.DEFAULT_RADIUS))
             },
@@ -249,11 +255,16 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
                     }
                 } else {
                     Row(
-                        Modifier.fillMaxWidth(),
+                        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         FilledTonalButton({ editing = true }) { Text(stringResource(R.string.move_plot)) }
+                        FilterChip(
+                            selected = closeUp,
+                            onClick = { closeUp = !closeUp },
+                            label = { Text(stringResource(R.string.close_up)) },
+                        )
                         FilterChip(
                             selected = chase != null,
                             onClick = {
@@ -268,7 +279,6 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
                             onClick = { showTrail = !showTrail; settings.showTrail = showTrail },
                             label = { Text(stringResource(R.string.trail)) },
                         )
-                        Spacer(Modifier.weight(1f))
                         FilledTonalButton({ showAbout = true }) { Text("i") }
                     }
                 }
@@ -339,6 +349,7 @@ private fun NisseMap(
     nisse: NisseWalk.Spot?,
     phone: Pair<Double, Double>?,
     showTrail: Boolean,
+    closeUp: Boolean,
     onTap: (LatLng) -> Unit,
 ) {
     val context = LocalContext.current
@@ -411,8 +422,22 @@ private fun NisseMap(
         }
     }
 
-    // Kameran följer tomten när den flyttas eller ändrar storlek
-    LaunchedEffect(map, plot) {
+    // Nära nissen: kameran följer honom och visar ungefär 12 meter i bredd
+    LaunchedEffect(map, plot, closeUp, nisse) {
+        val m = map ?: return@LaunchedEffect
+        val p = plot ?: return@LaunchedEffect
+        val n = nisse ?: return@LaunchedEffect
+        if (!closeUp) return@LaunchedEffect
+        val widthDp = mapView.width / context.resources.displayMetrics.density
+        if (widthDp <= 0f) return@LaunchedEffect
+        // I MapLibre är jorden 512 dp bred vid zoom 0
+        val zoom = kotlin.math.log2(40_075_016.686 * kotlin.math.cos(p.lat * Math.PI / 180) * widthDp / (512 * CLOSE_UP_M))
+        m.easeCamera(CameraUpdateFactory.newLatLngZoom(latLng(p.toLatLon(n)), zoom), 900)
+    }
+
+    // Kameran visar hela tomten när den flyttas, ändrar storlek eller när man lämnar Nära nissen
+    LaunchedEffect(map, plot, closeUp) {
+        if (closeUp) return@LaunchedEffect
         val m = map ?: return@LaunchedEffect
         val p = plot ?: return@LaunchedEffect
         val wide = p.copy(radius = p.radius * 1.9)

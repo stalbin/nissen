@@ -39,3 +39,4 @@
 "chase_fled" = "Hoppá! A manó elszelelt";
 "chase_no_location" = "Kapcsold be a helymeghatározást a manóvadászathoz";
 "chase_count" = "Majdnem elkapva: %d";
+"close_up" = "A manó közelében";

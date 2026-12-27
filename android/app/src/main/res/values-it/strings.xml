@@ -41,4 +41,5 @@
     <string name="chase_fled">Ops! Il folletto è scappato</string>
     <string name="chase_no_location">Attiva la posizione per dare la caccia al folletto</string>
     <string name="chase_count">Quasi preso: %1$d</string>
+    <string name="close_up">Vicino al folletto</string>
 </resources>

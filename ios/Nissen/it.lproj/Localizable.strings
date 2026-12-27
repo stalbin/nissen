@@ -39,3 +39,4 @@
 "chase_fled" = "Ops! Il folletto è scappato";
 "chase_no_location" = "Attiva la posizione per dare la caccia al folletto";
 "chase_count" = "Quasi preso: %d";
+"close_up" = "Vicino al folletto";

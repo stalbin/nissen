@@ -39,3 +39,4 @@
 "chase_fled" = "Oeps! De kabouter is ontsnapt";
 "chase_no_location" = "Zet je locatie aan om op de kabouter te jagen";
 "chase_count" = "Bijna gevangen: %d";
+"close_up" = "Dicht bij de kabouter";
