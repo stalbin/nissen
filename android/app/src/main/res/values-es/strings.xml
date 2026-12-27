@@ -65,4 +65,7 @@
     <string name="settings_title">Ajustes</string>
     <string name="language">Idioma</string>
     <string name="system_language">Idioma del teléfono</string>
+    <string name="satellite">Vista aérea</string>
+    <string name="g_sat_h">Vista aérea</string>
+    <string name="g_sat_t">Muestra el terreno desde arriba con una foto aérea en lugar del mapa, para que veas tejados, árboles y caminos. Toca de nuevo para ver el mapa.</string>
 </resources>

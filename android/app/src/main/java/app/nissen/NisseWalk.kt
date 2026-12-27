@@ -128,4 +128,14 @@ object NisseWalk {
         val end = millis / step * step
         return (hours * 60 downTo 0).map { position(seed, end - it * step, zone) } + position(seed, millis, zone)
     }
+
+    /** Om nissen flyttar sig just nu (då tar benen steg). */
+    fun isMoving(seed: Int, now: Long): Boolean {
+        val a = position(seed, now)
+        val b = position(seed, now - 1000)
+        return kotlin.math.hypot(a.x - b.x, a.y - b.y) > 0.003
+    }
+
+    /** Vilken bild av benen som visas: 0 står stilla, annars 1 och 2 om vartannat. */
+    fun legStep(moving: Boolean, now: Long): Int = if (moving) 1 + ((now / 220) % 2).toInt() else 0
 }

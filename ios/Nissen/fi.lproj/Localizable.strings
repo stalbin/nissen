@@ -63,3 +63,6 @@
 "settings_title" = "Asetukset";
 "language" = "Kieli";
 "system_language" = "Puhelimen kieli";
+"satellite" = "Ilmakuva";
+"g_sat_h" = "Ilmakuva";
+"g_sat_t" = "Näyttää tontin ylhäältä ilmakuvana kartan sijaan, niin näet katot, puut ja polut. Napauta uudelleen, niin saat kartan.";

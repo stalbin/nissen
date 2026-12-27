@@ -63,3 +63,6 @@
 "settings_title" = "Ajustes";
 "language" = "Idioma";
 "system_language" = "Idioma del teléfono";
+"satellite" = "Vista aérea";
+"g_sat_h" = "Vista aérea";
+"g_sat_t" = "Muestra el terreno desde arriba con una foto aérea en lugar del mapa, para que veas tejados, árboles y caminos. Toca de nuevo para ver el mapa.";

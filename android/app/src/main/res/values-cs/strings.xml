@@ -65,4 +65,7 @@
     <string name="settings_title">Nastavení</string>
     <string name="language">Jazyk</string>
     <string name="system_language">Jazyk telefonu</string>
+    <string name="satellite">Letecký snímek</string>
+    <string name="g_sat_h">Letecký snímek</string>
+    <string name="g_sat_t">Ukáže pozemek shora na leteckém snímku místo mapy, takže vidíš střechy, stromy a cestičky. Klepni znovu pro mapu.</string>
 </resources>

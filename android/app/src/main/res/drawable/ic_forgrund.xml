@@ -3,7 +3,9 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
     <path android:fillColor="#33000000" android:pathData="M36,82 a18,3 0 1,0 36,0 a18,3 0 1,0 -36,0" />
-    <path android:fillColor="#6E6E76" android:pathData="M54,50 L74,82 L34,82 Z" />
+    <path android:fillColor="#46464E" android:pathData="M45.9,72 h5 v7.3 h-5 Z M57.1,72 h5 v7.3 h-5 Z" />
+    <path android:fillColor="#4E3428" android:pathData="M41.5,79.6 a5,2.4 0 1,0 10,0 a5,2.4 0 1,0 -10,0 M56.5,79.6 a5,2.4 0 1,0 10,0 a5,2.4 0 1,0 -10,0" />
+    <path android:fillColor="#6E6E76" android:pathData="M54,50 L69.4,75 L38.6,75 Z" />
     <path android:fillColor="#F2C8AA" android:pathData="M46,53 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0" />
     <path android:fillColor="#FFFFFF" android:pathData="M44,54 Q54,80 64,54 Z" />
     <path android:fillColor="#DE9682" android:pathData="M51.7,56 a2.3,2.3 0 1,0 4.6,0 a2.3,2.3 0 1,0 -4.6,0" />

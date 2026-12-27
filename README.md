@@ -54,3 +54,9 @@ Enhetstesterna i `android/app/src/test` kontrollerar att vägen är densamma fö
 
 ## Nära nissen
 Knappen *Nära nissen* zoomar in så att kartan visar ungefär 12 meter i bredd (`CLOSE_UP_M` i Android, `closeUpDistance` på iPhone). Kartan följer sedan nissen. Trycker man igen visas hela tomten. På så nära håll har kartan få detaljer, oftast bara gräsytor, gångar och husens konturer.
+
+## Flygbild
+Knappen *Flygbild* byter kartan mot satellitbild med vägnamn. På iPhone är det Apples bild (`.hybrid` i MapKit). På Android är det Googles bild i Maps SDK (`AerialMap.kt`), som kräver `MAPS_API_KEY`. Knappen syns inte utan nyckeln. Lantmäteriets aktuella flygbilder (Ortofoto Visning) har en licensavgift, och de historiska är för gamla, så de används inte.
+
+## Nissens ben
+Nissen har korta ben och stövlar. När han flyttar sig (mer än 0,003 radier på en sekund) eller smiter under jakten byts bilden mellan vänster och höger fot lyft var 220:e millisekund.

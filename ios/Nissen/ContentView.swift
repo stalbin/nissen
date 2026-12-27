@@ -16,6 +16,7 @@ struct NissenView: View {
     @State private var streetOpen = false
     @State private var chase: Chase?
     @State private var closeUp = false
+    @State private var aerial = false
     /// Hur många meter kameran är från marken i läget Nära nissen (ungefär 12 meter i bredd)
     private let closeUpDistance = 18.0
     @Environment(\.scenePhase) private var scenePhase
@@ -41,7 +42,17 @@ struct NissenView: View {
             ZStack {
                 map(now: context.date, nisse: nisse)
                 VStack(spacing: 8) {
-                    status(now: context.date)
+                    // (i) och kugghjulet uppe till höger, alltid synliga
+                    HStack(alignment: .top, spacing: 8) {
+                        status(now: context.date)
+                        VStack(spacing: 6) {
+                            Button { showGuide = true } label: { Image(systemName: "info.circle").frame(width: 24, height: 24) }
+                            Button { showSettings = true } label: { Image(systemName: "gearshape").frame(width: 24, height: 24) }
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(Color(.systemBackground).opacity(0.93))
+                        .foregroundStyle(Color(red: 0.70, green: 0.13, blue: 0.17))
+                    }
                     Spacer()
                     if !editing, chase == nil, let p = plot, let cam = streetCamera,
                        StreetView.nisseInFront(cam, p, NisseWalk.position(seed, context.date)) {
@@ -131,12 +142,18 @@ struct NissenView: View {
                     }
                     if let nisse {
                         Annotation("", coordinate: p.coordinate(nisse), anchor: .bottom) {
-                            TomteView().frame(width: 44, height: 50).allowsHitTesting(false)
+                            // Benen tar steg när nissen flyttar sig; bara figuren ritas om så ofta
+                            TimelineView(.periodic(from: .now, by: 0.22)) { t in
+                                TomteView(step: NisseWalk.legStep(chase?.dashing(t.date) ?? NisseWalk.isMoving(seed, t.date), t.date))
+                            }
+                            .frame(width: 44, height: 50).allowsHitTesting(false)
                         }
                     }
                 }
             }
-            .mapStyle(.standard(elevation: .flat, pointsOfInterest: .excludingAll))
+            // Flygbild: Apples satellitbild med vägnamn
+            .mapStyle(aerial ? .hybrid(elevation: .flat, pointsOfInterest: .excludingAll)
+                             : .standard(elevation: .flat, pointsOfInterest: .excludingAll))
             .mapControls { MapUserLocationButton(); MapCompass(); MapScaleView() }
             .onTapGesture { pt in
                 guard editing, let c = proxy.convert(pt, from: .local) else { return }
@@ -246,12 +263,14 @@ struct NissenView: View {
     }
 
     private var buttons: some View {
-        // (i) och kugghjulet syns alltid till höger; de andra knapparna kan skrollas i sidled
+        // Knapparna kan skrollas i sidled om de inte får plats
         HStack {
         ScrollView(.horizontal, showsIndicators: false) {
         HStack {
             Button("move_plot") { editing = true }.buttonStyle(.borderedProminent)
             Toggle(isOn: $closeUp) { Text("close_up") }
+                .toggleStyle(.button).buttonStyle(.bordered)
+            Toggle(isOn: $aerial) { Text("satellite") }
                 .toggleStyle(.button).buttonStyle(.bordered)
             Toggle(isOn: Binding(get: { chase != nil }, set: { on in
                 if !on { chase = nil; return }
@@ -269,10 +288,6 @@ struct NissenView: View {
             }
         }
         }
-            Button { showGuide = true } label: { Image(systemName: "info.circle") }
-                .buttonStyle(.bordered)
-            Button { showSettings = true } label: { Image(systemName: "gearshape") }
-                .buttonStyle(.bordered)
         }
         .tint(Color(red: 0.70, green: 0.13, blue: 0.17))
     }
@@ -297,6 +312,9 @@ struct NissenView: View {
 
 /// Nissen som kartmarkering: grå rock, vitt skägg och röd luva. Samma figur som i Android-appen.
 struct TomteView: View {
+    /// 0 = står stilla, 1 = vänster fot lyft, 2 = höger fot lyft (växlas när han går)
+    var step = 0
+
     var body: some View {
         Canvas { ctx, size in
             let w = size.width, h = size.height
@@ -305,7 +323,16 @@ struct TomteView: View {
                 Path(ellipseIn: CGRect(x: w * (x - r), y: h * y - w * r, width: w * 2 * r, height: w * 2 * r))
             }
             ctx.fill(Path(ellipseIn: CGRect(x: w * 0.2, y: h * 0.88, width: w * 0.6, height: h * 0.11)), with: .color(.black.opacity(0.27)))
-            ctx.fill(Path { p in p.move(to: pt(0.5, 0.45)); p.addLine(to: pt(0.82, 0.93)); p.addLine(to: pt(0.18, 0.93)); p.closeSubpath() },
+            // Korta ben och stövlar; den lyfta foten sitter lite högre
+            for (i, x) in [0.37, 0.55].enumerated() {
+                let lift = step == i + 1 ? 0.045 : 0
+                ctx.fill(Path(CGRect(x: w * x, y: h * 0.78, width: w * 0.08, height: h * (0.11 - lift))),
+                         with: .color(Color(red: 0.27, green: 0.27, blue: 0.31)))
+                let bx = i == 0 ? 0.30 : 0.54
+                ctx.fill(Path(ellipseIn: CGRect(x: w * bx, y: h * (0.86 - lift), width: w * 0.16, height: h * 0.07)),
+                         with: .color(Color(red: 0.31, green: 0.20, blue: 0.16)))
+            }
+            ctx.fill(Path { p in p.move(to: pt(0.5, 0.45)); p.addLine(to: pt(0.747, 0.82)); p.addLine(to: pt(0.253, 0.82)); p.closeSubpath() },
                      with: .color(Color(red: 0.43, green: 0.43, blue: 0.46)))
             ctx.fill(circle(0.5, 0.47, 0.13), with: .color(Color(red: 0.95, green: 0.78, blue: 0.67)))
             ctx.fill(Path { p in p.move(to: pt(0.34, 0.5)); p.addQuadCurve(to: pt(0.66, 0.5), control: pt(0.5, 0.9)); p.closeSubpath() },

@@ -65,4 +65,7 @@
     <string name="settings_title">Settings</string>
     <string name="language">Language</string>
     <string name="system_language">Phone\'s language</string>
+    <string name="satellite">Aerial</string>
+    <string name="g_sat_h">Aerial</string>
+    <string name="g_sat_t">Shows the yard from above as an aerial photo instead of a map, so you can see roofs, trees and paths. Tap again for the map.</string>
 </resources>

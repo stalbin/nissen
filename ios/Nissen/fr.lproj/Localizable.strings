@@ -63,3 +63,6 @@
 "settings_title" = "Réglages";
 "language" = "Langue";
 "system_language" = "Langue du téléphone";
+"satellite" = "Vue aérienne";
+"g_sat_h" = "Vue aérienne";
+"g_sat_t" = "Montre le terrain vu d'en haut en photo aérienne au lieu de la carte : tu vois les toits, les arbres et les allées. Touche de nouveau pour la carte.";

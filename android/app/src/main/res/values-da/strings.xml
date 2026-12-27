@@ -65,4 +65,7 @@
     <string name="settings_title">Indstillinger</string>
     <string name="language">Sprog</string>
     <string name="system_language">Telefonens sprog</string>
+    <string name="satellite">Luftfoto</string>
+    <string name="g_sat_h">Luftfoto</string>
+    <string name="g_sat_t">Viser grunden oppefra som luftfoto i stedet for kort, så du kan se tage, træer og stier. Tryk igen for kortet.</string>
 </resources>

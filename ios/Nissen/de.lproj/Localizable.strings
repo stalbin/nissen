@@ -63,3 +63,6 @@
 "settings_title" = "Einstellungen";
 "language" = "Sprache";
 "system_language" = "Sprache des Telefons";
+"satellite" = "Luftbild";
+"g_sat_h" = "Luftbild";
+"g_sat_t" = "Zeigt das Grundstück von oben als Luftbild statt als Karte, sodass du Dächer, Bäume und Wege siehst. Tippe noch einmal für die Karte.";

@@ -63,3 +63,6 @@
 "settings_title" = "Ustawienia";
 "language" = "Język";
 "system_language" = "Język telefonu";
+"satellite" = "Zdjęcie lotnicze";
+"g_sat_h" = "Zdjęcie lotnicze";
+"g_sat_t" = "Pokazuje działkę z góry na zdjęciu lotniczym zamiast mapy, więc widzisz dachy, drzewa i ścieżki. Dotknij ponownie, aby wrócić do mapy.";

@@ -47,6 +47,7 @@ fun GuideDialog(onAbout: () -> Unit, onClose: () -> Unit) {
         R.string.g_nisse_h to R.string.g_nisse_t,
         R.string.g_trail_h to R.string.g_trail_t,
         R.string.g_close_h to R.string.g_close_t,
+        R.string.g_sat_h to R.string.g_sat_t,
         R.string.g_chase_h to R.string.g_chase_t,
         R.string.g_sv_h to R.string.g_sv_t,
         R.string.g_lang_h to R.string.g_lang_t,

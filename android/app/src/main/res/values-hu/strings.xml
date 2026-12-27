@@ -65,4 +65,7 @@
     <string name="settings_title">Beállítások</string>
     <string name="language">Nyelv</string>
     <string name="system_language">A telefon nyelve</string>
+    <string name="satellite">Légifotó</string>
+    <string name="g_sat_h">Légifotó</string>
+    <string name="g_sat_t">Térkép helyett felülről, légifotón mutatja a telket, így látod a tetőket, a fákat és az utakat. Koppints újra a térképhez.</string>
 </resources>

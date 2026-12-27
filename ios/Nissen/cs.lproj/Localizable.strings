@@ -63,3 +63,6 @@
 "settings_title" = "Nastavení";
 "language" = "Jazyk";
 "system_language" = "Jazyk telefonu";
+"satellite" = "Letecký snímek";
+"g_sat_h" = "Letecký snímek";
+"g_sat_t" = "Ukáže pozemek shora na leteckém snímku místo mapy, takže vidíš střechy, stromy a cestičky. Klepni znovu pro mapu.";

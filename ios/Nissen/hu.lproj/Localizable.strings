@@ -63,3 +63,6 @@
 "settings_title" = "Beállítások";
 "language" = "Nyelv";
 "system_language" = "A telefon nyelve";
+"satellite" = "Légifotó";
+"g_sat_h" = "Légifotó";
+"g_sat_t" = "Térkép helyett felülről, légifotón mutatja a telket, így látod a tetőket, a fákat és az utakat. Koppints újra a térképhez.";

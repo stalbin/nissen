@@ -64,7 +64,10 @@ window.TEXTER = {
   "about_button": "About the nisse",
   "settings_title": "Settings",
   "language": "Language",
-  "system_language": "Phone's language"
+  "system_language": "Phone's language",
+  "satellite": "Aerial",
+  "g_sat_h": "Aerial",
+  "g_sat_t": "Shows the yard from above as an aerial photo instead of a map, so you can see roofs, trees and paths. Tap again for the map."
  },
  "sv": {
   "app_name": "Nissen",
@@ -131,7 +134,10 @@ window.TEXTER = {
   "about_button": "Om nissen",
   "settings_title": "Inställningar",
   "language": "Språk",
-  "system_language": "Telefonens språk"
+  "system_language": "Telefonens språk",
+  "satellite": "Flygbild",
+  "g_sat_h": "Flygbild",
+  "g_sat_t": "Visar tomten från ovan med flygfoto i stället för karta, så att du ser tak, träd och gångar. Tryck igen för kartan."
  },
  "nb": {
   "app_name": "Nissen",
@@ -198,7 +204,10 @@ window.TEXTER = {
   "about_button": "Om nissen",
   "settings_title": "Innstillinger",
   "language": "Språk",
-  "system_language": "Telefonens språk"
+  "system_language": "Telefonens språk",
+  "satellite": "Flyfoto",
+  "g_sat_h": "Flyfoto",
+  "g_sat_t": "Viser tomten ovenfra som flyfoto i stedet for kart, så du ser tak, trær og stier. Trykk igjen for kartet."
  },
  "da": {
   "app_name": "Nissen",
@@ -265,7 +274,10 @@ window.TEXTER = {
   "about_button": "Om nissen",
   "settings_title": "Indstillinger",
   "language": "Sprog",
-  "system_language": "Telefonens sprog"
+  "system_language": "Telefonens sprog",
+  "satellite": "Luftfoto",
+  "g_sat_h": "Luftfoto",
+  "g_sat_t": "Viser grunden oppefra som luftfoto i stedet for kort, så du kan se tage, træer og stier. Tryk igen for kortet."
  },
  "is": {
   "app_name": "Nissen",
@@ -332,7 +344,10 @@ window.TEXTER = {
   "about_button": "Um búálfinn",
   "settings_title": "Stillingar",
   "language": "Tungumál",
-  "system_language": "Tungumál símans"
+  "system_language": "Tungumál símans",
+  "satellite": "Loftmynd",
+  "g_sat_h": "Loftmynd",
+  "g_sat_t": "Sýnir lóðina ofan frá sem loftmynd í stað korts, svo þú sérð þök, tré og stíga. Ýttu aftur til að fá kortið."
  },
  "fi": {
   "app_name": "Nissen",
@@ -399,7 +414,10 @@ window.TEXTER = {
   "about_button": "Tietoa tontusta",
   "settings_title": "Asetukset",
   "language": "Kieli",
-  "system_language": "Puhelimen kieli"
+  "system_language": "Puhelimen kieli",
+  "satellite": "Ilmakuva",
+  "g_sat_h": "Ilmakuva",
+  "g_sat_t": "Näyttää tontin ylhäältä ilmakuvana kartan sijaan, niin näet katot, puut ja polut. Napauta uudelleen, niin saat kartan."
  },
  "de": {
   "app_name": "Nissen",
@@ -466,7 +484,10 @@ window.TEXTER = {
   "about_button": "Über den Wichtel",
   "settings_title": "Einstellungen",
   "language": "Sprache",
-  "system_language": "Sprache des Telefons"
+  "system_language": "Sprache des Telefons",
+  "satellite": "Luftbild",
+  "g_sat_h": "Luftbild",
+  "g_sat_t": "Zeigt das Grundstück von oben als Luftbild statt als Karte, sodass du Dächer, Bäume und Wege siehst. Tippe noch einmal für die Karte."
  },
  "fr": {
   "app_name": "Nissen",
@@ -533,7 +554,10 @@ window.TEXTER = {
   "about_button": "À propos du lutin",
   "settings_title": "Réglages",
   "language": "Langue",
-  "system_language": "Langue du téléphone"
+  "system_language": "Langue du téléphone",
+  "satellite": "Vue aérienne",
+  "g_sat_h": "Vue aérienne",
+  "g_sat_t": "Montre le terrain vu d'en haut en photo aérienne au lieu de la carte : tu vois les toits, les arbres et les allées. Touche de nouveau pour la carte."
  },
  "it": {
   "app_name": "Nissen",
@@ -600,7 +624,10 @@ window.TEXTER = {
   "about_button": "Sul folletto",
   "settings_title": "Impostazioni",
   "language": "Lingua",
-  "system_language": "Lingua del telefono"
+  "system_language": "Lingua del telefono",
+  "satellite": "Foto aerea",
+  "g_sat_h": "Foto aerea",
+  "g_sat_t": "Mostra il terreno dall'alto con una foto aerea invece della mappa, così vedi tetti, alberi e vialetti. Tocca di nuovo per la mappa."
  },
  "es": {
   "app_name": "Nissen",
@@ -667,7 +694,10 @@ window.TEXTER = {
   "about_button": "Sobre el duende",
   "settings_title": "Ajustes",
   "language": "Idioma",
-  "system_language": "Idioma del teléfono"
+  "system_language": "Idioma del teléfono",
+  "satellite": "Vista aérea",
+  "g_sat_h": "Vista aérea",
+  "g_sat_t": "Muestra el terreno desde arriba con una foto aérea en lugar del mapa, para que veas tejados, árboles y caminos. Toca de nuevo para ver el mapa."
  },
  "pt": {
   "app_name": "Nissen",
@@ -734,7 +764,10 @@ window.TEXTER = {
   "about_button": "Sobre o duende",
   "settings_title": "Definições",
   "language": "Idioma",
-  "system_language": "Idioma do telemóvel"
+  "system_language": "Idioma do telemóvel",
+  "satellite": "Vista aérea",
+  "g_sat_h": "Vista aérea",
+  "g_sat_t": "Mostra o terreno visto de cima numa fotografia aérea em vez do mapa, para veres telhados, árvores e caminhos. Toca de novo para o mapa."
  },
  "nl": {
   "app_name": "Nissen",
@@ -801,7 +834,10 @@ window.TEXTER = {
   "about_button": "Over de kabouter",
   "settings_title": "Instellingen",
   "language": "Taal",
-  "system_language": "Taal van de telefoon"
+  "system_language": "Taal van de telefoon",
+  "satellite": "Luchtfoto",
+  "g_sat_h": "Luchtfoto",
+  "g_sat_t": "Toont het erf van bovenaf als luchtfoto in plaats van een kaart, zodat je daken, bomen en paden ziet. Tik nogmaals voor de kaart."
  },
  "pl": {
   "app_name": "Nissen",
@@ -868,7 +904,10 @@ window.TEXTER = {
   "about_button": "O skrzacie",
   "settings_title": "Ustawienia",
   "language": "Język",
-  "system_language": "Język telefonu"
+  "system_language": "Język telefonu",
+  "satellite": "Zdjęcie lotnicze",
+  "g_sat_h": "Zdjęcie lotnicze",
+  "g_sat_t": "Pokazuje działkę z góry na zdjęciu lotniczym zamiast mapy, więc widzisz dachy, drzewa i ścieżki. Dotknij ponownie, aby wrócić do mapy."
  },
  "cs": {
   "app_name": "Nissen",
@@ -935,7 +974,10 @@ window.TEXTER = {
   "about_button": "O skřítkovi",
   "settings_title": "Nastavení",
   "language": "Jazyk",
-  "system_language": "Jazyk telefonu"
+  "system_language": "Jazyk telefonu",
+  "satellite": "Letecký snímek",
+  "g_sat_h": "Letecký snímek",
+  "g_sat_t": "Ukáže pozemek shora na leteckém snímku místo mapy, takže vidíš střechy, stromy a cestičky. Klepni znovu pro mapu."
  },
  "hu": {
   "app_name": "Nissen",
@@ -1002,7 +1044,10 @@ window.TEXTER = {
   "about_button": "A manóról",
   "settings_title": "Beállítások",
   "language": "Nyelv",
-  "system_language": "A telefon nyelve"
+  "system_language": "A telefon nyelve",
+  "satellite": "Légifotó",
+  "g_sat_h": "Légifotó",
+  "g_sat_t": "Térkép helyett felülről, légifotón mutatja a telket, így látod a tetőket, a fákat és az utakat. Koppints újra a térképhez."
  },
  "nn": {
   "app_name": "Nissen",
@@ -1069,7 +1114,10 @@ window.TEXTER = {
   "about_button": "Om nissen",
   "settings_title": "Innstillingar",
   "language": "Språk",
-  "system_language": "Språket på telefonen"
+  "system_language": "Språket på telefonen",
+  "satellite": "Flyfoto",
+  "g_sat_h": "Flyfoto",
+  "g_sat_t": "Viser tomta ovanfrå som flyfoto i staden for kart, så du ser tak, tre og stigar. Trykk igjen for kartet."
  },
  "uk": {
   "app_name": "Nissen",
@@ -1136,7 +1184,10 @@ window.TEXTER = {
   "about_button": "Про домовика",
   "settings_title": "Налаштування",
   "language": "Мова",
-  "system_language": "Мова телефона"
+  "system_language": "Мова телефона",
+  "satellite": "Аерофото",
+  "g_sat_h": "Аерофото",
+  "g_sat_t": "Показує ділянку згори на аерофото замість мапи, тож видно дахи, дерева й доріжки. Торкнися ще раз, щоб повернути мапу."
  },
  "tr": {
   "app_name": "Nissen",
@@ -1203,6 +1254,9 @@ window.TEXTER = {
   "about_button": "Cüce hakkında",
   "settings_title": "Ayarlar",
   "language": "Dil",
-  "system_language": "Telefonun dili"
+  "system_language": "Telefonun dili",
+  "satellite": "Hava fotoğrafı",
+  "g_sat_h": "Hava fotoğrafı",
+  "g_sat_t": "Bahçeyi harita yerine yukarıdan hava fotoğrafıyla gösterir; çatıları, ağaçları ve yolları görürsün. Haritaya dönmek için yeniden dokun."
  }
 };

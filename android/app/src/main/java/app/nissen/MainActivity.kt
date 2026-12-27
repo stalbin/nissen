@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -143,6 +144,7 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     var chase by remember { mutableStateOf<Chase?>(null) }
     var closeUp by remember { mutableStateOf(false) }
+    var aerial by remember { mutableStateOf(false) }
     var hasLocation by remember { mutableStateOf(hasLocationPermission(context)) }
     val phone by rememberPhoneLocation(hasLocation)
     val chaseNoLocation = stringResource(R.string.chase_no_location)
@@ -167,8 +169,13 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
     LaunchedEffect(Unit) {
         while (true) {
             now = System.currentTimeMillis()
-            // Under jakten behövs fler bilder i sekunden, så att nissens spurt syns
-            delay(if (chase != null) 100 else 1000)
+            // Under jakten behövs fler bilder i sekunden, så att nissens spurt syns,
+            // och när han går byter benen läge några gånger i sekunden
+            delay(when {
+                chase != null -> 100
+                NisseWalk.isMoving(settings.seed, now) -> 220
+                else -> 1000
+            })
         }
     }
 
@@ -203,8 +210,10 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
         else -> NisseWalk.position(settings.seed, now)
     }
 
+    val legStep = NisseWalk.legStep(chase?.dashing(now) ?: NisseWalk.isMoving(settings.seed, now), now)
+
     Box(Modifier.fillMaxSize()) {
-        NisseMap(
+        if (aerial) AerialMap(
             plot = plot,
             seed = settings.seed,
             now = now,
@@ -212,6 +221,19 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
             phone = phone?.let { it.latitude to it.longitude },
             showTrail = showTrail && chase == null,
             closeUp = closeUp,
+            legStep = legStep,
+            onTap = { ll ->
+                if (editing) savePlot(Plot(ll.first, ll.second, plot?.radius ?: Plot.DEFAULT_RADIUS))
+            },
+        ) else NisseMap(
+            plot = plot,
+            seed = settings.seed,
+            now = now,
+            nisse = nisse,
+            phone = phone?.let { it.latitude to it.longitude },
+            showTrail = showTrail && chase == null,
+            closeUp = closeUp,
+            legStep = legStep,
             onTap = { ll ->
                 if (editing) savePlot(Plot(ll.latitude, ll.longitude, plot?.radius ?: Plot.DEFAULT_RADIUS))
             },
@@ -221,7 +243,18 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
             Modifier.fillMaxSize().safeDrawingPadding().padding(12.dp),
             verticalArrangement = Arrangement.SpaceBetween,
         ) {
-            StatusCard(plot, settings.seed, now, editing, chase)
+            // (i) och kugghjulet uppe till höger, alltid synliga
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Box(Modifier.weight(1f)) { StatusCard(plot, settings.seed, now, editing, chase) }
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    FilledTonalButton({ showGuide = true }, contentPadding = PaddingValues(0.dp), modifier = Modifier.size(44.dp)) {
+                        Text("i", fontWeight = FontWeight.Bold)
+                    }
+                    FilledTonalButton({ showSettings = true }, contentPadding = PaddingValues(0.dp), modifier = Modifier.size(44.dp)) {
+                        Text("⚙")
+                    }
+                }
+            }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 val cam = camera
@@ -263,7 +296,7 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
                         }
                     }
                 } else {
-                    // (i) och kugghjulet syns alltid till höger; de andra knapparna kan skrollas i sidled
+                    // Knapparna kan skrollas i sidled om de inte får plats
                     Row(
                         Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -280,6 +313,12 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
                             onClick = { closeUp = !closeUp },
                             label = { Text(stringResource(R.string.close_up)) },
                         )
+                        // Flygbild från Google; kräver nyckeln
+                        if (BuildConfig.MAPS_API_KEY.isNotEmpty()) FilterChip(
+                            selected = aerial,
+                            onClick = { aerial = !aerial },
+                            label = { Text(stringResource(R.string.satellite)) },
+                        )
                         FilterChip(
                             selected = chase != null,
                             onClick = {
@@ -295,8 +334,6 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
                             label = { Text(stringResource(R.string.trail)) },
                         )
                     }
-                        FilledTonalButton({ showGuide = true }, contentPadding = PaddingValues(horizontal = 14.dp)) { Text("i", fontWeight = FontWeight.Bold) }
-                        FilledTonalButton({ showSettings = true }, contentPadding = PaddingValues(horizontal = 12.dp)) { Text("⚙") }
                     }
                 }
             }
@@ -376,6 +413,7 @@ private fun NisseMap(
     phone: Pair<Double, Double>?,
     showTrail: Boolean,
     closeUp: Boolean,
+    legStep: Int,
     onTap: (LatLng) -> Unit,
 ) {
     val context = LocalContext.current
@@ -417,7 +455,7 @@ private fun NisseMap(
             m.cameraPosition = org.maplibre.android.camera.CameraPosition.Builder()
                 .target(LatLng(62.0, 15.0)).zoom(3.5).build()
             m.setStyle(Style.Builder().fromUri(STYLE)) { s ->
-                s.addImage("tomte", TomteIcon.bitmap(context.resources.displayMetrics.density))
+                for (step in 0..2) s.addImage("tomte$step", TomteIcon.bitmap(context.resources.displayMetrics.density, step))
                 s.addSource(GeoJsonSource("tomt"))
                 s.addSource(GeoJsonSource("spar"))
                 s.addSource(GeoJsonSource("nisse"))
@@ -440,7 +478,7 @@ private fun NisseMap(
                     PropertyFactory.circleStrokeColor("#FFFFFF"), PropertyFactory.circleStrokeWidth(3f),
                 ))
                 s.addLayer(SymbolLayer("nisse-ikon", "nisse").withProperties(
-                    PropertyFactory.iconImage("tomte"), PropertyFactory.iconAnchor("bottom"),
+                    PropertyFactory.iconImage("tomte0"), PropertyFactory.iconAnchor("bottom"),
                     PropertyFactory.iconAllowOverlap(true), PropertyFactory.iconIgnorePlacement(true),
                 ))
                 style = s
@@ -505,6 +543,12 @@ private fun NisseMap(
             if (p == null || nisse == null) FeatureCollection.fromFeatures(emptyList())
             else FeatureCollection.fromFeature(Feature.fromGeometry(point(p.toLatLon(nisse))))
         )
+    }
+
+    // Benen tar steg när nissen flyttar sig
+    LaunchedEffect(style, legStep) {
+        val s = style ?: return@LaunchedEffect
+        s.getLayer("nisse-ikon")?.setProperties(PropertyFactory.iconImage("tomte$legStep"))
     }
 
     // Telefonens position

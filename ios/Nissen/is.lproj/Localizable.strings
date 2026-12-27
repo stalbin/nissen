@@ -63,3 +63,6 @@
 "settings_title" = "Stillingar";
 "language" = "Tungumál";
 "system_language" = "Tungumál símans";
+"satellite" = "Loftmynd";
+"g_sat_h" = "Loftmynd";
+"g_sat_t" = "Sýnir lóðina ofan frá sem loftmynd í stað korts, svo þú sérð þök, tré og stíga. Ýttu aftur til að fá kortið.";

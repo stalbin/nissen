@@ -65,4 +65,7 @@
     <string name="settings_title">Impostazioni</string>
     <string name="language">Lingua</string>
     <string name="system_language">Lingua del telefono</string>
+    <string name="satellite">Foto aerea</string>
+    <string name="g_sat_h">Foto aerea</string>
+    <string name="g_sat_t">Mostra il terreno dall\'alto con una foto aerea invece della mappa, così vedi tetti, alberi e vialetti. Tocca di nuovo per la mappa.</string>
 </resources>

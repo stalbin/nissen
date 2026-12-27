@@ -63,3 +63,6 @@
 "settings_title" = "Inställningar";
 "language" = "Språk";
 "system_language" = "Telefonens språk";
+"satellite" = "Flygbild";
+"g_sat_h" = "Flygbild";
+"g_sat_t" = "Visar tomten från ovan med flygfoto i stället för karta, så att du ser tak, träd och gångar. Tryck igen för kartan.";

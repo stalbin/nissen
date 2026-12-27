@@ -65,4 +65,7 @@
     <string name="settings_title">Innstillinger</string>
     <string name="language">Språk</string>
     <string name="system_language">Telefonens språk</string>
+    <string name="satellite">Flyfoto</string>
+    <string name="g_sat_h">Flyfoto</string>
+    <string name="g_sat_t">Viser tomten ovenfra som flyfoto i stedet for kart, så du ser tak, trær og stier. Trykk igjen for kartet.</string>
 </resources>

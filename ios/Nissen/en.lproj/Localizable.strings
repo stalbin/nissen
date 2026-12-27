@@ -63,3 +63,6 @@
 "settings_title" = "Settings";
 "language" = "Language";
 "system_language" = "Phone's language";
+"satellite" = "Aerial";
+"g_sat_h" = "Aerial";
+"g_sat_t" = "Shows the yard from above as an aerial photo instead of a map, so you can see roofs, trees and paths. Tap again for the map.";

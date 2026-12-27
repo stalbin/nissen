@@ -21,7 +21,12 @@ def rita(px):
         C(x, y, r, "#FFF6D5")
     d.polygon(P(quad((0, 78), (54, 68), (108, 78)) + [(108, 108), (0, 108)]), fill="#E8EEF4")
     d.ellipse([36 * k, 79 * k, 72 * k, 85 * k], fill=(0, 0, 0, 51))
-    d.polygon(P([(54, 50), (74, 82), (34, 82)]), fill="#6E6E76")
+    # Korta ben och stövlar under rocken
+    d.rectangle([45.9 * k, 72 * k, 50.9 * k, 79.3 * k], fill="#46464E")
+    d.rectangle([57.1 * k, 72 * k, 62.1 * k, 79.3 * k], fill="#46464E")
+    d.ellipse([41.5 * k, 77.2 * k, 51.5 * k, 82 * k], fill="#4E3428")
+    d.ellipse([56.5 * k, 77.2 * k, 66.5 * k, 82 * k], fill="#4E3428")
+    d.polygon(P([(54, 50), (69.4, 75), (38.6, 75)]), fill="#6E6E76")
     C(54, 53, 8, "#F2C8AA")
     d.polygon(P(quad((44, 54), (54, 80), (64, 54))), fill="#FFFFFF")
     C(54, 56, 2.3, "#DE9682")

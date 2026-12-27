@@ -65,4 +65,7 @@
     <string name="settings_title">Instellingen</string>
     <string name="language">Taal</string>
     <string name="system_language">Taal van de telefoon</string>
+    <string name="satellite">Luchtfoto</string>
+    <string name="g_sat_h">Luchtfoto</string>
+    <string name="g_sat_t">Toont het erf van bovenaf als luchtfoto in plaats van een kaart, zodat je daken, bomen en paden ziet. Tik nogmaals voor de kaart.</string>
 </resources>

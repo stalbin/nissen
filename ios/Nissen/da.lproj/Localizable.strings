@@ -63,3 +63,6 @@
 "settings_title" = "Indstillinger";
 "language" = "Sprog";
 "system_language" = "Telefonens sprog";
+"satellite" = "Luftfoto";
+"g_sat_h" = "Luftfoto";
+"g_sat_t" = "Viser grunden oppefra som luftfoto i stedet for kort, så du kan se tage, træer og stier. Tryk igen for kortet.";

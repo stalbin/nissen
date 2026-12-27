@@ -2,5 +2,5 @@
 <!-- Tonad ikon (Android 13 och senare): nissens siluett. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFFFFF" android:pathData="M54,50 L74,82 L34,82 Z M42,51 Q47,26 69,30 Q59,35 66,51 Z M66.5,30 a3.5,3.5 0 1,0 7.0,0 a3.5,3.5 0 1,0 -7.0,0 M46,53 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M54,50 L69.4,75 L38.6,75 Z M45.9,72 h5 v7.3 h-5 Z M57.1,72 h5 v7.3 h-5 Z M41.5,79.6 a5,2.4 0 1,0 10,0 a5,2.4 0 1,0 -10,0 M56.5,79.6 a5,2.4 0 1,0 10,0 a5,2.4 0 1,0 -10,0 M42,51 Q47,26 69,30 Q59,35 66,51 Z M66.5,30 a3.5,3.5 0 1,0 7.0,0 a3.5,3.5 0 1,0 -7.0,0 M46,53 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0" />
 </vector>

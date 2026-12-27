@@ -117,6 +117,17 @@ enum NisseWalk {
             position(seed, Date(timeIntervalSince1970: end - Double($0) * 60))
         } + [position(seed, date)]
     }
+
+    /// Om nissen flyttar sig just nu (då tar benen steg).
+    static func isMoving(_ seed: Int32, _ now: Date) -> Bool {
+        let a = position(seed, now), b = position(seed, now.addingTimeInterval(-1))
+        return hypot(a.x - b.x, a.y - b.y) > 0.003
+    }
+
+    /// Vilken bild av benen som visas: 0 står stilla, annars 1 och 2 om vartannat.
+    static func legStep(_ moving: Bool, _ now: Date) -> Int {
+        moving ? 1 + Int(now.timeIntervalSince1970 / 0.22) % 2 : 0
+    }
 }
 
 /// Jakten på nissen. Samma regler som i Android-appen (Chase.kt).

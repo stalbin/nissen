@@ -65,4 +65,7 @@
     <string name="settings_title">Definições</string>
     <string name="language">Idioma</string>
     <string name="system_language">Idioma do telemóvel</string>
+    <string name="satellite">Vista aérea</string>
+    <string name="g_sat_h">Vista aérea</string>
+    <string name="g_sat_t">Mostra o terreno visto de cima numa fotografia aérea em vez do mapa, para veres telhados, árvores e caminhos. Toca de novo para o mapa.</string>
 </resources>

@@ -65,4 +65,7 @@
     <string name="settings_title">Innstillingar</string>
     <string name="language">Språk</string>
     <string name="system_language">Språket på telefonen</string>
+    <string name="satellite">Flyfoto</string>
+    <string name="g_sat_h">Flyfoto</string>
+    <string name="g_sat_t">Viser tomta ovanfrå som flyfoto i staden for kart, så du ser tak, tre og stigar. Trykk igjen for kartet.</string>
 </resources>

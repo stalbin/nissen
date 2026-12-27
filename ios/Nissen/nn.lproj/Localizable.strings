@@ -63,3 +63,6 @@
 "settings_title" = "Innstillingar";
 "language" = "Språk";
 "system_language" = "Språket på telefonen";
+"satellite" = "Flyfoto";
+"g_sat_h" = "Flyfoto";
+"g_sat_t" = "Viser tomta ovanfrå som flyfoto i staden for kart, så du ser tak, tre og stigar. Trykk igjen for kartet.";

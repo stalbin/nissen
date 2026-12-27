@@ -65,4 +65,7 @@
     <string name="settings_title">Ustawienia</string>
     <string name="language">Język</string>
     <string name="system_language">Język telefonu</string>
+    <string name="satellite">Zdjęcie lotnicze</string>
+    <string name="g_sat_h">Zdjęcie lotnicze</string>
+    <string name="g_sat_t">Pokazuje działkę z góry na zdjęciu lotniczym zamiast mapy, więc widzisz dachy, drzewa i ścieżki. Dotknij ponownie, aby wrócić do mapy.</string>
 </resources>

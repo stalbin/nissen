@@ -65,4 +65,7 @@
     <string name="settings_title">Asetukset</string>
     <string name="language">Kieli</string>
     <string name="system_language">Puhelimen kieli</string>
+    <string name="satellite">Ilmakuva</string>
+    <string name="g_sat_h">Ilmakuva</string>
+    <string name="g_sat_t">Näyttää tontin ylhäältä ilmakuvana kartan sijaan, niin näet katot, puut ja polut. Napauta uudelleen, niin saat kartan.</string>
 </resources>

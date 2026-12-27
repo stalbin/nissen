@@ -63,3 +63,6 @@
 "settings_title" = "Instellingen";
 "language" = "Taal";
 "system_language" = "Taal van de telefoon";
+"satellite" = "Luchtfoto";
+"g_sat_h" = "Luchtfoto";
+"g_sat_t" = "Toont het erf van bovenaf als luchtfoto in plaats van een kaart, zodat je daken, bomen en paden ziet. Tik nogmaals voor de kaart.";

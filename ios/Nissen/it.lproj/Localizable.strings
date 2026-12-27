@@ -63,3 +63,6 @@
 "settings_title" = "Impostazioni";
 "language" = "Lingua";
 "system_language" = "Lingua del telefono";
+"satellite" = "Foto aerea";
+"g_sat_h" = "Foto aerea";
+"g_sat_t" = "Mostra il terreno dall'alto con una foto aerea invece della mappa, così vedi tetti, alberi e vialetti. Tocca di nuovo per la mappa.";
