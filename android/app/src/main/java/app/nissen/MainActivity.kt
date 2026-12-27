@@ -70,6 +70,7 @@ import org.maplibre.android.geometry.LatLngBounds
 import org.maplibre.android.maps.MapLibreMap
 import org.maplibre.android.maps.MapView
 import org.maplibre.android.maps.Style
+import org.maplibre.android.style.layers.CircleLayer
 import org.maplibre.android.style.layers.FillLayer
 import org.maplibre.android.style.layers.LineLayer
 import org.maplibre.android.style.layers.PropertyFactory
@@ -127,6 +128,10 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
     var showAbout by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    var chase by remember { mutableStateOf<Chase?>(null) }
+    var hasLocation by remember { mutableStateOf(hasLocationPermission(context)) }
+    val phone by rememberPhoneLocation(hasLocation)
+    val chaseNoLocation = stringResource(R.string.chase_no_location)
     val noLocation = stringResource(R.string.no_location)
     val noneLeft = stringResource(R.string.sv_none_left)
     val reminderText = stringResource(R.string.trial_reminder, price ?: "1 €")
@@ -148,7 +153,8 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
     LaunchedEffect(Unit) {
         while (true) {
             now = System.currentTimeMillis()
-            delay(1000)
+            // Under jakten behövs fler bilder i sekunden, så att nissens spurt syns
+            delay(if (chase != null) 100 else 1000)
         }
     }
 
@@ -158,6 +164,7 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
     }
 
     val askLocation = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { res ->
+        hasLocation = hasLocationPermission(context)
         if (res.values.any { it }) currentLocation(context) { loc ->
             if (loc == null) message = noLocation
             else savePlot(Plot(loc.latitude, loc.longitude, plot?.radius ?: Plot.DEFAULT_RADIUS))
@@ -170,12 +177,26 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
         arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
     )
 
+    // Var nissen är: på sin vanliga runda, eller under jakten där telefonen jagar honom
+    val c = chase
+    val pl = plot
+    val phoneSpot = phone?.let { l -> pl?.toSpot(l.latitude, l.longitude) }
+    val nisse = when {
+        pl == null -> null
+        c != null -> c.update(
+            phoneSpot, pl.radius, c.catchMeters(phone?.takeIf { it.hasAccuracy() }?.accuracy?.toDouble()), now,
+        )
+        else -> NisseWalk.position(settings.seed, now)
+    }
+
     Box(Modifier.fillMaxSize()) {
         NisseMap(
             plot = plot,
             seed = settings.seed,
             now = now,
-            showTrail = showTrail,
+            nisse = nisse,
+            phone = phone?.let { it.latitude to it.longitude },
+            showTrail = showTrail && chase == null,
             onTap = { ll ->
                 if (editing) savePlot(Plot(ll.latitude, ll.longitude, plot?.radius ?: Plot.DEFAULT_RADIUS))
             },
@@ -185,12 +206,12 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
             Modifier.fillMaxSize().safeDrawingPadding().padding(12.dp),
             verticalArrangement = Arrangement.SpaceBetween,
         ) {
-            StatusCard(plot, settings.seed, now, editing)
+            StatusCard(plot, settings.seed, now, editing, chase)
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 val cam = camera
                 val p = plot
-                if (!editing && cam != null && p != null &&
+                if (!editing && chase == null && cam != null && p != null &&
                     StreetView.nisseInFront(cam, p, NisseWalk.position(settings.seed, now))
                 ) {
                     val left = StreetView.leftToday(context)
@@ -234,6 +255,15 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
                     ) {
                         FilledTonalButton({ editing = true }) { Text(stringResource(R.string.move_plot)) }
                         FilterChip(
+                            selected = chase != null,
+                            onClick = {
+                                if (chase != null) chase = null
+                                else if (!hasLocation) { message = chaseNoLocation; locate() }
+                                else plot?.let { chase = Chase(NisseWalk.position(settings.seed, now)) }
+                            },
+                            label = { Text(stringResource(if (chase != null) R.string.chase_stop else R.string.chase)) },
+                        )
+                        if (chase == null) FilterChip(
                             selected = showTrail,
                             onClick = { showTrail = !showTrail; settings.showTrail = showTrail },
                             label = { Text(stringResource(R.string.trail)) },
@@ -266,10 +296,12 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
 }
 
 @Composable
-private fun StatusCard(plot: Plot?, seed: Int, now: Long, editing: Boolean) {
+private fun StatusCard(plot: Plot?, seed: Int, now: Long, editing: Boolean, chase: Chase?) {
     val text = when {
         plot == null -> stringResource(R.string.first_hint)
         editing -> stringResource(R.string.move_plot)
+        chase != null && now - chase.lastDash < 4000 -> stringResource(R.string.chase_fled)
+        chase != null -> stringResource(R.string.chase_waiting)
         else -> when (NisseWalk.state(seed, now)) {
             NisseWalk.State.WALKING -> stringResource(R.string.status_walking)
             NisseWalk.State.RESTING -> stringResource(R.string.status_resting)
@@ -283,6 +315,10 @@ private fun StatusCard(plot: Plot?, seed: Int, now: Long, editing: Boolean) {
     ) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
             Text(text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            if (chase != null && chase.dashes > 0) Text(
+                stringResource(R.string.chase_count, chase.dashes),
+                style = MaterialTheme.typography.bodyMedium,
+            )
             Text(
                 stringResource(R.string.pretend),
                 style = MaterialTheme.typography.bodySmall,
@@ -296,7 +332,15 @@ private fun latLng(p: Pair<Double, Double>) = LatLng(p.first, p.second)
 private fun point(p: Pair<Double, Double>) = Point.fromLngLat(p.second, p.first)
 
 @Composable
-private fun NisseMap(plot: Plot?, seed: Int, now: Long, showTrail: Boolean, onTap: (LatLng) -> Unit) {
+private fun NisseMap(
+    plot: Plot?,
+    seed: Int,
+    now: Long,
+    nisse: NisseWalk.Spot?,
+    phone: Pair<Double, Double>?,
+    showTrail: Boolean,
+    onTap: (LatLng) -> Unit,
+) {
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     var map by remember { mutableStateOf<MapLibreMap?>(null) }
@@ -340,6 +384,7 @@ private fun NisseMap(plot: Plot?, seed: Int, now: Long, showTrail: Boolean, onTa
                 s.addSource(GeoJsonSource("tomt"))
                 s.addSource(GeoJsonSource("spar"))
                 s.addSource(GeoJsonSource("nisse"))
+                s.addSource(GeoJsonSource("telefon"))
                 s.addLayer(FillLayer("tomt-yta", "tomt").withProperties(
                     PropertyFactory.fillColor("#2E7D32"), PropertyFactory.fillOpacity(0.10f),
                 ))
@@ -351,6 +396,11 @@ private fun NisseMap(plot: Plot?, seed: Int, now: Long, showTrail: Boolean, onTa
                     PropertyFactory.lineColor("#6D4C41"), PropertyFactory.lineWidth(3f),
                     PropertyFactory.lineDasharray(arrayOf(0.2f, 1.6f)), PropertyFactory.lineOpacity(0.75f),
                     PropertyFactory.lineCap("round"),
+                ))
+                // Telefonen: en blå prick med vit kant, under nissen
+                s.addLayer(CircleLayer("telefon-prick", "telefon").withProperties(
+                    PropertyFactory.circleRadius(8f), PropertyFactory.circleColor("#1E88E5"),
+                    PropertyFactory.circleStrokeColor("#FFFFFF"), PropertyFactory.circleStrokeWidth(3f),
                 ))
                 s.addLayer(SymbolLayer("nisse-ikon", "nisse").withProperties(
                     PropertyFactory.iconImage("tomte"), PropertyFactory.iconAnchor("bottom"),
@@ -395,14 +445,24 @@ private fun NisseMap(plot: Plot?, seed: Int, now: Long, showTrail: Boolean, onTa
         )
     }
 
-    // Nissen själv, varje sekund
-    LaunchedEffect(style, plot, now) {
+    // Nissen själv
+    LaunchedEffect(style, plot, nisse) {
         val s = style ?: return@LaunchedEffect
         val src = s.getSourceAs<GeoJsonSource>("nisse") ?: return@LaunchedEffect
         val p = plot
         src.setGeoJson(
-            if (p == null) FeatureCollection.fromFeatures(emptyList())
-            else FeatureCollection.fromFeature(Feature.fromGeometry(point(p.toLatLon(NisseWalk.position(seed, now)))))
+            if (p == null || nisse == null) FeatureCollection.fromFeatures(emptyList())
+            else FeatureCollection.fromFeature(Feature.fromGeometry(point(p.toLatLon(nisse))))
+        )
+    }
+
+    // Telefonens position
+    LaunchedEffect(style, phone) {
+        val s = style ?: return@LaunchedEffect
+        val src = s.getSourceAs<GeoJsonSource>("telefon") ?: return@LaunchedEffect
+        src.setGeoJson(
+            if (phone == null) FeatureCollection.fromFeatures(emptyList())
+            else FeatureCollection.fromFeature(Feature.fromGeometry(point(phone)))
         )
     }
 
@@ -427,4 +487,48 @@ private fun currentLocation(context: Context, done: (Location?) -> Unit) {
     ) { loc ->
         if (!answered) { answered = true; done(loc ?: fallback) }
     }
+}
+
+private fun hasLocationPermission(context: Context) =
+    listOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+        .any { ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED }
+
+/**
+ * Telefonens position medan appen syns på skärmen (uppdateras ungefär varje sekund). Stängs av när appen
+ * hamnar i bakgrunden. Positionen används bara i telefonen.
+ */
+@SuppressLint("MissingPermission")
+@Composable
+private fun rememberPhoneLocation(enabled: Boolean): androidx.compose.runtime.State<Location?> {
+    val context = LocalContext.current
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val state = remember { mutableStateOf<Location?>(null) }
+    DisposableEffect(enabled, lifecycle) {
+        val lm = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+        val listener = android.location.LocationListener { loc ->
+            val cur = state.value
+            // En GPS-position är exaktare: nätets position används bara om GPS inte hörts av på en stund
+            val skip = loc.provider == LocationManager.NETWORK_PROVIDER && cur?.provider == LocationManager.GPS_PROVIDER &&
+                loc.time - cur.time < 10_000
+            if (!skip) state.value = loc
+        }
+        fun start() {
+            if (!enabled || !hasLocationPermission(context)) return
+            listOf(LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER)
+                .filter { runCatching { lm.isProviderEnabled(it) }.getOrDefault(false) }
+                .forEach { runCatching { lm.requestLocationUpdates(it, 1000L, 0f, listener, android.os.Looper.getMainLooper()) } }
+        }
+        fun stop() = runCatching { lm.removeUpdates(listener) }
+        val obs = LifecycleEventObserver { _, e ->
+            when (e) {
+                Lifecycle.Event.ON_START -> start()
+                Lifecycle.Event.ON_STOP -> stop()
+                else -> {}
+            }
+        }
+        lifecycle.addObserver(obs)
+        if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) start()
+        onDispose { lifecycle.removeObserver(obs); stop() }
+    }
+    return state
 }

@@ -35,4 +35,10 @@
     <string name="eula_link">Käyttöehdot</string>
     <string name="store_unavailable">Kauppaan ei saada juuri nyt yhteyttä. Yritä myöhemmin uudelleen.</string>
     <string name="thanks">Kiitos! Nyt tonttu on sinun.</string>
+    <string name="chase">Jahtaa tonttua</string>
+    <string name="chase_stop">Lopeta jahti</string>
+    <string name="chase_waiting">Tonttu piileskelee tässä – hiivi lähemmäs</string>
+    <string name="chase_fled">Hups! Tonttu livahti karkuun</string>
+    <string name="chase_no_location">Ota sijainti käyttöön jahdataksesi tonttua</string>
+    <string name="chase_count">Melkein kiinni: %1$d</string>
 </resources>

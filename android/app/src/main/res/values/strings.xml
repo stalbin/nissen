@@ -35,4 +35,10 @@
     <string name="eula_link">Terms of use</string>
     <string name="store_unavailable">The store cannot be reached right now. Please try again later.</string>
     <string name="thanks">Thank you! The nisse is yours.</string>
+    <string name="chase">Chase the nisse</string>
+    <string name="chase_stop">Stop chasing</string>
+    <string name="chase_waiting">The nisse is hiding here – sneak closer</string>
+    <string name="chase_fled">Whoops! The nisse slipped away</string>
+    <string name="chase_no_location">Turn on location to chase the nisse</string>
+    <string name="chase_count">Nearly caught: %1$d</string>
 </resources>

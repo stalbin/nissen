@@ -23,6 +23,11 @@ struct Plot: Equatable, Hashable {
 
     var center: CLLocationCoordinate2D { CLLocationCoordinate2D(latitude: lat, longitude: lon) }
 
+    /// Telefonens position i nissens koordinater (bråkdelar av radien).
+    func spot(_ c: CLLocationCoordinate2D) -> NisseWalk.Spot {
+        NisseWalk.Spot(x: (c.longitude - lon) * 111_320 * cos(lat * .pi / 180) / radius, y: (c.latitude - lat) * 111_320 / radius)
+    }
+
     /// Omvandlar en punkt i nissens koordinater (bråkdelar av radien) till en kartpunkt.
     func coordinate(_ s: NisseWalk.Spot) -> CLLocationCoordinate2D {
         CLLocationCoordinate2D(
@@ -66,6 +71,8 @@ enum Settings {
 @MainActor
 final class LocationProvider: NSObject, ObservableObject, CLLocationManagerDelegate {
     @Published var location: CLLocation?
+    /// Löpande position medan appen syns (för telefonens prick och jakten)
+    @Published var live: CLLocation?
     @Published var failed = false
     private let manager = CLLocationManager()
     private var wanted = false
@@ -75,6 +82,19 @@ final class LocationProvider: NSObject, ObservableObject, CLLocationManagerDeleg
         manager.delegate = self
         manager.desiredAccuracy = kCLLocationAccuracyBest
     }
+
+    /// Börjar följa telefonens position (frågar om lov första gången).
+    func startLive() {
+        switch manager.authorizationStatus {
+        case .notDetermined: manager.requestWhenInUseAuthorization()
+        case .authorizedWhenInUse, .authorizedAlways: manager.startUpdatingLocation()
+        default: break
+        }
+    }
+
+    func stopLive() { manager.stopUpdatingLocation() }
+
+    var allowed: Bool { [.authorizedWhenInUse, .authorizedAlways].contains(manager.authorizationStatus) }
 
     func request() {
         failed = false
@@ -88,6 +108,7 @@ final class LocationProvider: NSObject, ObservableObject, CLLocationManagerDeleg
 
     nonisolated func locationManagerDidChangeAuthorization(_ m: CLLocationManager) {
         Task { @MainActor in
+            if [.authorizedWhenInUse, .authorizedAlways].contains(m.authorizationStatus) { m.startUpdatingLocation() }
             guard wanted else { return }
             switch m.authorizationStatus {
             case .authorizedWhenInUse, .authorizedAlways: m.requestLocation()
@@ -99,13 +120,16 @@ final class LocationProvider: NSObject, ObservableObject, CLLocationManagerDeleg
 
     nonisolated func locationManager(_ m: CLLocationManager, didUpdateLocations locs: [CLLocation]) {
         Task { @MainActor in
-            wanted = false
-            if let l = locs.last { location = l }
+            guard let l = locs.last else { return }
+            live = l
+            if wanted { wanted = false; location = l }
         }
     }
 
     nonisolated func locationManager(_ m: CLLocationManager, didFailWithError error: Error) {
         Task { @MainActor in
+            // Tillfälliga fel under den löpande uppföljningen räknas inte; bara när en position efterfrågats
+            guard wanted else { return }
             wanted = false
             failed = true
         }

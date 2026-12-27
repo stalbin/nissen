@@ -14,6 +14,8 @@ struct NissenView: View {
     @StateObject private var locator = LocationProvider()
     @State private var streetCamera: CLLocationCoordinate2D?
     @State private var streetOpen = false
+    @State private var chase: Chase?
+    @Environment(\.scenePhase) private var scenePhase
     @State private var plot: Plot? = Settings.plot
     @State private var editing = Settings.plot == nil
     @State private var showTrail = Settings.showTrail
@@ -26,13 +28,15 @@ struct NissenView: View {
     private let seed = Settings.seed
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 1)) { context in
+        // Under jakten behövs fler bilder i sekunden, så att nissens spurt syns
+        TimelineView(.periodic(from: .now, by: chase == nil ? 1 : 0.1)) { context in
+            let nisse = nissePosition(context.date)
             ZStack {
-                map(now: context.date)
+                map(now: context.date, nisse: nisse)
                 VStack(spacing: 8) {
                     status(now: context.date)
                     Spacer()
-                    if !editing, let p = plot, let cam = streetCamera,
+                    if !editing, chase == nil, let p = plot, let cam = streetCamera,
                        StreetView.nisseInFront(cam, p, NisseWalk.position(seed, context.date)) {
                         streetButton
                     }
@@ -44,7 +48,10 @@ struct NissenView: View {
         }
         .onAppear {
             if let p = plot { focus(p, animated: false) } else { locator.request() }
+            locator.startLive()
         }
+        // Telefonens position följs bara medan appen syns
+        .onChange(of: scenePhase) { _, phase in if phase == .active { locator.startLive() } else { locator.stopLive() } }
         .onChange(of: locator.location) { _, loc in
             guard let loc else { return }
             save(Plot(lat: loc.coordinate.latitude, lon: loc.coordinate.longitude, radius: plot?.radius ?? Plot.defaultRadius))
@@ -64,24 +71,38 @@ struct NissenView: View {
 
     // MARK: Kartan
 
-    private func map(now: Date) -> some View {
+    /// Var nissen är: på sin vanliga runda, eller under jakten där telefonen jagar honom.
+    private func nissePosition(_ now: Date) -> NisseWalk.Spot? {
+        guard let p = plot else { return nil }
+        guard let chase else { return NisseWalk.position(seed, now) }
+        let live = locator.live
+        let acc = live.flatMap { $0.horizontalAccuracy >= 0 ? $0.horizontalAccuracy : nil }
+        return chase.update(phone: live.map { p.spot($0.coordinate) }, radius: p.radius,
+                            catchMeters: Chase.catchMeters(acc), now: now)
+    }
+
+    private func map(now: Date, nisse: NisseWalk.Spot?) -> some View {
         MapReader { proxy in
             Map(position: $camera) {
+                // Telefonens blå prick
+                UserAnnotation()
                 if let p = plot {
                     MapCircle(center: p.center, radius: p.radius)
                         .foregroundStyle(Color.green.opacity(0.10))
                         .stroke(Color.green.opacity(0.8), style: StrokeStyle(lineWidth: 2.5, dash: [8, 6]))
-                    if showTrail {
+                    if showTrail && chase == nil {
                         MapPolyline(coordinates: trail(p, now))
                             .stroke(Color.brown.opacity(0.75), style: StrokeStyle(lineWidth: 3, lineCap: .round, dash: [1, 7]))
                     }
-                    Annotation("", coordinate: p.coordinate(NisseWalk.position(seed, now)), anchor: .bottom) {
-                        TomteView().frame(width: 44, height: 50).allowsHitTesting(false)
+                    if let nisse {
+                        Annotation("", coordinate: p.coordinate(nisse), anchor: .bottom) {
+                            TomteView().frame(width: 44, height: 50).allowsHitTesting(false)
+                        }
                     }
                 }
             }
             .mapStyle(.standard(elevation: .flat, pointsOfInterest: .excludingAll))
-            .mapControls { MapCompass(); MapScaleView() }
+            .mapControls { MapUserLocationButton(); MapCompass(); MapScaleView() }
             .onTapGesture { pt in
                 guard editing, let c = proxy.convert(pt, from: .local) else { return }
                 save(Plot(lat: c.latitude, lon: c.longitude, radius: plot?.radius ?? Plot.defaultRadius))
@@ -117,6 +138,7 @@ struct NissenView: View {
         let key: String
         if plot == nil { key = "first_hint" }
         else if editing { key = "move_plot" }
+        else if let chase { key = now.timeIntervalSince(chase.lastDash) < 4 ? "chase_fled" : "chase_waiting" }
         else {
             switch NisseWalk.state(seed, now) {
             case .walking: key = "status_walking"
@@ -127,6 +149,9 @@ struct NissenView: View {
         }
         return VStack(alignment: .leading, spacing: 2) {
             Text(LocalizedStringKey(key)).font(.headline)
+            if let chase, chase.dashes > 0 {
+                Text(String(format: String(localized: "chase_count"), chase.dashes)).font(.subheadline)
+            }
             Text("pretend").font(.footnote).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -188,10 +213,20 @@ struct NissenView: View {
     private var buttons: some View {
         HStack {
             Button("move_plot") { editing = true }.buttonStyle(.borderedProminent)
-            Toggle(isOn: Binding(get: { showTrail }, set: { showTrail = $0; Settings.showTrail = $0 })) {
-                Text("trail")
+            Toggle(isOn: Binding(get: { chase != nil }, set: { on in
+                if !on { chase = nil; return }
+                guard locator.allowed else { message = String(localized: "chase_no_location"); locator.startLive(); return }
+                chase = Chase(NisseWalk.position(seed, Date()))
+            })) {
+                Text(LocalizedStringKey(chase == nil ? "chase" : "chase_stop"))
             }
             .toggleStyle(.button).buttonStyle(.bordered)
+            if chase == nil {
+                Toggle(isOn: Binding(get: { showTrail }, set: { showTrail = $0; Settings.showTrail = $0 })) {
+                    Text("trail")
+                }
+                .toggleStyle(.button).buttonStyle(.bordered)
+            }
             Spacer()
             Button { showAbout = true } label: { Image(systemName: "info.circle") }
                 .buttonStyle(.bordered)

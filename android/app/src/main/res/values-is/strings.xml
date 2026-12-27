@@ -35,4 +35,10 @@
     <string name="eula_link">Notkunarskilmálar</string>
     <string name="store_unavailable">Ekki næst samband við verslunina núna. Reyndu aftur síðar.</string>
     <string name="thanks">Takk! Nú er búálfurinn þinn.</string>
+    <string name="chase">Eltu búálfinn</string>
+    <string name="chase_stop">Hætta að elta</string>
+    <string name="chase_waiting">Búálfurinn felur sig hér – læddu þér nær</string>
+    <string name="chase_fled">Úps! Búálfurinn slapp í burtu</string>
+    <string name="chase_no_location">Kveiktu á staðsetningu til að elta búálfinn</string>
+    <string name="chase_count">Næstum náð: %1$d</string>
 </resources>

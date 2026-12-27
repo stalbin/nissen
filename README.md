@@ -45,3 +45,9 @@ Enhetstesterna i `android/app/src/test` kontrollerar att vägen är densamma fö
 - Var Googles kamera står hämtas från Street View-metadatatjänsten, som är gratis. Därmed vet appen om nissen syns från vägen innan bilden öppnas.
 - I bilden ritas nissen där han står, med en kamerahöjd på 2,5 m och en nisse som är 0,9 m hög med luvan. Står han bakom huset står det det i stället.
 - **Nyckeln:** I Google Cloud skapar du ett projekt med betalning och aktiverar *Maps SDK for Android*, *Maps SDK for iOS* och *Street View Static API* (metadatan). Skapa sedan en API-nyckel och lägg den som hemligheten `MAPS_API_KEY` i repot. Lås nyckeln till de här API:erna. Sätt en daglig kvot och ett budgetlarm. Utan nyckeln byggs apparna utan gatubild.
+
+## Jakten
+- Telefonens position visas som en blå prick medan appen syns på skärmen. Den följs inte i bakgrunden.
+- Med *Jaga nissen* stannar nissen där han är. När telefonen kommer inom **6 meter** smiter han på 1,5 sekunder till ett nytt ställe 10–25 meter bort. Han springer ungefär bort från telefonen, men aldrig längre än 1,25 radier från tomtens mitt. Är positionen osäker räcker det att komma närmare än GPS-noggrannheten (högst 15 m).
+- Rutan överst visar *Nästan fångad* och antalet gånger han smitit. Spåret döljs under jakten, och han går tillbaka till sin vanliga runda när jakten slutar.
+- Reglerna finns i `Chase.kt` och i `Chase` i `NisseWalk.swift`. Testerna finns i `ChaseTest.kt`.

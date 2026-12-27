@@ -33,3 +33,9 @@
 "eula_link" = "Käyttöehdot";
 "store_unavailable" = "Kauppaan ei saada juuri nyt yhteyttä. Yritä myöhemmin uudelleen.";
 "thanks" = "Kiitos! Nyt tonttu on sinun.";
+"chase" = "Jahtaa tonttua";
+"chase_stop" = "Lopeta jahti";
+"chase_waiting" = "Tonttu piileskelee tässä – hiivi lähemmäs";
+"chase_fled" = "Hups! Tonttu livahti karkuun";
+"chase_no_location" = "Ota sijainti käyttöön jahdataksesi tonttua";
+"chase_count" = "Melkein kiinni: %d";

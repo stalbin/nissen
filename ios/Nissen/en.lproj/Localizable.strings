@@ -33,3 +33,9 @@
 "eula_link" = "Terms of use";
 "store_unavailable" = "The store cannot be reached right now. Please try again later.";
 "thanks" = "Thank you! The nisse is yours.";
+"chase" = "Chase the nisse";
+"chase_stop" = "Stop chasing";
+"chase_waiting" = "The nisse is hiding here – sneak closer";
+"chase_fled" = "Whoops! The nisse slipped away";
+"chase_no_location" = "Turn on location to chase the nisse";
+"chase_count" = "Nearly caught: %d";

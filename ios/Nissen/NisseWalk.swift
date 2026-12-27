@@ -118,3 +118,60 @@ enum NisseWalk {
         } + [position(seed, date)]
     }
 }
+
+/// Jakten på nissen. Samma regler som i Android-appen (Chase.kt).
+///
+/// Nissen står kvar där han är tills telefonen kommer riktigt nära. Då smiter han på 1,5 sekunder till ett nytt
+/// ställe 10–25 meter bort, ungefär bort från telefonen men inte för långt från tomten.
+final class Chase {
+    static let dash: TimeInterval = 1.5
+    static let minCatch = 6.0
+    static let maxCatch = 15.0
+    static let maxDist = 1.25
+
+    private var from: NisseWalk.Spot
+    private var to: NisseWalk.Spot
+    private var dashStart = Date.distantPast
+    private(set) var lastDash = Date.distantPast
+    private(set) var dashes = 0
+
+    init(_ start: NisseWalk.Spot) { from = start; to = start }
+
+    /// Hur nära telefonen måste komma: minst 6 m, mer om positionen är osäker, högst 15 m.
+    static func catchMeters(_ accuracy: Double?) -> Double { min(maxCatch, max(minCatch, accuracy ?? minCatch)) }
+
+    func position(_ now: Date) -> NisseWalk.Spot {
+        let f = min(1, max(0, now.timeIntervalSince(dashStart) / Self.dash))
+        let s = f * f * (3 - 2 * f)
+        return NisseWalk.Spot(x: from.x + (to.x - from.x) * s, y: from.y + (to.y - from.y) * s)
+    }
+
+    func dashing(_ now: Date) -> Bool { now.timeIntervalSince(dashStart) < Self.dash }
+
+    /// Flyttar nissen om telefonen är för nära. Ger var nissen är nu.
+    func update(phone: NisseWalk.Spot?, radius: Double, catchMeters: Double, now: Date) -> NisseWalk.Spot {
+        let cur = position(now)
+        guard let phone, !dashing(now), hypot(cur.x - phone.x, cur.y - phone.y) * radius < catchMeters else { return cur }
+        from = cur
+        to = escape(cur, phone, radius)
+        dashStart = now
+        lastDash = now
+        dashes += 1
+        return cur
+    }
+
+    private func escape(_ cur: NisseWalk.Spot, _ phone: NisseWalk.Spot, _ radius: Double) -> NisseWalk.Spot {
+        let away = atan2(cur.y - phone.y, cur.x - phone.x)
+        let len = (10 + 15 * Double.random(in: 0..<1)) / radius
+        let before = hypot(cur.x - phone.x, cur.y - phone.y)
+        for i in 0..<12 {
+            let spread = 1.1 + Double(i) * 0.25
+            let a = away + (Double.random(in: 0..<1) - 0.5) * 2 * spread
+            let c = NisseWalk.Spot(x: cur.x + len * cos(a), y: cur.y + len * sin(a))
+            if c.dist <= Self.maxDist && hypot(c.x - phone.x, c.y - phone.y) > before { return c }
+        }
+        let a = atan2(-cur.y, -cur.x) + (Double.random(in: 0..<1) - 0.5)
+        let c = NisseWalk.Spot(x: cur.x + len * cos(a), y: cur.y + len * sin(a))
+        return c.dist <= Self.maxDist ? c : NisseWalk.Spot(x: c.x / c.dist * Self.maxDist, y: c.y / c.dist * Self.maxDist)
+    }
+}

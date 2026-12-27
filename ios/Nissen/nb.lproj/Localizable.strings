@@ -33,3 +33,9 @@
 "eula_link" = "Vilkår for bruk";
 "store_unavailable" = "Butikken kan ikke nås akkurat nå. Prøv igjen senere.";
 "thanks" = "Takk! Nå er nissen din.";
+"chase" = "Jakt på nissen";
+"chase_stop" = "Slutt å jakte";
+"chase_waiting" = "Nissen gjemmer seg her – snik deg nærmere";
+"chase_fled" = "Oi! Nissen smatt unna";
+"chase_no_location" = "Slå på posisjon for å jakte på nissen";
+"chase_count" = "Nesten fanget: %d";

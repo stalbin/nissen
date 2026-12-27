@@ -35,4 +35,10 @@
     <string name="eula_link">Användarvillkor</string>
     <string name="store_unavailable">Butiken går inte att nå just nu. Försök igen senare.</string>
     <string name="thanks">Tack! Nu är nissen din.</string>
+    <string name="chase">Jaga nissen</string>
+    <string name="chase_stop">Sluta jaga</string>
+    <string name="chase_waiting">Nissen gömmer sig här – smyg dig närmare</string>
+    <string name="chase_fled">Hoppsan! Nissen smet iväg</string>
+    <string name="chase_no_location">Slå på platsen för att jaga nissen</string>
+    <string name="chase_count">Nästan fångad: %1$d</string>
 </resources>

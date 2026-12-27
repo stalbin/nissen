@@ -34,7 +34,13 @@ window.TEXTER = {
   "privacy_link": "Privacy",
   "eula_link": "Terms of use",
   "store_unavailable": "The store cannot be reached right now. Please try again later.",
-  "thanks": "Thank you! The nisse is yours."
+  "thanks": "Thank you! The nisse is yours.",
+  "chase": "Chase the nisse",
+  "chase_stop": "Stop chasing",
+  "chase_waiting": "The nisse is hiding here – sneak closer",
+  "chase_fled": "Whoops! The nisse slipped away",
+  "chase_no_location": "Turn on location to chase the nisse",
+  "chase_count": "Nearly caught: %d"
  },
  "sv": {
   "app_name": "Nissen",
@@ -71,7 +77,13 @@ window.TEXTER = {
   "privacy_link": "Integritet",
   "eula_link": "Användarvillkor",
   "store_unavailable": "Butiken går inte att nå just nu. Försök igen senare.",
-  "thanks": "Tack! Nu är nissen din."
+  "thanks": "Tack! Nu är nissen din.",
+  "chase": "Jaga nissen",
+  "chase_stop": "Sluta jaga",
+  "chase_waiting": "Nissen gömmer sig här – smyg dig närmare",
+  "chase_fled": "Hoppsan! Nissen smet iväg",
+  "chase_no_location": "Slå på platsen för att jaga nissen",
+  "chase_count": "Nästan fångad: %d"
  },
  "nb": {
   "app_name": "Nissen",
@@ -108,7 +120,13 @@ window.TEXTER = {
   "privacy_link": "Personvern",
   "eula_link": "Vilkår for bruk",
   "store_unavailable": "Butikken kan ikke nås akkurat nå. Prøv igjen senere.",
-  "thanks": "Takk! Nå er nissen din."
+  "thanks": "Takk! Nå er nissen din.",
+  "chase": "Jakt på nissen",
+  "chase_stop": "Slutt å jakte",
+  "chase_waiting": "Nissen gjemmer seg her – snik deg nærmere",
+  "chase_fled": "Oi! Nissen smatt unna",
+  "chase_no_location": "Slå på posisjon for å jakte på nissen",
+  "chase_count": "Nesten fanget: %d"
  },
  "da": {
   "app_name": "Nissen",
@@ -145,7 +163,13 @@ window.TEXTER = {
   "privacy_link": "Privatliv",
   "eula_link": "Vilkår for brug",
   "store_unavailable": "Butikken kan ikke nås lige nu. Prøv igen senere.",
-  "thanks": "Tak! Nu er nissen din."
+  "thanks": "Tak! Nu er nissen din.",
+  "chase": "Jagt på nissen",
+  "chase_stop": "Stop jagten",
+  "chase_waiting": "Nissen gemmer sig her – snig dig nærmere",
+  "chase_fled": "Hovsa! Nissen smuttede væk",
+  "chase_no_location": "Slå placering til for at jagte nissen",
+  "chase_count": "Næsten fanget: %d"
  },
  "is": {
   "app_name": "Nissen",
@@ -182,7 +206,13 @@ window.TEXTER = {
   "privacy_link": "Persónuvernd",
   "eula_link": "Notkunarskilmálar",
   "store_unavailable": "Ekki næst samband við verslunina núna. Reyndu aftur síðar.",
-  "thanks": "Takk! Nú er búálfurinn þinn."
+  "thanks": "Takk! Nú er búálfurinn þinn.",
+  "chase": "Eltu búálfinn",
+  "chase_stop": "Hætta að elta",
+  "chase_waiting": "Búálfurinn felur sig hér – læddu þér nær",
+  "chase_fled": "Úps! Búálfurinn slapp í burtu",
+  "chase_no_location": "Kveiktu á staðsetningu til að elta búálfinn",
+  "chase_count": "Næstum náð: %d"
  },
  "fi": {
   "app_name": "Nissen",
@@ -219,6 +249,12 @@ window.TEXTER = {
   "privacy_link": "Tietosuoja",
   "eula_link": "Käyttöehdot",
   "store_unavailable": "Kauppaan ei saada juuri nyt yhteyttä. Yritä myöhemmin uudelleen.",
-  "thanks": "Kiitos! Nyt tonttu on sinun."
+  "thanks": "Kiitos! Nyt tonttu on sinun.",
+  "chase": "Jahtaa tonttua",
+  "chase_stop": "Lopeta jahti",
+  "chase_waiting": "Tonttu piileskelee tässä – hiivi lähemmäs",
+  "chase_fled": "Hups! Tonttu livahti karkuun",
+  "chase_no_location": "Ota sijainti käyttöön jahdataksesi tonttua",
+  "chase_count": "Melkein kiinni: %d"
  }
 };

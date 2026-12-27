@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <style>
-  body { margin: 0; font-family: system-ui, sans-serif; background: #2a2a2e; display: flex; gap: 24px; justify-content: center; align-items: flex-start; padding: 20px; }
-  .phone { position: relative; width: 390px; height: 800px; border-radius: 44px; overflow: hidden; border: 10px solid #111; background: #F4F1EA; box-shadow: 0 10px 40px #0008; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: #2a2a2e; display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; align-items: flex-start; padding: 20px; }
+  .phone { position: relative; width: min(390px, calc(100vw - 40px)); height: min(800px, calc(100vh - 40px)); flex-shrink: 0; border-radius: 44px; overflow: hidden; border: 10px solid #111; background: #F4F1EA; box-shadow: 0 10px 40px #0008; }
   #map { position: absolute; inset: 0; }
-  .ui { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 44px 12px 24px; pointer-events: none; }
+  .ui { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 44px 12px 44px; pointer-events: none; }
   .ui > * { pointer-events: auto; }
   .card { background: rgba(255,255,255,.93); border-radius: 14px; padding: 12px 16px; box-shadow: 0 2px 8px #0002; }
   .card b { display: block; font-size: 17px; }
@@ -33,7 +33,7 @@
 <div class="phone">
   <div id="map"></div>
   <div class="ui">
-    <div class="card"><b id="status"></b><small id="pretend"></small></div>
+    <div class="card"><b id="status"></b><div id="count"></div><small id="pretend"></small></div>
     <div class="bottom">
       <div class="card" id="edit" hidden>
         <div id="editHint"></div>
@@ -42,7 +42,7 @@
         <div class="row"><button id="myLoc"></button><span class="spacer"></span><button class="main" id="done"></button></div>
       </div>
       <div class="row" id="buttons">
-        <button id="move"></button><button id="trailBtn" class="on"></button><span class="spacer"></span><button id="info">i</button>
+        <button id="move"></button><button id="chaseBtn"></button><button id="trailBtn" class="on"></button><span class="spacer"></span><button id="info">i</button>
       </div>
     </div>
   </div>
@@ -55,6 +55,7 @@
   <p><label>Språk <select id="lang"><option>sv</option><option>en</option><option>nb</option><option>da</option><option>is</option><option>fi</option></select></label></p>
   <p><label>Tid som går <select id="speed"><option value="1">vanlig fart</option><option value="20">20 gånger fortare</option><option value="120" selected>120 gånger fortare</option><option value="600">600 gånger fortare</option></select></label></p>
   <p>Klockan i skissen: <b id="clock"></b></p>
+  <p><b>Jakten:</b> tryck på <i>Jaga nissen</i> och sedan på kartan där du vill gå. Den blå pricken (telefonen) går dit i gångfart. Kommer du inom 6 meter smiter nissen iväg 10–25 meter.</p>
   <p>Tryck på <i>Flytta tomten</i> och sedan på kartan för att lägga tomten någon annanstans. Den här skissen startar vid Skansen i Stockholm.</p>
 </div>
 
@@ -95,6 +96,28 @@ function state(seed, ms) {
 }
 function trail(seed, ms) { const end = Math.floor(ms / 60000) * 60000, out = []; for (let i = 180; i >= 0; i--) out.push(position(seed, end - i * 60000)); out.push(position(seed, ms)); return out; }
 
+// ---- Jakten, samma som Chase.kt ----
+class Chase {
+  constructor(start) { this.from = start; this.to = start; this.dashStart = -1e15; this.lastDash = -1e15; this.dashes = 0; }
+  position(now) { const f = Math.min(1, Math.max(0, (now - this.dashStart) / 1500)), s = f * f * (3 - 2 * f); return [this.from[0] + (this.to[0] - this.from[0]) * s, this.from[1] + (this.to[1] - this.from[1]) * s]; }
+  update(phone, radius, catchM, now) {
+    const cur = this.position(now);
+    if (!phone || now - this.dashStart < 1500 || Math.hypot(cur[0] - phone[0], cur[1] - phone[1]) * radius >= catchM) return cur;
+    this.from = cur; this.to = this.escape(cur, phone, radius); this.dashStart = now; this.lastDash = now; this.dashes++; return cur;
+  }
+  escape(cur, phone, radius) {
+    const away = Math.atan2(cur[1] - phone[1], cur[0] - phone[0]), len = (10 + 15 * Math.random()) / radius, before = Math.hypot(cur[0] - phone[0], cur[1] - phone[1]);
+    for (let i = 0; i < 12; i++) {
+      const a = away + (Math.random() - 0.5) * 2 * (1.1 + i * 0.25), c = [cur[0] + len * Math.cos(a), cur[1] + len * Math.sin(a)];
+      if (Math.hypot(...c) <= 1.25 && Math.hypot(c[0] - phone[0], c[1] - phone[1]) > before) return c;
+    }
+    const a = Math.atan2(-cur[1], -cur[0]) + (Math.random() - 0.5), c = [cur[0] + len * Math.cos(a), cur[1] + len * Math.sin(a)], d = Math.hypot(...c);
+    return d <= 1.25 ? c : [c[0] / d * 1.25, c[1] / d * 1.25];
+  }
+}
+let chase = null, phone = null, phoneTarget = null, lastReal = Date.now();
+const toSpot = (p, lat, lon) => [(lon - p.lon) * 111320 * Math.cos(p.lat * Math.PI / 180) / p.radius, (lat - p.lat) * 111320 / p.radius];
+
 // ---- Skissen ----
 const seed = 12345;
 let plot = { lat: 59.3266, lon: 18.1036, radius: 30 }, editing = false, showTrail = true, lang = 'sv';
@@ -126,19 +149,28 @@ let lastMinute = -1;
 function tick() {
   const ms = now();
   $('clock').textContent = new Date(ms).toLocaleString('sv-SE', { weekday: 'short', hour: '2-digit', minute: '2-digit' });
-  $('status').textContent = editing ? t('move_plot') : t(state(seed, ms));
+  const real = Date.now(), dt = (real - lastReal) / 1000; lastReal = real;
+  // Telefonen går mot där man tryckte, i gångfart (1,4 m/s)
+  if (phone && phoneTarget) {
+    const dx = phoneTarget[0] - phone[0], dy = phoneTarget[1] - phone[1], d = Math.hypot(dx, dy) * plot.radius, step = 1.4 * dt;
+    if (d <= step) phone = phoneTarget.slice(); else { const k = step / d; phone[0] += dx * k; phone[1] += dy * k; }
+  }
+  const nisse = chase ? chase.update(phone, plot.radius, 6, real) : position(seed, ms);
+  $('status').textContent = editing ? t('move_plot') : chase ? t(real - chase.lastDash < 4000 ? 'chase_fled' : 'chase_waiting') : t(state(seed, ms));
+  $('count').textContent = chase && chase.dashes ? t('chase_count').replace('%d', chase.dashes) : '';
   if (!map || !map.getSource('nisse')) return;
-  map.getSource('nisse').setData({ type: 'Feature', geometry: { type: 'Point', coordinates: ll(plot, position(seed, ms)) } });
+  map.getSource('nisse').setData({ type: 'Feature', geometry: { type: 'Point', coordinates: ll(plot, nisse) } });
+  map.getSource('telefon').setData(phone ? { type: 'Feature', geometry: { type: 'Point', coordinates: ll(plot, phone) } } : { type: 'FeatureCollection', features: [] });
   const minute = Math.floor(ms / 60000);
   if (minute !== lastMinute) {
     lastMinute = minute;
-    map.getSource('spar').setData(showTrail ? { type: 'Feature', geometry: { type: 'LineString', coordinates: trail(seed, ms).map(s => ll(plot, s)) } } : { type: 'FeatureCollection', features: [] });
+    map.getSource('spar').setData(showTrail && !chase ? { type: 'Feature', geometry: { type: 'LineString', coordinates: trail(seed, ms).map(s => ll(plot, s)) } } : { type: 'FeatureCollection', features: [] });
   }
 }
 function texts() {
   $('pretend').textContent = t('pretend'); $('move').textContent = t('move_plot'); $('trailBtn').textContent = t('trail');
   $('editHint').textContent = t('edit_hint'); $('size').textContent = t('size').replace('%d', plot.radius);
-  $('myLoc').textContent = t('my_location'); $('done').textContent = t('done'); $('closeAbout').textContent = t('close');
+  $('myLoc').textContent = t('my_location'); $('chaseBtn').textContent = t(chase ? 'chase_stop' : 'chase'); $('done').textContent = t('done'); $('closeAbout').textContent = t('close');
   $('aboutTitle').textContent = t('about_title'); $('aboutText').textContent = t('about_text'); $('aboutPrivacy').textContent = t('about_privacy');
   tick();
 }
@@ -146,21 +178,27 @@ function start() {
   map = new maplibregl.Map({ container: 'map', style: 'https://tiles.openfreemap.org/styles/liberty', center: [plot.lon, plot.lat], zoom: 17, dragRotate: false, attributionControl: { compact: true } });
   map.on('load', () => {
     map.addImage('tomte', tomteImage(), { pixelRatio: 2 });
-    ['tomt', 'spar', 'nisse'].forEach(id => map.addSource(id, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }));
+    ['tomt', 'spar', 'nisse', 'telefon'].forEach(id => map.addSource(id, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }));
     map.addLayer({ id: 'tomt-yta', type: 'fill', source: 'tomt', paint: { 'fill-color': '#2E7D32', 'fill-opacity': 0.10 } });
     map.addLayer({ id: 'tomt-kant', type: 'line', source: 'tomt', paint: { 'line-color': '#2E7D32', 'line-width': 2.5, 'line-dasharray': [2, 1.5], 'line-opacity': .8 } });
     map.addLayer({ id: 'spar-linje', type: 'line', source: 'spar', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#6D4C41', 'line-width': 3, 'line-dasharray': [0.2, 1.6], 'line-opacity': .75 } });
+    map.addLayer({ id: 'telefon-prick', type: 'circle', source: 'telefon', paint: { 'circle-radius': 8, 'circle-color': '#1E88E5', 'circle-stroke-color': '#fff', 'circle-stroke-width': 3 } });
     map.addLayer({ id: 'nisse-ikon', type: 'symbol', source: 'nisse', layout: { 'icon-image': 'tomte', 'icon-anchor': 'bottom', 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
     drawPlot(); focus(); lastMinute = -1; tick();
   });
-  map.on('click', e => { if (!editing) return; plot = { ...plot, lat: e.lngLat.lat, lon: e.lngLat.lng }; drawPlot(); focus(); lastMinute = -1; });
-  texts(); setInterval(tick, 1000 / Math.min(4, Math.max(1, speed / 60)));
+  map.on('click', e => { if (chase && !editing) { phoneTarget = toSpot(plot, e.lngLat.lat, e.lngLat.lng); return; } if (!editing) return; plot = { ...plot, lat: e.lngLat.lat, lon: e.lngLat.lng }; drawPlot(); focus(); lastMinute = -1; });
+  texts(); setInterval(tick, 100);
 }
 $('move').onclick = () => { editing = true; $('edit').hidden = false; $('buttons').hidden = true; tick(); };
 $('done').onclick = () => { editing = false; $('edit').hidden = true; $('buttons').hidden = false; tick(); };
 $('myLoc').onclick = () => { plot = { ...plot, lat: 59.3266, lon: 18.1036 }; drawPlot(); focus(); lastMinute = -1; };
 $('radius').oninput = e => { plot = { ...plot, radius: +e.target.value }; texts(); drawPlot(); focus(); lastMinute = -1; };
 $('trailBtn').onclick = () => { showTrail = !showTrail; $('trailBtn').classList.toggle('on', showTrail); lastMinute = -1; tick(); };
+$('chaseBtn').onclick = () => {
+  if (chase) { chase = null; phone = null; phoneTarget = null; }
+  else { chase = new Chase(position(seed, now())); phone = [0, -1.1]; phoneTarget = null; }
+  $('chaseBtn').classList.toggle('on', !!chase); $('trailBtn').hidden = !!chase; lastMinute = -1; texts();
+};
 $('info').onclick = () => $('about').showModal();
 $('closeAbout').onclick = () => $('about').close();
 $('lang').onchange = e => { lang = e.target.value; document.documentElement.lang = lang; texts(); };
