@@ -72,9 +72,16 @@ struct NissenView: View {
                         }
                     }
                     Spacer()
-                    if !editing, chase == nil, let p = plot, let cam = streetCamera,
-                       StreetView.nisseInFront(cam, p, NisseWalk.position(seed, context.date)) {
-                        streetButton
+                    // Gatubilden: knappen när nissen syns från vägen, annars en rad om att han är på baksidan
+                    if !editing, !parentMode, chase == nil, let p = plot, let cam = streetCamera {
+                        if StreetView.nisseInFront(cam, p, StreetView.position(seed, context.date, cam, p)) {
+                            streetButton
+                        } else {
+                            Text("sv_behind").font(.subheadline).foregroundStyle(.secondary)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(.horizontal, 16).padding(.vertical, 10)
+                                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
+                        }
                     }
                     if let m = message { messageCard(m) }
                     if parentMode { parentCard } else if editing { editCard } else { buttons }
@@ -139,7 +146,7 @@ struct NissenView: View {
     /// Var nissen är: på sin vanliga runda, eller under jakten där telefonen jagar honom.
     private func nissePosition(_ now: Date) -> NisseWalk.Spot? {
         guard let p = plot else { return nil }
-        guard let chase else { return NisseWalk.position(seed, now) }
+        guard let chase else { return StreetView.position(seed, now, streetCamera, p) }
         let live = locator.live
         let acc = live.flatMap { $0.horizontalAccuracy >= 0 ? $0.horizontalAccuracy : nil }
         return chase.update(phone: live.map { p.spot($0.coordinate) }, radius: p.radius,
@@ -171,7 +178,7 @@ struct NissenView: View {
                         Annotation("", coordinate: p.coordinate(nisse), anchor: .bottom) {
                             // Benen tar steg när nissen flyttar sig; bara figuren ritas om så ofta
                             TimelineView(.periodic(from: .now, by: 0.22)) { t in
-                                TomteView(step: NisseWalk.legStep(chase?.dashing(t.date) ?? NisseWalk.isMoving(seed, t.date), t.date))
+                                TomteView(step: NisseWalk.legStep(chase?.dashing(t.date) ?? (NisseWalk.isMoving(seed, t.date) || walkingToRoad(t.date)), t.date))
                             }
                             .frame(width: 44, height: 50).allowsHitTesting(false)
                         }
@@ -228,6 +235,13 @@ struct NissenView: View {
         return (DollHunt.key(DollHunt.level(m)), trend)
     }
 
+    /// Om nissen just nu går till eller från vägen (då tar benen steg).
+    private func walkingToRoad(_ now: Date) -> Bool {
+        guard streetCamera != nil else { return false }
+        let w = StreetView.visitWeight(now)
+        return w > 0 && w < 1
+    }
+
     /// Avståndet till dockan när barnen letar (för termometern).
     private func huntMeters() -> Double? {
         guard let doll, !parentMode, !editing, chase == nil, let live = locator.live else { return nil }
@@ -262,6 +276,7 @@ struct NissenView: View {
         else if plot == nil { key = "first_hint" }
         else if editing { key = "move_plot" }
         else if let chase { key = now.timeIntervalSince(chase.lastDash) < 4 ? "chase_fled" : "chase_waiting" }
+        else if streetCamera != nil, StreetView.visitWeight(now) >= 1 { key = "status_peeking" }
         else {
             switch NisseWalk.state(seed, now) {
             case .walking: key = "status_walking"
@@ -347,7 +362,7 @@ struct NissenView: View {
             Toggle(isOn: Binding(get: { chase != nil }, set: { on in
                 if !on { chase = nil; return }
                 guard locator.allowed else { message = String(localized: "chase_no_location"); locator.startLive(); return }
-                chase = Chase(NisseWalk.position(seed, Date()))
+                chase = Chase(StreetView.position(seed, Date(), streetCamera, plot))
             })) {
                 Text(LocalizedStringKey(chase == nil ? "chase" : "chase_stop"))
             }

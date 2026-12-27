@@ -83,3 +83,4 @@
 "hunt_no_location" = "Attiva la posizione per cercare la bambola";
 "g_doll_h" = "Modalità genitori: Cerca la bambola del folletto";
 "g_doll_t" = "1. Nascondi una bambola del folletto nel terreno.\n2. Tieni premuto per tre secondi il pulsante genitori in alto a destra.\n3. Tocca la mappa dove si trova la bambola, poi Fine.\n4. Lascia che i bambini girino con il telefono. Il riquadro in alto dice caldo o freddo e il termometro sale dal blu al rosso fuoco man mano che si avvicinano.\nGli ultimi metri i bambini cercano con gli occhi, perché il GPS del telefono sbaglia spesso di qualche metro.";
+"status_peeking" = "Il folletto sbircia verso la strada";

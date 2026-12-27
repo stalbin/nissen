@@ -179,6 +179,7 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
             delay(when {
                 chase != null -> 100
                 NisseWalk.isMoving(settings.seed, now) -> 220
+                camera != null && StreetView.visitWeight(now).let { it > 0.0 && it < 1.0 } -> 220
                 else -> 1000
             })
         }
@@ -212,7 +213,7 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
         c != null -> c.update(
             phoneSpot, pl.radius, c.catchMeters(phone?.takeIf { it.hasAccuracy() }?.accuracy?.toDouble()), now,
         )
-        else -> NisseWalk.position(settings.seed, now)
+        else -> StreetView.position(settings.seed, now, camera, pl)
     }
 
     // Avståndet till dockan när barnen letar (för termometern)
@@ -241,7 +242,10 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
     }
     val setDoll: (Double, Double) -> Unit = { lat, lon -> doll = lat to lon; settings.doll = doll }
 
-    val legStep = NisseWalk.legStep(chase?.dashing(now) ?: NisseWalk.isMoving(settings.seed, now), now)
+    val visit = if (camera != null) StreetView.visitWeight(now) else 0.0
+    val legStep = NisseWalk.legStep(
+        chase?.dashing(now) ?: (NisseWalk.isMoving(settings.seed, now) || (visit > 0.0 && visit < 1.0)), now,
+    )
 
     Box(Modifier.fillMaxSize()) {
         if (aerial) AerialMap(
@@ -280,7 +284,7 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
         ) {
             // (i) och kugghjulet uppe till höger, alltid synliga
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Box(Modifier.weight(1f)) { StatusCard(plot, settings.seed, now, editing, chase, hunt, parentMode) }
+                Box(Modifier.weight(1f)) { StatusCard(plot, settings.seed, now, editing, chase, hunt, parentMode, peeking = visit >= 1.0) }
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     FilledTonalButton({ showGuide = true }, contentPadding = PaddingValues(0.dp), modifier = Modifier.size(44.dp)) {
                         Text("i", fontWeight = FontWeight.Bold)
@@ -297,14 +301,15 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 val cam = camera
                 val p = plot
-                if (!editing && chase == null && cam != null && p != null &&
-                    StreetView.nisseInFront(cam, p, NisseWalk.position(settings.seed, now))
-                ) {
-                    val left = StreetView.leftToday(context)
-                    StreetViewButton(left) {
-                        if (left == 0) message = noneLeft
-                        else { StreetView.countOne(context); streetOpen = true }
-                    }
+                // Gatubilden: knappen när nissen syns från vägen, annars en rad om att han är på baksidan
+                if (!editing && !parentMode && chase == null && cam != null && p != null) {
+                    if (StreetView.nisseInFront(cam, p, StreetView.position(settings.seed, now, cam, p))) {
+                        val left = StreetView.leftToday(context)
+                        StreetViewButton(left) {
+                            if (left == 0) message = noneLeft
+                            else { StreetView.countOne(context); streetOpen = true }
+                        }
+                    } else StreetViewWaiting()
                 }
                 message?.let {
                     Card(Modifier.fillMaxWidth()) {
@@ -381,7 +386,7 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
                             onClick = {
                                 if (chase != null) chase = null
                                 else if (!hasLocation) { message = chaseNoLocation; locate() }
-                                else plot?.let { chase = Chase(NisseWalk.position(settings.seed, now)) }
+                                else plot?.let { chase = Chase(StreetView.position(settings.seed, now, camera, it)) }
                             },
                             label = { Text(stringResource(if (chase != null) R.string.chase_stop else R.string.chase)) },
                         )
@@ -428,7 +433,7 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
 @Composable
 private fun StatusCard(
     plot: Plot?, seed: Int, now: Long, editing: Boolean, chase: Chase?,
-    hunt: Pair<String, String?>?, parentMode: Boolean,
+    hunt: Pair<String, String?>?, parentMode: Boolean, peeking: Boolean,
 ) {
     val text = when {
         parentMode -> stringResource(R.string.parent_mode)
@@ -437,6 +442,7 @@ private fun StatusCard(
         editing -> stringResource(R.string.move_plot)
         chase != null && now - chase.lastDash < 4000 -> stringResource(R.string.chase_fled)
         chase != null -> stringResource(R.string.chase_waiting)
+        peeking -> stringResource(R.string.status_peeking)
         else -> when (NisseWalk.state(seed, now)) {
             NisseWalk.State.WALKING -> stringResource(R.string.status_walking)
             NisseWalk.State.RESTING -> stringResource(R.string.status_resting)

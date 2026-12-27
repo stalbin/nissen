@@ -76,3 +76,6 @@ Barnen ser sedan i statusrutan hur långt telefonen är från dockan:
 | över 35 m | Iskallt |
 
 Under föräldraknappen visas en termometer som stiger från blått (iskallt, 35 m eller mer) till eldrött (dockan inom 3 m). *Varmare …* och *Kallare …* visas när avståndet har ändrats med minst 1,5 meter. GPS:en missar ofta några meter, så de sista metrarna får barnen leta med ögonen.
+
+## Nissen tittar ut mot vägen
+När Google har en gatubild nära tomten (inom 150 m) går nissen var 7:e minut fram mot vägen och tittar ut i 2 minuter. Han går dit och tillbaka på 20 sekunder och står 60 % av radien från mitten, i riktning mot platsen där Googles bil tog fotot (`StreetView.position` och `visitWeight` i båda apparna). Under tiden står det *Nissen tittar ut mot vägen*, och gatubildsknappen syns. Resten av tiden visas en rad med texten *Nissen är på baksidan av huset just nu*, så att man vet att det finns en gatubild att vänta på.

@@ -58,6 +58,35 @@ enum StreetView {
     static func bearingToPlot(_ cam: CLLocationCoordinate2D, _ plot: Plot) -> Double { bearing(meters(cam, plot.center)) }
 
     /// Nissen syns om han är närmare kameran än tomtens mitt och inte mer än 40 grader åt sidan.
+    /// Nissen tittar ut mot vägen i 2 minuter var 7:e minut; han går dit och tillbaka på 20 sekunder.
+    private static let visitPeriod = 7 * 60.0, visitLength = 2 * 60.0, visitWalk = 20.0
+
+    /// 0 = på sin vanliga runda, 1 = framme vid vägen, däremellan på väg dit eller tillbaka.
+    static func visitWeight(_ now: Date) -> Double {
+        let ms = (now.timeIntervalSince1970 * 1000).rounded(.down)
+        let t = (ms.truncatingRemainder(dividingBy: visitPeriod * 1000) + visitPeriod * 1000)
+            .truncatingRemainder(dividingBy: visitPeriod * 1000) / 1000
+        if t >= visitLength { return 0 }
+        let f = t < visitWalk ? t / visitWalk : t > visitLength - visitWalk ? (visitLength - t) / visitWalk : 1
+        return f * f * (3 - 2 * f)
+    }
+
+    /// Platsen där nissen tittar ut: 60 % av radien från mitten, mot kameran på vägen.
+    private static func frontSpot(_ cam: CLLocationCoordinate2D, _ plot: Plot) -> NisseWalk.Spot {
+        let p = meters(cam, plot.center), d = hypot(p.x, p.y)
+        return d < 1 ? NisseWalk.Spot(x: 0, y: 0) : NisseWalk.Spot(x: -p.x / d * 0.6, y: -p.y / d * 0.6)
+    }
+
+    /// Var nissen är, med besöken vid vägen när det finns en gatubild.
+    static func position(_ seed: Int32, _ now: Date, _ cam: CLLocationCoordinate2D?, _ plot: Plot?) -> NisseWalk.Spot {
+        let base = NisseWalk.position(seed, now)
+        guard let cam, let plot else { return base }
+        let w = visitWeight(now)
+        guard w > 0 else { return base }
+        let f = frontSpot(cam, plot)
+        return NisseWalk.Spot(x: base.x + (f.x - base.x) * w, y: base.y + (f.y - base.y) * w)
+    }
+
     static func nisseInFront(_ cam: CLLocationCoordinate2D, _ plot: Plot, _ spot: NisseWalk.Spot) -> Bool {
         let n = meters(cam, plot.coordinate(spot)), p = meters(cam, plot.center)
         let dn = hypot(n.x, n.y), dp = hypot(p.x, p.y)
@@ -144,7 +173,7 @@ struct StreetViewScreen: View {
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { ctx in
-            let spot = NisseWalk.position(seed, ctx.date)
+            let spot = StreetView.position(seed, ctx.date, camera, plot)
             let front = camera.map { StreetView.nisseInFront($0, plot, spot) || spot.dist > 1.0 } ?? false
             let place = front ? placement(spot) : nil
             ZStack(alignment: .topLeading) {

@@ -83,3 +83,4 @@
 "hunt_no_location" = "Zapni polohu, ať můžeš hledat panenku";
 "g_doll_h" = "Rodičovský režim: Hledej panenku skřítka";
 "g_doll_t" = "1. Schovej na pozemku panenku skřítka.\n2. Podrž tři sekundy rodičovské tlačítko vpravo nahoře.\n3. Klepni na mapu tam, kde panenka leží, a pak na Hotovo.\n4. Nech děti chodit s telefonem. Okénko nahoře říká teplo nebo zima a teploměr stoupá od modré k ohnivě červené, jak se přibližují.\nPosledních pár metrů děti hledají očima, protože GPS v telefonu se často splete o několik metrů.";
+"status_peeking" = "Skřítek vykukuje na silnici";

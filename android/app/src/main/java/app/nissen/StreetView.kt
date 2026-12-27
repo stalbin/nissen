@@ -134,6 +134,40 @@ object StreetView {
      * Nissen syns i gatubilden om han är närmare kameran än tomtens mitt (alltså på framsidan, eller ute på vägen)
      * och inte mer än 40 grader åt sidan från där kameran tittar.
      */
+    /** Nissen tittar ut mot vägen i 2 minuter var 7:e minut; han går dit och tillbaka på 20 sekunder. */
+    private const val VISIT_PERIOD = 7 * 60_000L
+    private const val VISIT_LENGTH = 2 * 60_000L
+    private const val VISIT_WALK = 20_000L
+
+    /** 0 = på sin vanliga runda, 1 = framme vid vägen, däremellan på väg dit eller tillbaka. */
+    fun visitWeight(now: Long): Double {
+        val t = Math.floorMod(now, VISIT_PERIOD)
+        if (t >= VISIT_LENGTH) return 0.0
+        val f = when {
+            t < VISIT_WALK -> t.toDouble() / VISIT_WALK
+            t > VISIT_LENGTH - VISIT_WALK -> (VISIT_LENGTH - t).toDouble() / VISIT_WALK
+            else -> 1.0
+        }
+        return f * f * (3 - 2 * f)
+    }
+
+    /** Platsen där nissen tittar ut: 60 % av radien från mitten, mot kameran på vägen. */
+    private fun frontSpot(cam: Camera, plot: Plot): NisseWalk.Spot {
+        val (px, py) = meters(cam, plot.lat, plot.lon)
+        val d = hypot(px, py)
+        return if (d < 1) NisseWalk.Spot(0.0, 0.0) else NisseWalk.Spot(-px / d * 0.6, -py / d * 0.6)
+    }
+
+    /** Var nissen är, med besöken vid vägen när det finns en gatubild. */
+    fun position(seed: Int, now: Long, cam: Camera?, plot: Plot?): NisseWalk.Spot {
+        val base = NisseWalk.position(seed, now)
+        if (cam == null || plot == null) return base
+        val w = visitWeight(now)
+        if (w <= 0.0) return base
+        val f = frontSpot(cam, plot)
+        return NisseWalk.Spot(base.x + (f.x - base.x) * w, base.y + (f.y - base.y) * w)
+    }
+
     fun nisseInFront(cam: Camera, plot: Plot, spot: NisseWalk.Spot): Boolean {
         val (nlat, nlon) = plot.toLatLon(spot)
         val (nx, ny) = meters(cam, nlat, nlon)
@@ -222,8 +256,8 @@ fun StreetViewScreen(plot: Plot, seed: Int, now: Long, onClose: () -> Unit) {
         }
     }
 
-    val spot = NisseWalk.position(seed, now)
     val loc = pano?.location
+    val spot = StreetView.position(seed, now, loc?.let { StreetView.Camera(it.position.latitude, it.position.longitude) }, plot)
     // Läses här så att nissen ritas om när kameran vrids
     check(moved >= 0)
     var feetPx: android.graphics.Point? = null
@@ -300,5 +334,21 @@ fun StreetViewButton(left: Int, onClick: () -> Unit) {
                 color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.bodySmall,
             )
         }
+    }
+}
+
+/** Syns när Google har en gatubild men nissen inte syns från vägen just nu. */
+@Composable
+fun StreetViewWaiting() {
+    Card(
+        Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.93f)),
+    ) {
+        Text(
+            stringResource(R.string.sv_behind),
+            Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }

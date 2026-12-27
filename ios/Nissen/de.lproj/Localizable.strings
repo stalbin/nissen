@@ -83,3 +83,4 @@
 "hunt_no_location" = "Schalte den Standort ein, um die Puppe zu suchen";
 "g_doll_h" = "Elternmodus: Such die Wichtelpuppe";
 "g_doll_t" = "1. Versteck eine Wichtelpuppe auf dem Grundstück.\n2. Halte die Elterntaste oben rechts drei Sekunden gedrückt.\n3. Tippe auf die Karte, wo die Puppe liegt, und dann auf Fertig.\n4. Lass die Kinder mit dem Telefon herumgehen. Das Feld oben sagt warm oder kalt, und das Thermometer steigt von Blau bis Feuerrot, je näher sie kommen.\nDie letzten Meter suchen die Kinder mit den Augen, denn das GPS im Telefon liegt oft ein paar Meter daneben.";
+"status_peeking" = "Der Wichtel späht zur Straße";

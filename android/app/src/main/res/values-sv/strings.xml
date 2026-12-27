@@ -85,4 +85,5 @@
     <string name="hunt_no_location">Slå på platsen för att leta efter dockan</string>
     <string name="g_doll_h">Föräldraläge: Leta efter nissedockan</string>
     <string name="g_doll_t">1. Göm en nissedocka på tomten.\n2. Håll föräldraknappen uppe till höger intryckt i tre sekunder.\n3. Tryck på kartan där dockan ligger och sedan på Klar.\n4. Låt barnen gå runt med telefonen. Rutan överst säger varmt eller kallt, och termometern stiger från blått till eldrött när de närmar sig.\nDe sista metrarna får barnen leta med ögonen, eftersom telefonens GPS ofta missar med några meter.</string>
+    <string name="status_peeking">Nissen tittar ut mot vägen</string>
 </resources>
