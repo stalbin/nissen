@@ -6,7 +6,17 @@ struct GuideView: View {
     let onClose: () -> Void
     @State private var atEnd = false
 
-    private let parts: [(LocalizedStringKey, LocalizedStringKey)] = [
+    /// Ikoner vid rubrikerna, samma som knapparna uppe till höger.
+    private var icons: [Int: String] {
+        var d: [Int: String] = [:]
+        for (i, p) in parts.enumerated() {
+            if p.0 == "g_doll_h" { d[i] = "figure.and.child.holdinghands" }
+            if p.0 == "g_lang_h" { d[i] = "gearshape" }
+        }
+        return d
+    }
+
+    private let parts: [(String, String)] = [
         ("g_plot_h", "g_plot_t"), ("g_nisse_h", "g_nisse_t"), ("g_trail_h", "g_trail_t"),
         ("g_close_h", "g_close_t"), ("g_sat_h", "g_sat_t"), ("g_chase_h", "g_chase_t"), ("g_doll_h", "g_doll_t"), ("g_sv_h", "g_sv_t"), ("g_lang_h", "g_lang_t"),
     ]
@@ -18,8 +28,17 @@ struct GuideView: View {
                 VStack(alignment: .leading, spacing: 14) {
                     ForEach(parts.indices, id: \.self) { i in
                         VStack(alignment: .leading, spacing: 3) {
-                            Text(parts[i].0).font(.headline)
-                            Text(parts[i].1)
+                            HStack(spacing: 8) {
+                                // Samma ikon som knappen uppe till höger, så att man ser vilken knapp det gäller
+                                if let icon = icons[i] {
+                                    Image(systemName: icon)
+                                        .foregroundStyle(Color(red: 0.70, green: 0.13, blue: 0.17))
+                                        .frame(width: 36, height: 36)
+                                        .background(Color(.secondarySystemBackground), in: Circle())
+                                }
+                                Text(LocalizedStringKey(parts[i].0)).font(.headline)
+                            }
+                            Text(LocalizedStringKey(parts[i].1))
                         }
                         .id(i)
                     }

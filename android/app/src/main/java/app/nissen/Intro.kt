@@ -26,6 +26,8 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.unit.sp
@@ -81,7 +83,20 @@ fun GuideDialog(onAbout: () -> Unit, onClose: () -> Unit) {
             Box {
                 Column(Modifier.verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     for ((h, t) in parts) Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(stringResource(h), fontWeight = FontWeight.SemiBold)
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            // Samma ikon som knappen uppe till höger, så att man ser vilken knapp det gäller
+                            val icon = when (h) {
+                                R.string.g_doll_h -> "👪"
+                                R.string.g_lang_h -> "⚙"
+                                else -> null
+                            }
+                            if (icon != null) Box(
+                                Modifier.padding(end = 8.dp).size(36.dp)
+                                    .background(MaterialTheme.colorScheme.secondaryContainer, CircleShape),
+                                contentAlignment = Alignment.Center,
+                            ) { Text(icon) }
+                            Text(stringResource(h), fontWeight = FontWeight.SemiBold)
+                        }
                         Text(stringResource(t), style = MaterialTheme.typography.bodyMedium)
                     }
                     Spacer(Modifier.height(40.dp))
