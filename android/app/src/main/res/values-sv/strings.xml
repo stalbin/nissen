@@ -8,7 +8,7 @@
     <string name="status_sleeping">Nissen tar sig en tupplur</string>
     <string name="pretend">Men nissen vill inte bli sedd</string>
     <string name="first_hint">Var bor din nisse? Tryck på Min plats eller peka ut tomten på kartan.</string>
-    <string name="move_plot">Flytta tomten</string>
+    <string name="move_plot">Flytta centrum</string>
     <string name="edit_hint">Tryck på kartan där tomten ligger och dra i reglaget för att ändra storleken.</string>
     <string name="size">Radie: %1$d m</string>
     <string name="my_location">Min plats</string>
@@ -17,7 +17,7 @@
     <string name="close">Stäng</string>
     <string name="no_location">Platsen gick inte att hämta. Tryck i stället på kartan där tomten ligger.</string>
     <string name="about_title">Om Nissen</string>
-    <string name="about_text">I den nordiska folktron är nissen, eller tomten, gårdens vakare. Han är en liten gråskäggig gubbe, inte större än ett barn, i grå kläder och röd luva. Han bor i ladugården eller på höskullen och sköter om djuren och gården, mest om natten när alla andra sover.\n\nNissen är stark och hjälpsam så länge man visar honom respekt. Han tycker om ordning och tystnad och tål inte svordomar, slarv eller att någon är elak mot djuren. På julafton ska han ha en skål gröt med en klick smör. Glömmer man smöret kan han bli riktigt arg. Då kan han knyta ihop korna i svansarna, gömma saker eller ta med sig lyckan från gården.\n\nFörr trodde man att tomten var den som först röjde marken där gården ligger. Under 1800-talet blev han också jultomte, bland annat genom Viktor Rydbergs dikt Tomten och Jenny Nyströms julkort.\n\nNissen vill inte bli sedd. Men appen visar var han kanske är just nu. Han rör sig mest när det är mörkt, vilar ibland, sover på dagen och smiter ibland ut en bit utanför tomten. Försöker du smyga dig på honom springer han sin väg.</string>
+    <string name="about_text">I den nordiska folktron är nissen, eller tomtenissen, gårdens vakare. Han är en liten gråskäggig gubbe, inte större än ett barn, i grå kläder och röd luva. Han bor i ladugården eller på höskullen och sköter om djuren och gården, mest om natten när alla andra sover.\n\nNissen är stark och hjälpsam så länge man visar honom respekt. Han tycker om ordning och tystnad och tål inte svordomar, slarv eller att någon är elak mot djuren. På julafton ska han ha en skål gröt med en klick smör. Glömmer man smöret kan han bli riktigt arg. Då kan han knyta ihop korna i svansarna, gömma saker eller ta med sig lyckan från gården.\n\nFörr trodde man att tomtenissen var den som först röjde marken där gården ligger. Under 1800-talet blev han också jultomte, bland annat genom Viktor Rydbergs dikt Tomten och Jenny Nyströms julkort.\n\nNissen vill inte bli sedd. Men appen visar var han kanske är just nu. Han rör sig mest när det är mörkt, vilar ibland, sover på dagen och smiter ibland ut en bit utanför tomten. Försöker du smyga dig på honom springer han sin väg.</string>
     <string name="about_privacy">Platsen används bara i telefonen för att lägga tomten på kartan. För gatubilden skickas tomtens läge till Google. Karta © OpenStreetMap-bidragsgivare, OpenFreeMap. Gatubild © Google.</string>
     <string name="sv_button">Nissen syns i gatubilden!</string>
     <string name="sv_left">%1$d kvar i dag</string>
@@ -47,7 +47,7 @@
     <string name="welcome_ok">Sätt igång</string>
     <string name="guide_title">Så fungerar Nissen</string>
     <string name="g_plot_h">Tomten</string>
-    <string name="g_plot_t">Första gången lägger appen tomten där du står. Med Flytta tomten pekar du ut den på kartan och ändrar storleken med reglaget.</string>
+    <string name="g_plot_t">Första gången lägger appen tomten där du står. Med Flytta centrum pekar du ut den på kartan och ändrar storleken med reglaget.</string>
     <string name="g_nisse_h">Nissen</string>
     <string name="g_nisse_t">Figuren med röd luva är nissen. Han rör sig mest när det är mörkt, vilar ibland, sover mitt på dagen och smiter ibland ut en bit utanför tomten. Rutan överst berättar vad han gör.</string>
     <string name="g_trail_h">Spår</string>
