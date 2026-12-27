@@ -42,4 +42,27 @@
     <string name="chase_no_location">Włącz lokalizację, aby gonić skrzata</string>
     <string name="chase_count">Prawie złapany: %1$d</string>
     <string name="close_up">Blisko skrzata</string>
+    <string name="welcome_title">Witaj w Nissen</string>
+    <string name="welcome_text">Nissen pokazuje, gdzie skrzat z gospodarstwa może teraz dreptać po twojej działce, a ty możesz spróbować się do niego podkraść.\n\nPierwsze trzy doby są bezpłatne. Potem Nissen kosztuje %1$s rocznie. To subskrypcja w sklepie z aplikacjami, która odnawia się automatycznie co roku, dopóki jej nie anulujesz. Po okresie próbnym decyzja o subskrypcji należy do ciebie.</string>
+    <string name="welcome_ok">Zaczynamy</string>
+    <string name="guide_title">Jak działa Nissen</string>
+    <string name="g_plot_h">Działka</string>
+    <string name="g_plot_t">Za pierwszym razem aplikacja umieszcza działkę tam, gdzie stoisz. Przyciskiem Przesuń działkę wskazujesz ją na mapie i zmieniasz jej wielkość suwakiem.</string>
+    <string name="g_nisse_h">Skrzat</string>
+    <string name="g_nisse_t">Postać w czerwonej czapce to skrzat. Porusza się głównie po zmroku, czasem odpoczywa, w południe śpi, a czasem wymyka się kawałek poza działkę. Okienko u góry mówi, co robi.</string>
+    <string name="g_trail_h">Ślady</string>
+    <string name="g_trail_t">Pokazuje, którędy skrzat chodził przez ostatnie trzy godziny.</string>
+    <string name="g_close_h">Blisko skrzata</string>
+    <string name="g_close_t">Przybliża mapę tak, że widzisz około dziesięciu metrów wokół skrzata, a mapa podąża za nim.</string>
+    <string name="g_chase_h">Goń skrzata</string>
+    <string name="g_chase_t">Niebieska kropka to twój telefon. Dotknij Goń skrzata i idź w jego stronę. Stoi w miejscu, dopóki nie podejdziesz naprawdę blisko, a wtedy umyka kawałek dalej.</string>
+    <string name="g_sv_h">Widok ulicy</string>
+    <string name="g_sv_t">Gdy skrzat jest przed domem, możesz go zobaczyć w widoku ulicy Google, najwyżej dwa razy dziennie.</string>
+    <string name="g_lang_h">Język</string>
+    <string name="g_lang_t">Kołem zębatym wybierasz język. W przeciwnym razie używany jest język telefonu.</string>
+    <string name="guide_ok">Rozumiem</string>
+    <string name="about_button">O skrzacie</string>
+    <string name="settings_title">Ustawienia</string>
+    <string name="language">Język</string>
+    <string name="system_language">Język telefonu</string>
 </resources>

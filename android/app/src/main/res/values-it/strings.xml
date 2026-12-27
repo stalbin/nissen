@@ -42,4 +42,27 @@
     <string name="chase_no_location">Attiva la posizione per dare la caccia al folletto</string>
     <string name="chase_count">Quasi preso: %1$d</string>
     <string name="close_up">Vicino al folletto</string>
+    <string name="welcome_title">Benvenuto in Nissen</string>
+    <string name="welcome_text">Nissen mostra dove il folletto della fattoria potrebbe gironzolare sul tuo terreno in questo momento, e puoi provare ad avvicinarti di soppiatto.\n\nI primi tre giorni sono gratuiti. Poi Nissen costa %1$s all\'anno. È un abbonamento nello store delle app che si rinnova automaticamente ogni anno finché non lo annulli. Alla fine della prova decidi tu se abbonarti.</string>
+    <string name="welcome_ok">Cominciamo</string>
+    <string name="guide_title">Come funziona Nissen</string>
+    <string name="g_plot_h">Il terreno</string>
+    <string name="g_plot_t">La prima volta l\'app mette il terreno dove ti trovi. Con Sposta il terreno lo indichi sulla mappa e ne cambi la dimensione con il cursore.</string>
+    <string name="g_nisse_h">Il folletto</string>
+    <string name="g_nisse_t">La figura con il berretto rosso è il folletto. Si muove soprattutto col buio, ogni tanto si riposa, dorme a metà giornata e a volte sgattaiola un po\' fuori dal terreno. Il riquadro in alto ti dice cosa sta facendo.</string>
+    <string name="g_trail_h">Tracce</string>
+    <string name="g_trail_t">Mostra dove è passato il folletto nelle ultime tre ore.</string>
+    <string name="g_close_h">Vicino al folletto</string>
+    <string name="g_close_t">Ingrandisce in modo che tu veda circa dieci metri intorno al folletto, e la mappa lo segue.</string>
+    <string name="g_chase_h">Caccia al folletto</string>
+    <string name="g_chase_t">Il punto blu è il tuo telefono. Tocca Caccia al folletto e cammina verso di lui. Resta fermo finché non sei vicinissimo, poi scappa un po\' più in là.</string>
+    <string name="g_sv_h">Vista stradale</string>
+    <string name="g_sv_t">Quando il folletto è davanti alla casa, puoi vederlo nella vista stradale di Google, al massimo due volte al giorno.</string>
+    <string name="g_lang_h">Lingua</string>
+    <string name="g_lang_t">Con la rotella scegli la lingua. Altrimenti si usa la lingua del telefono.</string>
+    <string name="guide_ok">Ho capito</string>
+    <string name="about_button">Sul folletto</string>
+    <string name="settings_title">Impostazioni</string>
+    <string name="language">Lingua</string>
+    <string name="system_language">Lingua del telefono</string>
 </resources>

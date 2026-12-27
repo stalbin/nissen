@@ -23,6 +23,10 @@ struct NissenView: View {
     @State private var editing = Settings.plot == nil
     @State private var showTrail = Settings.showTrail
     @State private var showAbout = false
+    @State private var showGuide = false
+    @State private var showSettings = false
+    // Första gången: välkomstrutan och sedan introduktionen
+    @State private var showWelcome = !Settings.welcomed
     @State private var message: String?
     @State private var camera: MapCameraPosition = .region(MKCoordinateRegion(
         center: CLLocationCoordinate2D(latitude: 62, longitude: 15),
@@ -68,7 +72,7 @@ struct NissenView: View {
             }
         }
         .onAppear {
-            if let p = plot { focus(p, animated: false) } else { locator.request() }
+            if let p = plot { focus(p, animated: false) } else if !showWelcome { locator.request() }
             locator.startLive()
         }
         // Telefonens position följs bara medan appen syns
@@ -81,6 +85,15 @@ struct NissenView: View {
             if failed { message = String(localized: "no_location"); editing = true }
         }
         .sheet(isPresented: $showAbout) { about }
+        .sheet(isPresented: $showGuide, onDismiss: { if plot == nil { locator.request() } }) {
+            GuideView(onAbout: { showGuide = false; DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { showAbout = true } }) { showGuide = false }
+        }
+        .sheet(isPresented: $showSettings) { LanguageView() }
+        .alert(Text("welcome_title"), isPresented: $showWelcome) {
+            Button("welcome_ok") { Settings.welcomed = true; showGuide = true }
+        } message: {
+            Text(String(format: String(localized: "welcome_text"), store.price))
+        }
         .fullScreenCover(isPresented: $streetOpen) {
             if let p = plot { StreetViewScreen(plot: p, seed: seed) { streetOpen = false } }
         }
@@ -253,7 +266,9 @@ struct NissenView: View {
                 }
                 .toggleStyle(.button).buttonStyle(.bordered)
             }
-            Button { showAbout = true } label: { Image(systemName: "info.circle") }
+            Button { showGuide = true } label: { Image(systemName: "info.circle") }
+                .buttonStyle(.bordered)
+            Button { showSettings = true } label: { Image(systemName: "gearshape") }
                 .buttonStyle(.bordered)
         }
         }

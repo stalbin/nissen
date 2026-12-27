@@ -42,4 +42,27 @@
     <string name="chase_no_location">Zet je locatie aan om op de kabouter te jagen</string>
     <string name="chase_count">Bijna gevangen: %1$d</string>
     <string name="close_up">Dicht bij de kabouter</string>
+    <string name="welcome_title">Welkom bij Nissen</string>
+    <string name="welcome_text">Nissen laat zien waar de kabouter van de boerderij nu misschien over je erf scharrelt, en je kunt proberen hem te besluipen.\n\nDe eerste drie dagen zijn gratis. Daarna kost Nissen %1$s per jaar. Het is een abonnement in de appwinkel dat elk jaar automatisch wordt verlengd totdat je het opzegt. Als de proefperiode voorbij is, beslis je zelf of je een abonnement wilt.</string>
+    <string name="welcome_ok">Aan de slag</string>
+    <string name="guide_title">Zo werkt Nissen</string>
+    <string name="g_plot_h">Het erf</string>
+    <string name="g_plot_t">De eerste keer zet de app het erf waar je staat. Met Erf verplaatsen wijs je het aan op de kaart en stel je met de schuifregelaar de grootte in.</string>
+    <string name="g_nisse_h">De kabouter</string>
+    <string name="g_nisse_t">Het figuurtje met de rode muts is de kabouter. Hij is vooral in het donker op pad, rust af en toe, slaapt midden op de dag en glipt soms een stukje buiten het erf. Het vak bovenaan vertelt wat hij doet.</string>
+    <string name="g_trail_h">Sporen</string>
+    <string name="g_trail_t">Laat zien waar de kabouter de afgelopen drie uur heeft gelopen.</string>
+    <string name="g_close_h">Dicht bij de kabouter</string>
+    <string name="g_close_t">Zoomt in zodat je ongeveer tien meter rond de kabouter ziet, en de kaart volgt hem.</string>
+    <string name="g_chase_h">Jaag op de kabouter</string>
+    <string name="g_chase_t">De blauwe stip is je telefoon. Tik op Jaag op de kabouter en loop naar hem toe. Hij blijft staan tot je heel dichtbij bent, en dan glipt hij een stukje weg.</string>
+    <string name="g_sv_h">Straatbeeld</string>
+    <string name="g_sv_t">Als de kabouter aan de voorkant van het huis is, kun je hem zien in het straatbeeld van Google, hooguit twee keer per dag.</string>
+    <string name="g_lang_h">Taal</string>
+    <string name="g_lang_t">Met het tandwiel kies je de taal. Anders wordt de taal van de telefoon gebruikt.</string>
+    <string name="guide_ok">Begrepen</string>
+    <string name="about_button">Over de kabouter</string>
+    <string name="settings_title">Instellingen</string>
+    <string name="language">Taal</string>
+    <string name="system_language">Taal van de telefoon</string>
 </resources>

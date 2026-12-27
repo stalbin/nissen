@@ -42,4 +42,27 @@
     <string name="chase_no_location">Ota sijainti käyttöön jahdataksesi tonttua</string>
     <string name="chase_count">Melkein kiinni: %1$d</string>
     <string name="close_up">Lähellä tonttua</string>
+    <string name="welcome_title">Tervetuloa Nisseniin</string>
+    <string name="welcome_text">Nissen näyttää, missä talon tonttu ehkä tassuttelee tontillasi juuri nyt, ja voit yrittää hiipiä hänen luokseen.\n\nKolme ensimmäistä vuorokautta ovat ilmaisia. Sen jälkeen Nissen maksaa %1$s vuodessa. Se on sovelluskaupan tilaus, joka uusiutuu automaattisesti joka vuosi, kunnes peruutat sen. Kun kokeilujakso päättyy, päätät itse, haluatko tilata.</string>
+    <string name="welcome_ok">Aloitetaan</string>
+    <string name="guide_title">Näin Nissen toimii</string>
+    <string name="g_plot_h">Tontti</string>
+    <string name="g_plot_t">Ensimmäisellä kerralla sovellus sijoittaa tontin siihen, missä seisot. Painikkeella Siirrä tonttia osoitat sen kartalta ja muutat kokoa liukusäätimellä.</string>
+    <string name="g_nisse_h">Tonttu</string>
+    <string name="g_nisse_t">Punamyssyinen hahmo on tonttu. Hän liikkuu enimmäkseen pimeällä, lepää välillä, nukkuu keskipäivällä ja livahtaa joskus vähän tontin ulkopuolelle. Ylhäällä oleva ruutu kertoo, mitä hän tekee.</string>
+    <string name="g_trail_h">Jäljet</string>
+    <string name="g_trail_t">Näyttää, missä tonttu on kulkenut viimeisten kolmen tunnin aikana.</string>
+    <string name="g_close_h">Lähellä tonttua</string>
+    <string name="g_close_t">Lähentää niin, että näet noin kymmenen metriä tontun ympäriltä, ja kartta seuraa häntä.</string>
+    <string name="g_chase_h">Jahtaa tonttua</string>
+    <string name="g_chase_t">Sininen piste on puhelimesi. Napauta Jahtaa tonttua ja kävele häntä kohti. Hän pysyy paikallaan, kunnes olet aivan lähellä, ja silloin hän livahtaa vähän kauemmas.</string>
+    <string name="g_sv_h">Katunäkymä</string>
+    <string name="g_sv_t">Kun tonttu on talon etupuolella, voit nähdä hänet Googlen katunäkymässä, enintään kaksi kertaa päivässä.</string>
+    <string name="g_lang_h">Kieli</string>
+    <string name="g_lang_t">Hammasrattaasta valitset kielen. Muuten käytetään puhelimen kieltä.</string>
+    <string name="guide_ok">Selvä</string>
+    <string name="about_button">Tietoa tontusta</string>
+    <string name="settings_title">Asetukset</string>
+    <string name="language">Kieli</string>
+    <string name="system_language">Puhelimen kieli</string>
 </resources>

@@ -4,10 +4,13 @@ import SwiftUI
 
 @main
 struct NissenApp: App {
-    init() { StreetView.start() }
+    @AppStorage("lang") private var lang = ""
+
+    init() { AppLanguage.apply(); StreetView.start() }
 
     var body: some Scene {
-        WindowGroup { ContentView() }
+        // id(lang) bygger om alla vyer när språket byts, så att texterna laddas på nytt
+        WindowGroup { ContentView().id(lang).environment(\.locale, AppLanguage.locale) }
     }
 }
 
@@ -59,6 +62,12 @@ enum Settings {
                 d.removeObject(forKey: "lat"); d.removeObject(forKey: "lon")
             }
         }
+    }
+
+    /// Om välkomstrutan har visats.
+    static var welcomed: Bool {
+        get { d.bool(forKey: "welcomed") }
+        set { d.set(newValue, forKey: "welcomed") }
     }
 
     static var showTrail: Bool {

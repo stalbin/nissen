@@ -42,4 +42,27 @@
     <string name="chase_no_location">Active la localisation pour chasser le lutin</string>
     <string name="chase_count">Presque attrapé : %1$d</string>
     <string name="close_up">Près du lutin</string>
+    <string name="welcome_title">Bienvenue dans Nissen</string>
+    <string name="welcome_text">Nissen montre où le lutin de la ferme trottine peut-être sur ton terrain en ce moment, et tu peux essayer de t\'approcher de lui en douce.\n\nLes trois premiers jours sont gratuits. Ensuite, Nissen coûte %1$s par an. C\'est un abonnement dans la boutique d\'applis, renouvelé automatiquement chaque année jusqu\'à ce que tu le résilies. À la fin de l\'essai, c\'est toi qui décides si tu veux t\'abonner.</string>
+    <string name="welcome_ok">C\'est parti</string>
+    <string name="guide_title">Comment fonctionne Nissen</string>
+    <string name="g_plot_h">Le terrain</string>
+    <string name="g_plot_t">La première fois, l\'appli place le terrain là où tu te trouves. Avec Déplacer le terrain, tu l\'indiques sur la carte et tu règles sa taille avec le curseur.</string>
+    <string name="g_nisse_h">Le lutin</string>
+    <string name="g_nisse_t">Le personnage au bonnet rouge, c\'est le lutin. Il se déplace surtout quand il fait noir, se repose de temps en temps, dort en milieu de journée et se faufile parfois un peu hors du terrain. Le cadre en haut indique ce qu\'il fait.</string>
+    <string name="g_trail_h">Traces</string>
+    <string name="g_trail_t">Montre où le lutin est passé ces trois dernières heures.</string>
+    <string name="g_close_h">Près du lutin</string>
+    <string name="g_close_t">Zoome pour que tu voies environ dix mètres autour du lutin, et la carte le suit.</string>
+    <string name="g_chase_h">Chasser le lutin</string>
+    <string name="g_chase_t">Le point bleu, c\'est ton téléphone. Touche Chasser le lutin et marche vers lui. Il reste sur place jusqu\'à ce que tu sois tout près, puis il file un peu plus loin.</string>
+    <string name="g_sv_h">Vue de la rue</string>
+    <string name="g_sv_t">Quand le lutin est devant la maison, tu peux le voir dans la vue de la rue de Google, deux fois par jour au maximum.</string>
+    <string name="g_lang_h">Langue</string>
+    <string name="g_lang_t">Choisis la langue avec la roue dentée. Sinon, la langue du téléphone est utilisée.</string>
+    <string name="guide_ok">Compris</string>
+    <string name="about_button">À propos du lutin</string>
+    <string name="settings_title">Réglages</string>
+    <string name="language">Langue</string>
+    <string name="system_language">Langue du téléphone</string>
 </resources>

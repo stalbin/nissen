@@ -42,4 +42,27 @@
     <string name="chase_no_location">Zapni polohu, ať můžeš honit skřítka</string>
     <string name="chase_count">Skoro chycen: %1$d</string>
     <string name="close_up">Blízko skřítka</string>
+    <string name="welcome_title">Vítej v aplikaci Nissen</string>
+    <string name="welcome_text">Nissen ukazuje, kde se skřítek ze statku možná právě teď prochází po tvém pozemku, a ty se k němu můžeš zkusit připlížit.\n\nPrvní tři dny jsou zdarma. Potom stojí Nissen %1$s ročně. Je to předplatné v obchodě s aplikacemi, které se každý rok automaticky obnovuje, dokud ho nezrušíš. Po skončení zkušebního období je na tobě, jestli si ho předplatíš.</string>
+    <string name="welcome_ok">Jdeme na to</string>
+    <string name="guide_title">Jak Nissen funguje</string>
+    <string name="g_plot_h">Pozemek</string>
+    <string name="g_plot_t">Poprvé aplikace umístí pozemek tam, kde stojíš. Tlačítkem Přesunout pozemek ho ukážeš na mapě a posuvníkem změníš jeho velikost.</string>
+    <string name="g_nisse_h">Skřítek</string>
+    <string name="g_nisse_t">Postavička s červenou čepicí je skřítek. Pohybuje se hlavně za tmy, občas si odpočine, v poledne spí a někdy vyklouzne kousek za pozemek. Okénko nahoře říká, co právě dělá.</string>
+    <string name="g_trail_h">Stopy</string>
+    <string name="g_trail_t">Ukazuje, kudy skřítek chodil za poslední tři hodiny.</string>
+    <string name="g_close_h">Blízko skřítka</string>
+    <string name="g_close_t">Přiblíží mapu tak, že vidíš asi deset metrů kolem skřítka, a mapa ho sleduje.</string>
+    <string name="g_chase_h">Honit skřítka</string>
+    <string name="g_chase_t">Modrá tečka je tvůj telefon. Klepni na Honit skřítka a jdi k němu. Stojí na místě, dokud nejsi opravdu blízko, a pak kousek uteče.</string>
+    <string name="g_sv_h">Pohled z ulice</string>
+    <string name="g_sv_t">Když je skřítek před domem, můžeš ho vidět v pohledu z ulice od Googlu, nejvýš dvakrát denně.</string>
+    <string name="g_lang_h">Jazyk</string>
+    <string name="g_lang_t">Ozubeným kolečkem vybereš jazyk. Jinak se použije jazyk telefonu.</string>
+    <string name="guide_ok">Rozumím</string>
+    <string name="about_button">O skřítkovi</string>
+    <string name="settings_title">Nastavení</string>
+    <string name="language">Jazyk</string>
+    <string name="system_language">Jazyk telefonu</string>
 </resources>

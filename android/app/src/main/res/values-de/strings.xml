@@ -42,4 +42,27 @@
     <string name="chase_no_location">Schalte den Standort ein, um den Wichtel zu jagen</string>
     <string name="chase_count">Fast gefangen: %1$d</string>
     <string name="close_up">Nah am Wichtel</string>
+    <string name="welcome_title">Willkommen bei Nissen</string>
+    <string name="welcome_text">Nissen zeigt, wo der Hofwichtel vielleicht gerade über dein Grundstück tappt, und du kannst versuchen, dich an ihn heranzuschleichen.\n\nDie ersten drei Tage sind kostenlos. Danach kostet Nissen %1$s pro Jahr. Es ist ein Abo im App-Store, das sich jedes Jahr automatisch verlängert, bis du es kündigst. Wenn der Test vorbei ist, entscheidest du selbst, ob du abonnieren möchtest.</string>
+    <string name="welcome_ok">Los geht\'s</string>
+    <string name="guide_title">So funktioniert Nissen</string>
+    <string name="g_plot_h">Das Grundstück</string>
+    <string name="g_plot_t">Beim ersten Mal setzt die App das Grundstück dorthin, wo du stehst. Mit Grundstück verschieben zeigst du es auf der Karte und änderst mit dem Regler die Größe.</string>
+    <string name="g_nisse_h">Der Wichtel</string>
+    <string name="g_nisse_t">Die Figur mit der roten Mütze ist der Wichtel. Er ist vor allem im Dunkeln unterwegs, ruht sich ab und zu aus, schläft mittags und schlüpft manchmal ein Stück aus dem Grundstück hinaus. Das Feld oben sagt dir, was er gerade tut.</string>
+    <string name="g_trail_h">Spuren</string>
+    <string name="g_trail_t">Zeigt, wo der Wichtel in den letzten drei Stunden gegangen ist.</string>
+    <string name="g_close_h">Nah am Wichtel</string>
+    <string name="g_close_t">Zoomt so weit hinein, dass du etwa zehn Meter um den Wichtel siehst, und die Karte folgt ihm.</string>
+    <string name="g_chase_h">Wichtel jagen</string>
+    <string name="g_chase_t">Der blaue Punkt ist dein Telefon. Tippe auf Wichtel jagen und geh auf ihn zu. Er bleibt stehen, bis du ganz nah bist, und dann huscht er ein Stück davon.</string>
+    <string name="g_sv_h">Straßenansicht</string>
+    <string name="g_sv_t">Wenn der Wichtel vor dem Haus ist, kannst du ihn in Googles Straßenansicht sehen, höchstens zweimal am Tag.</string>
+    <string name="g_lang_h">Sprache</string>
+    <string name="g_lang_t">Mit dem Zahnrad wählst du die Sprache. Sonst wird die Sprache des Telefons verwendet.</string>
+    <string name="guide_ok">Verstanden</string>
+    <string name="about_button">Über den Wichtel</string>
+    <string name="settings_title">Einstellungen</string>
+    <string name="language">Sprache</string>
+    <string name="system_language">Sprache des Telefons</string>
 </resources>

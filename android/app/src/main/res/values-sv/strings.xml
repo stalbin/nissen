@@ -42,4 +42,27 @@
     <string name="chase_no_location">Slå på platsen för att jaga nissen</string>
     <string name="chase_count">Nästan fångad: %1$d</string>
     <string name="close_up">Nära nissen</string>
+    <string name="welcome_title">Välkommen till Nissen</string>
+    <string name="welcome_text">Nissen visar var gårdens nisse kanske tassar runt på din tomt just nu, och du kan försöka smyga dig på honom.\n\nDe första tre dygnen är gratis. Sedan kostar Nissen %1$s per år. Det är en prenumeration i appbutiken som förnyas automatiskt varje år tills du avslutar den. När provperioden är slut väljer du själv om du vill prenumerera.</string>
+    <string name="welcome_ok">Sätt igång</string>
+    <string name="guide_title">Så fungerar Nissen</string>
+    <string name="g_plot_h">Tomten</string>
+    <string name="g_plot_t">Första gången lägger appen tomten där du står. Med Flytta tomten pekar du ut den på kartan och ändrar storleken med reglaget.</string>
+    <string name="g_nisse_h">Nissen</string>
+    <string name="g_nisse_t">Figuren med röd luva är nissen. Han rör sig mest när det är mörkt, vilar ibland, sover mitt på dagen och smiter ibland ut en bit utanför tomten. Rutan överst berättar vad han gör.</string>
+    <string name="g_trail_h">Spår</string>
+    <string name="g_trail_t">Visar var nissen gått de senaste tre timmarna.</string>
+    <string name="g_close_h">Nära nissen</string>
+    <string name="g_close_t">Zoomar in så att du ser ungefär tio meter runt nissen, och kartan följer honom.</string>
+    <string name="g_chase_h">Jaga nissen</string>
+    <string name="g_chase_t">Den blå pricken är din telefon. Tryck på Jaga nissen och gå mot honom. Han står kvar tills du är riktigt nära, och då smiter han iväg en bit.</string>
+    <string name="g_sv_h">Gatubilden</string>
+    <string name="g_sv_t">När nissen är på framsidan av huset kan du se honom i Googles gatubild, högst två gånger per dag.</string>
+    <string name="g_lang_h">Språk</string>
+    <string name="g_lang_t">Med kugghjulet väljer du språk. Annars används telefonens språk.</string>
+    <string name="guide_ok">Uppfattat</string>
+    <string name="about_button">Om nissen</string>
+    <string name="settings_title">Inställningar</string>
+    <string name="language">Språk</string>
+    <string name="system_language">Telefonens språk</string>
 </resources>

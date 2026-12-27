@@ -92,6 +92,10 @@ private const val CLOSE_UP_M = 12.0
 class MainActivity : ComponentActivity() {
     private lateinit var billing: Billing
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLanguage.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -130,6 +134,10 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
     var editing by remember { mutableStateOf(false) }
     var showTrail by remember { mutableStateOf(settings.showTrail) }
     var showAbout by remember { mutableStateOf(false) }
+    // Första gången: välkomstrutan och sedan introduktionen
+    var showWelcome by remember { mutableStateOf(!settings.welcomed) }
+    var showGuide by remember { mutableStateOf(false) }
+    var showSettings by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     var chase by remember { mutableStateOf<Chase?>(null) }
@@ -279,7 +287,8 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
                             onClick = { showTrail = !showTrail; settings.showTrail = showTrail },
                             label = { Text(stringResource(R.string.trail)) },
                         )
-                        FilledTonalButton({ showAbout = true }) { Text("i") }
+                        FilledTonalButton({ showGuide = true }) { Text("i") }
+                        FilledTonalButton({ showSettings = true }) { Text("⚙") }
                     }
                 }
             }
@@ -289,7 +298,16 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
     plot?.let { p -> if (streetOpen) StreetViewScreen(p, settings.seed, now) { streetOpen = false } }
 
     // Första gången: fråga efter platsen så att tomten hamnar rätt
-    LaunchedEffect(Unit) { if (plot == null) { editing = true; locate() } }
+    // (väntar tills välkomstrutan och introduktionen är stängda)
+    LaunchedEffect(showWelcome, showGuide) {
+        if (!showWelcome && !showGuide && plot == null && !editing) { editing = true; locate() }
+    }
+
+    if (showWelcome) WelcomeDialog(price ?: "1 €") {
+        showWelcome = false; settings.welcomed = true; showGuide = true
+    }
+    if (showGuide) GuideDialog(onAbout = { showGuide = false; showAbout = true }) { showGuide = false }
+    if (showSettings) LanguageDialog { showSettings = false }
 
     if (showAbout) AlertDialog(
         onDismissRequest = { showAbout = false },

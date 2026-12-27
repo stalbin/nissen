@@ -42,4 +42,27 @@
     <string name="chase_no_location">Slå på posisjon for å jakte på nissen</string>
     <string name="chase_count">Nesten fanget: %1$d</string>
     <string name="close_up">Nær nissen</string>
+    <string name="welcome_title">Velkommen til Nissen</string>
+    <string name="welcome_text">Nissen viser hvor gårdsnissen kanskje tusler rundt på tomten din akkurat nå, og du kan prøve å snike deg innpå ham.\n\nDe tre første døgnene er gratis. Deretter koster Nissen %1$s per år. Det er et abonnement i appbutikken som fornyes automatisk hvert år til du avslutter det. Når prøveperioden er over, velger du selv om du vil abonnere.</string>
+    <string name="welcome_ok">Sett i gang</string>
+    <string name="guide_title">Slik fungerer Nissen</string>
+    <string name="g_plot_h">Tomten</string>
+    <string name="g_plot_t">Første gang legger appen tomten der du står. Med Flytt tomten peker du den ut på kartet og endrer størrelsen med glidebryteren.</string>
+    <string name="g_nisse_h">Nissen</string>
+    <string name="g_nisse_t">Figuren med rød lue er nissen. Han beveger seg mest når det er mørkt, hviler innimellom, sover midt på dagen og sniker seg av og til litt utenfor tomten. Ruten øverst forteller hva han gjør.</string>
+    <string name="g_trail_h">Spor</string>
+    <string name="g_trail_t">Viser hvor nissen har gått de siste tre timene.</string>
+    <string name="g_close_h">Nær nissen</string>
+    <string name="g_close_t">Zoomer inn så du ser omtrent ti meter rundt nissen, og kartet følger ham.</string>
+    <string name="g_chase_h">Jakt på nissen</string>
+    <string name="g_chase_t">Den blå prikken er telefonen din. Trykk på Jakt på nissen og gå mot ham. Han står stille til du er skikkelig nær, og da smetter han unna et stykke.</string>
+    <string name="g_sv_h">Gatebildet</string>
+    <string name="g_sv_t">Når nissen er på forsiden av huset, kan du se ham i Googles gatebilde, høyst to ganger per dag.</string>
+    <string name="g_lang_h">Språk</string>
+    <string name="g_lang_t">Med tannhjulet velger du språk. Ellers brukes telefonens språk.</string>
+    <string name="guide_ok">Skjønner</string>
+    <string name="about_button">Om nissen</string>
+    <string name="settings_title">Innstillinger</string>
+    <string name="language">Språk</string>
+    <string name="system_language">Telefonens språk</string>
 </resources>

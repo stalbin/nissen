@@ -42,4 +42,27 @@
     <string name="chase_no_location">Kveiktu á staðsetningu til að elta búálfinn</string>
     <string name="chase_count">Næstum náð: %1$d</string>
     <string name="close_up">Nálægt búálfinum</string>
+    <string name="welcome_title">Velkomin í Nissen</string>
+    <string name="welcome_text">Nissen sýnir hvar búálfurinn á bænum gæti verið að læðast um lóðina þína einmitt núna, og þú getur reynt að læðast að honum.\n\nFyrstu þrír sólarhringarnir eru ókeypis. Eftir það kostar Nissen %1$s á ári. Þetta er áskrift í appversluninni sem endurnýjast sjálfkrafa á hverju ári þar til þú segir henni upp. Þegar prufutímanum lýkur ræður þú hvort þú vilt gerast áskrifandi.</string>
+    <string name="welcome_ok">Byrjum</string>
+    <string name="guide_title">Svona virkar Nissen</string>
+    <string name="g_plot_h">Lóðin</string>
+    <string name="g_plot_t">Í fyrsta sinn setur appið lóðina þar sem þú stendur. Með Færa lóðina bendir þú á hana á kortinu og breytir stærðinni með sleðanum.</string>
+    <string name="g_nisse_h">Búálfurinn</string>
+    <string name="g_nisse_t">Myndin með rauðu húfuna er búálfurinn. Hann er mest á ferli þegar dimmt er, hvílir sig inn á milli, sefur um miðjan dag og laumast stundum aðeins út fyrir lóðina. Reiturinn efst segir hvað hann er að gera.</string>
+    <string name="g_trail_h">Spor</string>
+    <string name="g_trail_t">Sýnir hvar búálfurinn hefur gengið síðustu þrjár klukkustundir.</string>
+    <string name="g_close_h">Nálægt búálfinum</string>
+    <string name="g_close_t">Þysjar inn svo þú sérð um tíu metra í kringum búálfinn, og kortið fylgir honum.</string>
+    <string name="g_chase_h">Eltu búálfinn</string>
+    <string name="g_chase_t">Blái punkturinn er síminn þinn. Ýttu á Eltu búálfinn og gakktu að honum. Hann stendur kyrr þar til mjög stutt er á milli ykkar, og þá laumast hann spölkorn í burtu.</string>
+    <string name="g_sv_h">Götumyndin</string>
+    <string name="g_sv_t">Þegar búálfurinn er framan við húsið geturðu séð hann á götumynd Google, mest tvisvar á dag.</string>
+    <string name="g_lang_h">Tungumál</string>
+    <string name="g_lang_t">Með tannhjólinu velur þú tungumál. Annars er tungumál símans notað.</string>
+    <string name="guide_ok">Skilið</string>
+    <string name="about_button">Um búálfinn</string>
+    <string name="settings_title">Stillingar</string>
+    <string name="language">Tungumál</string>
+    <string name="system_language">Tungumál símans</string>
 </resources>

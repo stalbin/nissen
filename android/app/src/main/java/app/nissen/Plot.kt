@@ -51,4 +51,9 @@ class Settings(context: Context) {
     var showTrail: Boolean
         get() = prefs.getBoolean("trail", true)
         set(v) = prefs.edit().putBoolean("trail", v).apply()
+
+    /** Om välkomstrutan har visats. */
+    var welcomed: Boolean
+        get() = prefs.getBoolean("welcomed", false)
+        set(v) = prefs.edit().putBoolean("welcomed", v).apply()
 }

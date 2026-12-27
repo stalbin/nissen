@@ -42,4 +42,27 @@
     <string name="chase_no_location">Kapcsold be a helymeghatározást a manóvadászathoz</string>
     <string name="chase_count">Majdnem elkapva: %1$d</string>
     <string name="close_up">A manó közelében</string>
+    <string name="welcome_title">Üdv a Nissenben</string>
+    <string name="welcome_text">A Nissen megmutatja, hol totyoghat éppen a tanya manója a telkeden, és megpróbálhatsz odalopakodni hozzá.\n\nAz első három nap ingyenes. Utána a Nissen ára évi %1$s. Ez egy előfizetés az alkalmazásboltban, amely minden évben automatikusan megújul, amíg le nem mondod. A próbaidő végén te döntöd el, hogy előfizetsz-e.</string>
+    <string name="welcome_ok">Kezdjük</string>
+    <string name="guide_title">Így működik a Nissen</string>
+    <string name="g_plot_h">A telek</string>
+    <string name="g_plot_t">Első alkalommal az alkalmazás oda teszi a telket, ahol állsz. A „Telek áthelyezése” gombbal megmutathatod a térképen, és a csúszkával módosíthatod a méretét.</string>
+    <string name="g_nisse_h">A manó</string>
+    <string name="g_nisse_t">A piros sapkás figura a manó. Főleg sötétben jár-kel, néha megpihen, délben alszik, és olykor kioson egy kicsit a telekről. A felső mező elárulja, mit csinál.</string>
+    <string name="g_trail_h">Nyomok</string>
+    <string name="g_trail_t">Megmutatja, merre járt a manó az elmúlt három órában.</string>
+    <string name="g_close_h">A manó közelében</string>
+    <string name="g_close_t">Úgy nagyít rá, hogy nagyjából tíz métert látsz a manó körül, és a térkép követi őt.</string>
+    <string name="g_chase_h">Manóvadászat</string>
+    <string name="g_chase_t">A kék pont a telefonod. Koppints a „Manóvadászat” gombra, és indulj felé. Addig marad a helyén, amíg nagyon közel nem érsz, aztán elszelel egy kicsit.</string>
+    <string name="g_sv_h">Utcakép</string>
+    <string name="g_sv_t">Amikor a manó a ház előtt van, láthatod a Google utcaképén, naponta legfeljebb kétszer.</string>
+    <string name="g_lang_h">Nyelv</string>
+    <string name="g_lang_t">A fogaskerékkel választhatsz nyelvet. Egyébként a telefon nyelvét használjuk.</string>
+    <string name="guide_ok">Értem</string>
+    <string name="about_button">A manóról</string>
+    <string name="settings_title">Beállítások</string>
+    <string name="language">Nyelv</string>
+    <string name="system_language">A telefon nyelve</string>
 </resources>

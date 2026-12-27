@@ -42,4 +42,27 @@
     <string name="chase_no_location">Увімкни геолокацію, щоб полювати на домовика</string>
     <string name="chase_count">Майже спіймали: %1$d</string>
     <string name="close_up">Ближче до домовика</string>
+    <string name="welcome_title">Ласкаво просимо до Nissen</string>
+    <string name="welcome_text">Nissen показує, де домовик із садиби, можливо, зараз тупцяє твоєю ділянкою, і ти можеш спробувати підкрастися до нього.\n\nПерші три доби безкоштовні. Потім Nissen коштує %1$s на рік. Це підписка в магазині застосунків, яка автоматично поновлюється щороку, доки ти її не скасуєш. Коли пробний період закінчиться, вирішувати тобі, чи підписуватися.</string>
+    <string name="welcome_ok">Почнімо</string>
+    <string name="guide_title">Як працює Nissen</string>
+    <string name="g_plot_h">Ділянка</string>
+    <string name="g_plot_t">Першого разу застосунок розміщує ділянку там, де ти стоїш. Кнопкою «Перемістити ділянку» ти вказуєш її на мапі й змінюєш розмір повзунком.</string>
+    <string name="g_nisse_h">Домовик</string>
+    <string name="g_nisse_t">Фігурка в червоній шапочці — це домовик. Він ходить переважно в темряві, іноді відпочиває, опівдні спить, а часом вислизає трохи за межі ділянки. Віконце вгорі розповідає, що він робить.</string>
+    <string name="g_trail_h">Сліди</string>
+    <string name="g_trail_t">Показує, де домовик ходив за останні три години.</string>
+    <string name="g_close_h">Ближче до домовика</string>
+    <string name="g_close_t">Наближає мапу так, що ти бачиш приблизно десять метрів довкола домовика, і мапа стежить за ним.</string>
+    <string name="g_chase_h">Полювати на домовика</string>
+    <string name="g_chase_t">Синя крапка — це твій телефон. Торкнися «Полювати на домовика» і йди до нього. Він стоїть на місці, доки ти не підійдеш зовсім близько, а тоді відбігає трохи далі.</string>
+    <string name="g_sv_h">Панорама вулиці</string>
+    <string name="g_sv_t">Коли домовик перед будинком, ти можеш побачити його на панорамі вулиці Google, не частіше ніж двічі на день.</string>
+    <string name="g_lang_h">Мова</string>
+    <string name="g_lang_t">Зубчастим колесом обирають мову. Інакше використовується мова телефона.</string>
+    <string name="guide_ok">Зрозуміло</string>
+    <string name="about_button">Про домовика</string>
+    <string name="settings_title">Налаштування</string>
+    <string name="language">Мова</string>
+    <string name="system_language">Мова телефона</string>
 </resources>
