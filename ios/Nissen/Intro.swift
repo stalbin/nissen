@@ -4,6 +4,7 @@ import SwiftUI
 struct GuideView: View {
     let onAbout: () -> Void
     let onClose: () -> Void
+    @State private var atEnd = false
 
     private let parts: [(LocalizedStringKey, LocalizedStringKey)] = [
         ("g_plot_h", "g_plot_t"), ("g_nisse_h", "g_nisse_t"), ("g_trail_h", "g_trail_t"),
@@ -12,6 +13,7 @@ struct GuideView: View {
 
     var body: some View {
         NavigationStack {
+            ScrollViewReader { reader in
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     ForEach(parts.indices, id: \.self) { i in
@@ -19,11 +21,27 @@ struct GuideView: View {
                             Text(parts[i].0).font(.headline)
                             Text(parts[i].1)
                         }
+                        .id(i)
                     }
                     Button("about_button", action: onAbout).buttonStyle(.bordered)
+                        .id("slut")
+                        .onAppear { atEnd = true }
+                        .onDisappear { atEnd = false }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
+                .padding(.bottom, 40)
+            }
+            // Pil nedåt så länge det finns mer att läsa; ett tryck rullar till slutet
+            .overlay(alignment: .bottom) {
+                if !atEnd {
+                    Button { withAnimation { reader.scrollTo("slut", anchor: .bottom) } } label: {
+                        Image(systemName: "chevron.down").font(.title2.bold()).padding(12)
+                    }
+                    .buttonStyle(.borderedProminent).clipShape(Circle())
+                    .padding(.bottom, 8)
+                }
+            }
             }
             .navigationTitle(Text("guide_title"))
             .navigationBarTitleDisplayMode(.inline)

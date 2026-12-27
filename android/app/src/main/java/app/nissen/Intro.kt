@@ -25,6 +25,11 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -71,11 +76,22 @@ fun GuideDialog(onAbout: () -> Unit, onClose: () -> Unit) {
         onDismissRequest = onClose,
         title = { Text(stringResource(R.string.guide_title)) },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                for ((h, t) in parts) Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(stringResource(h), fontWeight = FontWeight.SemiBold)
-                    Text(stringResource(t), style = MaterialTheme.typography.bodyMedium)
+            val scroll = rememberScrollState()
+            val scope = rememberCoroutineScope()
+            Box {
+                Column(Modifier.verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    for ((h, t) in parts) Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(stringResource(h), fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(t), style = MaterialTheme.typography.bodyMedium)
+                    }
+                    Spacer(Modifier.height(40.dp))
                 }
+                // Pil nedåt så länge det finns mer att läsa; ett tryck rullar ner en bit
+                if (scroll.canScrollForward) FilledTonalButton(
+                    { scope.launch { scroll.animateScrollTo(scroll.value + 600) } },
+                    Modifier.align(Alignment.BottomCenter).size(48.dp),
+                    contentPadding = PaddingValues(0.dp),
+                ) { Text("▼", fontSize = 20.sp) }
             }
         },
         dismissButton = { TextButton(onAbout) { Text(stringResource(R.string.about_button)) } },
