@@ -3,16 +3,7 @@ package app.nissen
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.google.android.gms.common.GoogleApiAvailability
-import com.google.android.gms.maps.MapsInitializer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -71,21 +62,6 @@ fun AerialMap(
     }
     var loaded by remember { mutableStateOf(false) }
 
-    // Felsökning i testversionen: vad telefonen och Google svarar
-    val context = LocalContext.current
-    var renderer by remember { mutableStateOf("?") }
-    val playServices = remember {
-        GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(context)
-    }
-    LaunchedEffect(Unit) {
-        try {
-            MapsInitializer.initialize(context, MapsInitializer.Renderer.LATEST) { renderer = it.name }
-        } catch (e: Exception) {
-            renderer = "fel: ${e.javaClass.simpleName} ${e.message}"
-        }
-    }
-
-    Box(Modifier.fillMaxSize()) {
     GoogleMap(
         modifier = Modifier.fillMaxSize(),
         cameraPositionState = camera,
@@ -119,14 +95,6 @@ fun AerialMap(
         if (phone != null) Spot(gl(phone), phoneIcon, Offset(0.5f, 0.5f), 1f)
         if (doll != null) Spot(gl(doll), dollIcon, Offset(0.5f, 0.5f), 1.5f)
         if (plot != null && nisse != null) Spot(gl(plot.toLatLon(nisse)), icons[legStep.coerceIn(0, 2)], Offset(0.5f, 1f), 2f)
-    }
-    if (BuildConfig.DEBUG) Text(
-        "Play-tjänster: $playServices (0 = ok) · renderare: $renderer · laddad: $loaded · " +
-            "nyckel: ${BuildConfig.MAPS_API_KEY.length} tecken · zoom: ${"%.1f".format(camera.position.zoom)}",
-        Modifier.align(Alignment.Center).background(Color(0xCCFFFFFF)).padding(8.dp),
-        color = Color.Black,
-        fontSize = 12.sp,
-    )
     }
 
     // Nära nissen: kameran följer honom
