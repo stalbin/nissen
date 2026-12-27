@@ -68,4 +68,21 @@
     <string name="satellite">Zdjęcie lotnicze</string>
     <string name="g_sat_h">Zdjęcie lotnicze</string>
     <string name="g_sat_t">Pokazuje działkę z góry na zdjęciu lotniczym zamiast mapy, więc widzisz dachy, drzewa i ścieżki. Dotknij ponownie, aby wrócić do mapy.</string>
+    <string name="parent_mode">Tryb rodzica</string>
+    <string name="parent_hold">Przytrzymaj przycisk przez trzy sekundy</string>
+    <string name="parent_hint">Schowaj lalkę skrzata, a potem dotknij mapy w miejscu, gdzie leży. Dzieci nie widzą tego miejsca.</string>
+    <string name="doll_remove">Usuń lalkę</string>
+    <string name="doll_none">Nie zaznaczono jeszcze lalki</string>
+    <string name="hunt_ice">Lodowato</string>
+    <string name="hunt_cold">Zimno</string>
+    <string name="hunt_cool">Letnio</string>
+    <string name="hunt_warm">Ciepło</string>
+    <string name="hunt_hot">Gorąco!</string>
+    <string name="hunt_found">Parzy! Lalka jest tuż tutaj</string>
+    <string name="hunt_warmer">Cieplej …</string>
+    <string name="hunt_colder">Zimniej …</string>
+    <string name="hunt_title">Szukaj lalki skrzata!</string>
+    <string name="hunt_no_location">Włącz lokalizację, aby szukać lalki</string>
+    <string name="g_doll_h">Szukaj lalki skrzata</string>
+    <string name="g_doll_t">Dorosły chowa lalkę skrzata i zaznacza miejsce w opcji Tryb rodzica pod kołem zębatym (przytrzymaj przycisk). Potem aplikacja mówi ciepło albo zimno, gdy dzieci chodzą z telefonem.</string>
 </resources>

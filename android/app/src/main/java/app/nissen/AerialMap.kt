@@ -53,6 +53,7 @@ fun AerialMap(
     showTrail: Boolean,
     closeUp: Boolean,
     legStep: Int,
+    doll: Pair<Double, Double>?,
     onTap: (Pair<Double, Double>) -> Unit,
 ) {
     val context = LocalContext.current
@@ -86,6 +87,7 @@ fun AerialMap(
     var trail by remember { mutableStateOf<Polyline?>(null) }
     var nisseMarker by remember { mutableStateOf<Marker?>(null) }
     var phoneMarker by remember { mutableStateOf<Marker?>(null) }
+    var dollMarker by remember { mutableStateOf<Marker?>(null) }
     var legIcons by remember { mutableStateOf<List<com.google.android.gms.maps.model.BitmapDescriptor>>(emptyList()) }
 
     LaunchedEffect(mapView) {
@@ -103,6 +105,9 @@ fun AerialMap(
                 .pattern(listOf(Dot(), Gap(6f * density))).visible(false))
             phoneMarker = m.addMarker(MarkerOptions().position(LatLng(0.0, 0.0)).anchor(0.5f, 0.5f)
                 .icon(BitmapDescriptorFactory.fromBitmap(phoneDot(density))).visible(false).zIndex(1f))
+            dollMarker = m.addMarker(MarkerOptions().position(LatLng(0.0, 0.0)).anchor(0.5f, 0.5f)
+                .icon(BitmapDescriptorFactory.fromBitmap(phoneDot(density, 0xFFFFB300.toInt(), 0xFF5D4037.toInt())))
+                .visible(false).zIndex(1.5f))
             nisseMarker = m.addMarker(MarkerOptions().position(LatLng(0.0, 0.0)).anchor(0.5f, 1f)
                 .icon(BitmapDescriptorFactory.fromBitmap(TomteIcon.bitmap(density, 0))).visible(false).zIndex(2f))
             legIcons = (0..2).map { BitmapDescriptorFactory.fromBitmap(TomteIcon.bitmap(density, it)) }
@@ -158,6 +163,11 @@ fun AerialMap(
         legIcons.getOrNull(legStep)?.let(mk::setIcon)
     }
 
+    LaunchedEffect(map, doll) {
+        val mk = dollMarker ?: return@LaunchedEffect
+        if (doll == null) mk.isVisible = false else { mk.position = gl(doll); mk.isVisible = true }
+    }
+
     LaunchedEffect(map, phone) {
         val mk = phoneMarker ?: return@LaunchedEffect
         if (phone == null) mk.isVisible = false else { mk.position = gl(phone); mk.isVisible = true }
@@ -167,12 +177,12 @@ fun AerialMap(
 }
 
 /** Telefonen: en blå prick med vit kant, samma som på kartan. */
-private fun phoneDot(density: Float): Bitmap {
+private fun phoneDot(density: Float, fill: Int = 0xFF1E88E5.toInt(), edge: Int = 0xFFFFFFFF.toInt()): Bitmap {
     val r = 11f * density
     val b = Bitmap.createBitmap((2 * r).toInt(), (2 * r).toInt(), Bitmap.Config.ARGB_8888)
     val c = Canvas(b)
     val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-    paint.color = 0xFFFFFFFF.toInt(); c.drawCircle(r, r, r, paint)
-    paint.color = 0xFF1E88E5.toInt(); c.drawCircle(r, r, r - 3f * density, paint)
+    paint.color = edge; c.drawCircle(r, r, r, paint)
+    paint.color = fill; c.drawCircle(r, r, r - 3f * density, paint)
     return b
 }

@@ -68,4 +68,21 @@
     <string name="satellite">Loftmynd</string>
     <string name="g_sat_h">Loftmynd</string>
     <string name="g_sat_t">Sýnir lóðina ofan frá sem loftmynd í stað korts, svo þú sérð þök, tré og stíga. Ýttu aftur til að fá kortið.</string>
+    <string name="parent_mode">Foreldrahamur</string>
+    <string name="parent_hold">Haltu hnappinum inni í þrjár sekúndur</string>
+    <string name="parent_hint">Feldu búálfsdúkkuna og ýttu svo á kortið þar sem hún er. Börnin sjá ekki staðinn.</string>
+    <string name="doll_remove">Fjarlægja dúkkuna</string>
+    <string name="doll_none">Engin dúkka merkt enn</string>
+    <string name="hunt_ice">Ískalt</string>
+    <string name="hunt_cold">Kalt</string>
+    <string name="hunt_cool">Volgt</string>
+    <string name="hunt_warm">Heitt</string>
+    <string name="hunt_hot">Mjög heitt!</string>
+    <string name="hunt_found">Brennandi heitt! Dúkkan er alveg hér</string>
+    <string name="hunt_warmer">Heitara …</string>
+    <string name="hunt_colder">Kaldara …</string>
+    <string name="hunt_title">Leitaðu að búálfsdúkkunni!</string>
+    <string name="hunt_no_location">Kveiktu á staðsetningu til að leita að dúkkunni</string>
+    <string name="g_doll_h">Leitaðu að búálfsdúkkunni</string>
+    <string name="g_doll_t">Fullorðinn felur búálfsdúkku og merkir staðinn í Foreldrahamur undir tannhjólinu (haltu hnappinum inni). Svo segir appið heitt eða kalt þegar börnin ganga um með símann.</string>
 </resources>

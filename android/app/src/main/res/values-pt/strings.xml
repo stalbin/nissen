@@ -68,4 +68,21 @@
     <string name="satellite">Vista aérea</string>
     <string name="g_sat_h">Vista aérea</string>
     <string name="g_sat_t">Mostra o terreno visto de cima numa fotografia aérea em vez do mapa, para veres telhados, árvores e caminhos. Toca de novo para o mapa.</string>
+    <string name="parent_mode">Modo pais</string>
+    <string name="parent_hold">Mantém o botão premido durante três segundos</string>
+    <string name="parent_hint">Esconde o boneco do duende e depois toca no mapa onde ele está. As crianças não veem o sítio.</string>
+    <string name="doll_remove">Remover o boneco</string>
+    <string name="doll_none">Ainda não há nenhum boneco marcado</string>
+    <string name="hunt_ice">Gelado</string>
+    <string name="hunt_cold">Frio</string>
+    <string name="hunt_cool">Morno</string>
+    <string name="hunt_warm">Quente</string>
+    <string name="hunt_hot">Muito quente!</string>
+    <string name="hunt_found">A escaldar! O boneco está mesmo aqui</string>
+    <string name="hunt_warmer">Mais quente …</string>
+    <string name="hunt_colder">Mais frio …</string>
+    <string name="hunt_title">Procura o boneco do duende!</string>
+    <string name="hunt_no_location">Ativa a localização para procurar o boneco</string>
+    <string name="g_doll_h">Procura o boneco do duende</string>
+    <string name="g_doll_t">Um adulto esconde um boneco do duende e marca o sítio no Modo pais na roda dentada (mantém o botão premido). Depois, a app diz quente ou frio enquanto as crianças andam com o telemóvel.</string>
 </resources>

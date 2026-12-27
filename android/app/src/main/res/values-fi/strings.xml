@@ -68,4 +68,21 @@
     <string name="satellite">Ilmakuva</string>
     <string name="g_sat_h">Ilmakuva</string>
     <string name="g_sat_t">Näyttää tontin ylhäältä ilmakuvana kartan sijaan, niin näet katot, puut ja polut. Napauta uudelleen, niin saat kartan.</string>
+    <string name="parent_mode">Vanhempien tila</string>
+    <string name="parent_hold">Pidä painiketta painettuna kolme sekuntia</string>
+    <string name="parent_hint">Piilota tonttunukke ja napauta sitten karttaa siinä kohdassa, jossa se on. Lapset eivät näe paikkaa.</string>
+    <string name="doll_remove">Poista nukke</string>
+    <string name="doll_none">Nukkea ei ole vielä merkitty</string>
+    <string name="hunt_ice">Jäätävän kylmä</string>
+    <string name="hunt_cold">Kylmä</string>
+    <string name="hunt_cool">Haalea</string>
+    <string name="hunt_warm">Lämmin</string>
+    <string name="hunt_hot">Kuuma!</string>
+    <string name="hunt_found">Polttavan kuuma! Nukke on ihan tässä</string>
+    <string name="hunt_warmer">Lämpimämpää …</string>
+    <string name="hunt_colder">Kylmempää …</string>
+    <string name="hunt_title">Etsi tonttunukke!</string>
+    <string name="hunt_no_location">Laita sijainti päälle, niin voit etsiä nukkea</string>
+    <string name="g_doll_h">Etsi tonttunukke</string>
+    <string name="g_doll_t">Aikuinen piilottaa tonttunuken ja merkitsee paikan hammasrattaan alta löytyvässä tilassa Vanhempien tila (pidä painiketta painettuna). Sen jälkeen sovellus sanoo kuuma tai kylmä, kun lapset kulkevat puhelimen kanssa.</string>
 </resources>

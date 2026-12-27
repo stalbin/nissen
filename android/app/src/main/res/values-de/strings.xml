@@ -68,4 +68,21 @@
     <string name="satellite">Luftbild</string>
     <string name="g_sat_h">Luftbild</string>
     <string name="g_sat_t">Zeigt das Grundstück von oben als Luftbild statt als Karte, sodass du Dächer, Bäume und Wege siehst. Tippe noch einmal für die Karte.</string>
+    <string name="parent_mode">Elternmodus</string>
+    <string name="parent_hold">Halte die Taste drei Sekunden gedrückt</string>
+    <string name="parent_hint">Versteck die Wichtelpuppe und tippe dann auf die Karte, wo sie liegt. Die Kinder sehen die Stelle nicht.</string>
+    <string name="doll_remove">Puppe entfernen</string>
+    <string name="doll_none">Noch keine Puppe markiert</string>
+    <string name="hunt_ice">Eiskalt</string>
+    <string name="hunt_cold">Kalt</string>
+    <string name="hunt_cool">Lauwarm</string>
+    <string name="hunt_warm">Warm</string>
+    <string name="hunt_hot">Heiß!</string>
+    <string name="hunt_found">Glühend heiß! Die Puppe ist genau hier</string>
+    <string name="hunt_warmer">Wärmer …</string>
+    <string name="hunt_colder">Kälter …</string>
+    <string name="hunt_title">Such die Wichtelpuppe!</string>
+    <string name="hunt_no_location">Schalte den Standort ein, um die Puppe zu suchen</string>
+    <string name="g_doll_h">Such die Wichtelpuppe</string>
+    <string name="g_doll_t">Ein Erwachsener versteckt eine Wichtelpuppe und markiert die Stelle im Elternmodus unter dem Zahnrad (Taste gedrückt halten). Dann sagt die App warm oder kalt, während die Kinder mit dem Telefon herumgehen.</string>
 </resources>

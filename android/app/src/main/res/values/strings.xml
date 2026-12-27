@@ -68,4 +68,21 @@
     <string name="satellite">Aerial</string>
     <string name="g_sat_h">Aerial</string>
     <string name="g_sat_t">Shows the yard from above as an aerial photo instead of a map, so you can see roofs, trees and paths. Tap again for the map.</string>
+    <string name="parent_mode">Parent mode</string>
+    <string name="parent_hold">Hold the button for three seconds</string>
+    <string name="parent_hint">Hide the nisse doll, then tap the map where it is. The children won\'t see the spot.</string>
+    <string name="doll_remove">Remove the doll</string>
+    <string name="doll_none">No doll marked yet</string>
+    <string name="hunt_ice">Freezing</string>
+    <string name="hunt_cold">Cold</string>
+    <string name="hunt_cool">Lukewarm</string>
+    <string name="hunt_warm">Warm</string>
+    <string name="hunt_hot">Hot!</string>
+    <string name="hunt_found">Burning hot! The doll is right here</string>
+    <string name="hunt_warmer">Warmer …</string>
+    <string name="hunt_colder">Colder …</string>
+    <string name="hunt_title">Look for the nisse doll!</string>
+    <string name="hunt_no_location">Turn on location to look for the doll</string>
+    <string name="g_doll_h">Look for the nisse doll</string>
+    <string name="g_doll_t">A grown-up hides a nisse doll and marks the spot in Parent mode under the gear (hold the button). Then the app says warm or cold as the children walk around with the phone.</string>
 </resources>

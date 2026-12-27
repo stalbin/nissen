@@ -16,7 +16,17 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -50,6 +60,7 @@ fun GuideDialog(onAbout: () -> Unit, onClose: () -> Unit) {
         R.string.g_sat_h to R.string.g_sat_t,
         R.string.g_chase_h to R.string.g_chase_t,
         R.string.g_sv_h to R.string.g_sv_t,
+        R.string.g_doll_h to R.string.g_doll_t,
         R.string.g_lang_h to R.string.g_lang_t,
     )
     AlertDialog(
@@ -70,7 +81,7 @@ fun GuideDialog(onAbout: () -> Unit, onClose: () -> Unit) {
 
 /** Kugghjulet: välj språk. Aktiviteten startas om så att alla texter byts. */
 @Composable
-fun LanguageDialog(onClose: () -> Unit) {
+fun LanguageDialog(onParent: () -> Unit, onClose: () -> Unit) {
     val context = LocalContext.current
     val current = AppLanguage.get(context)
     val choices = listOf("" to stringResource(R.string.system_language)) + AppLanguage.ALL
@@ -79,7 +90,8 @@ fun LanguageDialog(onClose: () -> Unit) {
         title = { Text(stringResource(R.string.settings_title)) },
         text = {
             Column {
-                Text(stringResource(R.string.language), fontWeight = FontWeight.SemiBold)
+                ParentButton(onParent)
+                Text(stringResource(R.string.language), Modifier.padding(top = 12.dp), fontWeight = FontWeight.SemiBold)
                 Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
                     for ((code, name) in choices) Row(
                         Modifier.fillMaxWidth().clickable {
@@ -99,4 +111,29 @@ fun LanguageDialog(onClose: () -> Unit) {
         },
         confirmButton = { TextButton(onClose) { Text(stringResource(R.string.close)) } },
     )
+}
+
+/** Föräldraläget öppnas först när knappen har hållits inne i tre sekunder, så att barnen inte råkar se dockan. */
+@Composable
+private fun ParentButton(onOpen: () -> Unit) {
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    var progress by remember { mutableFloatStateOf(0f) }
+    LaunchedEffect(pressed) {
+        progress = 0f
+        if (!pressed) return@LaunchedEffect
+        val start = System.currentTimeMillis()
+        while (true) {
+            progress = ((System.currentTimeMillis() - start) / 3000f).coerceAtMost(1f)
+            if (progress >= 1f) { onOpen(); return@LaunchedEffect }
+            delay(50)
+        }
+    }
+    Column {
+        OutlinedButton({}, Modifier.fillMaxWidth(), interactionSource = source) {
+            Text(stringResource(R.string.parent_mode))
+        }
+        if (pressed) LinearProgressIndicator(progress = { progress }, Modifier.fillMaxWidth())
+        else Text(stringResource(R.string.parent_hold), style = MaterialTheme.typography.bodySmall)
+    }
 }

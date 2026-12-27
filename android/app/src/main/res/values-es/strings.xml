@@ -68,4 +68,21 @@
     <string name="satellite">Vista aérea</string>
     <string name="g_sat_h">Vista aérea</string>
     <string name="g_sat_t">Muestra el terreno desde arriba con una foto aérea en lugar del mapa, para que veas tejados, árboles y caminos. Toca de nuevo para ver el mapa.</string>
+    <string name="parent_mode">Modo padres</string>
+    <string name="parent_hold">Mantén pulsado el botón tres segundos</string>
+    <string name="parent_hint">Esconde el muñeco del duende y luego toca el mapa donde está. Los niños no ven el lugar.</string>
+    <string name="doll_remove">Quitar el muñeco</string>
+    <string name="doll_none">Aún no hay ningún muñeco marcado</string>
+    <string name="hunt_ice">Helado</string>
+    <string name="hunt_cold">Frío</string>
+    <string name="hunt_cool">Templado</string>
+    <string name="hunt_warm">Caliente</string>
+    <string name="hunt_hot">¡Muy caliente!</string>
+    <string name="hunt_found">¡Te quemas! El muñeco está justo aquí</string>
+    <string name="hunt_warmer">Más caliente …</string>
+    <string name="hunt_colder">Más frío …</string>
+    <string name="hunt_title">¡Busca el muñeco del duende!</string>
+    <string name="hunt_no_location">Activa la ubicación para buscar el muñeco</string>
+    <string name="g_doll_h">Busca el muñeco del duende</string>
+    <string name="g_doll_t">Un adulto esconde un muñeco del duende y marca el lugar en Modo padres bajo la rueda dentada (mantén pulsado el botón). Después, la app dice frío o caliente mientras los niños caminan con el teléfono.</string>
 </resources>

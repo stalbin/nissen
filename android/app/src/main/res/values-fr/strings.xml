@@ -68,4 +68,21 @@
     <string name="satellite">Vue aérienne</string>
     <string name="g_sat_h">Vue aérienne</string>
     <string name="g_sat_t">Montre le terrain vu d\'en haut en photo aérienne au lieu de la carte : tu vois les toits, les arbres et les allées. Touche de nouveau pour la carte.</string>
+    <string name="parent_mode">Mode parent</string>
+    <string name="parent_hold">Maintiens le bouton appuyé trois secondes</string>
+    <string name="parent_hint">Cache la poupée lutin, puis touche la carte là où elle se trouve. Les enfants ne voient pas l\'endroit.</string>
+    <string name="doll_remove">Retirer la poupée</string>
+    <string name="doll_none">Aucune poupée marquée pour l\'instant</string>
+    <string name="hunt_ice">Glacial</string>
+    <string name="hunt_cold">Froid</string>
+    <string name="hunt_cool">Tiède</string>
+    <string name="hunt_warm">Chaud</string>
+    <string name="hunt_hot">Brûlant !</string>
+    <string name="hunt_found">Tu brûles ! La poupée est juste ici</string>
+    <string name="hunt_warmer">Plus chaud …</string>
+    <string name="hunt_colder">Plus froid …</string>
+    <string name="hunt_title">Cherche la poupée lutin !</string>
+    <string name="hunt_no_location">Active la localisation pour chercher la poupée</string>
+    <string name="g_doll_h">Cherche la poupée lutin</string>
+    <string name="g_doll_t">Un adulte cache une poupée lutin et marque l\'endroit dans le Mode parent sous la roue dentée (maintenir le bouton). Ensuite, l\'appli dit chaud ou froid pendant que les enfants se promènent avec le téléphone.</string>
 </resources>

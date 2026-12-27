@@ -17,6 +17,10 @@ struct NissenView: View {
     @State private var chase: Chase?
     @State private var closeUp = false
     @State private var aerial = false
+    // Nissedockan: föräldern märker ut var den är gömd, barnen letar med varmt och kallt
+    @State private var doll: CLLocationCoordinate2D? = DollHunt.spot.map { CLLocationCoordinate2D(latitude: $0.0, longitude: $0.1) }
+    @State private var parentMode = false
+    @State private var dollTracker = DollHunt.Tracker()
     /// Hur många meter kameran är från marken i läget Nära nissen (ungefär 12 meter i bredd)
     private let closeUpDistance = 18.0
     @Environment(\.scenePhase) private var scenePhase
@@ -59,7 +63,7 @@ struct NissenView: View {
                         streetButton
                     }
                     if let m = message { messageCard(m) }
-                    if editing { editCard } else { buttons }
+                    if parentMode { parentCard } else if editing { editCard } else { buttons }
                 }
                 .padding(12)
             }
@@ -99,7 +103,9 @@ struct NissenView: View {
         .sheet(isPresented: $showGuide, onDismiss: { if plot == nil { locator.request() } }) {
             GuideView(onAbout: { showGuide = false; DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { showAbout = true } }) { showGuide = false }
         }
-        .sheet(isPresented: $showSettings) { LanguageView() }
+        .sheet(isPresented: $showSettings) {
+            LanguageView { showSettings = false; editing = false; chase = nil; parentMode = true }
+        }
         .alert(Text("welcome_title"), isPresented: $showWelcome) {
             Button("welcome_ok") { Settings.welcomed = true; showGuide = true }
         } message: {
@@ -132,6 +138,13 @@ struct NissenView: View {
             Map(position: $camera, bounds: MapCameraBounds(minimumDistance: 10)) {
                 // Telefonens blå prick
                 UserAnnotation()
+                // Dockans gömställe, bara i föräldraläget: en guldprick
+                if parentMode, let doll {
+                    Annotation("", coordinate: doll) {
+                        Circle().fill(Color(red: 1, green: 0.70, blue: 0)).frame(width: 18, height: 18)
+                            .overlay(Circle().stroke(Color(red: 0.36, green: 0.25, blue: 0.22), lineWidth: 3))
+                    }
+                }
                 if let p = plot {
                     MapCircle(center: p.center, radius: p.radius)
                         .foregroundStyle(Color.green.opacity(0.10))
@@ -156,7 +169,9 @@ struct NissenView: View {
                              : .standard(elevation: .flat, pointsOfInterest: .excludingAll))
             .mapControls { MapUserLocationButton(); MapCompass(); MapScaleView() }
             .onTapGesture { pt in
-                guard editing, let c = proxy.convert(pt, from: .local) else { return }
+                guard let c = proxy.convert(pt, from: .local) else { return }
+                if parentMode { setDoll(c); return }
+                guard editing else { return }
                 save(Plot(lat: c.latitude, lon: c.longitude, radius: plot?.radius ?? Plot.defaultRadius))
             }
         }
@@ -186,9 +201,45 @@ struct NissenView: View {
 
     // MARK: Rutorna
 
+    /// Varmt eller kallt: hur långt telefonen är från dockan, och om det blir varmare eller kallare.
+    private func hunt() -> (key: String, trend: String?)? {
+        guard let doll, !parentMode, !editing, chase == nil else { return nil }
+        guard let live = locator.live else { return ("hunt_no_location", nil) }
+        let m = DollHunt.distance((live.coordinate.latitude, live.coordinate.longitude), (doll.latitude, doll.longitude))
+        let trend: String? = switch dollTracker.update(m) {
+        case .warmer: "hunt_warmer"
+        case .colder: "hunt_colder"
+        case .none: nil
+        }
+        return (DollHunt.key(DollHunt.level(m)), trend)
+    }
+
+    private func setDoll(_ c: CLLocationCoordinate2D) {
+        doll = c; DollHunt.spot = (c.latitude, c.longitude); dollTracker = DollHunt.Tracker()
+    }
+
+    private var parentCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("parent_hint").font(.subheadline)
+            if doll == nil { Text("doll_none").font(.footnote).foregroundStyle(.secondary) }
+            HStack {
+                Button("doll_remove") { doll = nil; DollHunt.spot = nil; dollTracker = DollHunt.Tracker() }
+                    .buttonStyle(.bordered).disabled(doll == nil)
+                Spacer()
+                Button("done") { parentMode = false }.buttonStyle(.borderedProminent)
+            }
+        }
+        .padding(14)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
+        .tint(Color(red: 0.70, green: 0.13, blue: 0.17))
+    }
+
     private func status(now: Date) -> some View {
         let key: String
-        if plot == nil { key = "first_hint" }
+        let h = hunt()
+        if parentMode { key = "parent_mode" }
+        else if let h { key = h.key }
+        else if plot == nil { key = "first_hint" }
         else if editing { key = "move_plot" }
         else if let chase { key = now.timeIntervalSince(chase.lastDash) < 4 ? "chase_fled" : "chase_waiting" }
         else {
@@ -201,10 +252,11 @@ struct NissenView: View {
         }
         return VStack(alignment: .leading, spacing: 2) {
             Text(LocalizedStringKey(key)).font(.headline)
+            if let t = h?.trend { Text(LocalizedStringKey(t)).font(.subheadline) }
             if let chase, chase.dashes > 0 {
                 Text(String(format: String(localized: "chase_count"), chase.dashes)).font(.subheadline)
             }
-            Text("pretend").font(.footnote).foregroundStyle(.secondary)
+            Text(h != nil ? "hunt_title" : "pretend").font(.footnote).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 16).padding(.vertical, 12)

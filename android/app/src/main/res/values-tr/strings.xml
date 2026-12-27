@@ -68,4 +68,21 @@
     <string name="satellite">Hava fotoğrafı</string>
     <string name="g_sat_h">Hava fotoğrafı</string>
     <string name="g_sat_t">Bahçeyi harita yerine yukarıdan hava fotoğrafıyla gösterir; çatıları, ağaçları ve yolları görürsün. Haritaya dönmek için yeniden dokun.</string>
+    <string name="parent_mode">Ebeveyn modu</string>
+    <string name="parent_hold">Düğmeyi üç saniye basılı tut</string>
+    <string name="parent_hint">Cüce bebeği sakla, sonra haritada olduğu yere dokun. Çocuklar yeri görmez.</string>
+    <string name="doll_remove">Bebeği kaldır</string>
+    <string name="doll_none">Henüz işaretlenmiş bebek yok</string>
+    <string name="hunt_ice">Buz gibi</string>
+    <string name="hunt_cold">Soğuk</string>
+    <string name="hunt_cool">Ilık</string>
+    <string name="hunt_warm">Sıcak</string>
+    <string name="hunt_hot">Çok sıcak!</string>
+    <string name="hunt_found">Yanıyorsun! Bebek tam burada</string>
+    <string name="hunt_warmer">Isınıyor …</string>
+    <string name="hunt_colder">Soğuyor …</string>
+    <string name="hunt_title">Cüce bebeği ara!</string>
+    <string name="hunt_no_location">Bebeği aramak için konumu aç</string>
+    <string name="g_doll_h">Cüce bebeği ara</string>
+    <string name="g_doll_t">Bir yetişkin cüce bebeği saklar ve yeri dişli çarkın altındaki Ebeveyn modu bölümünde işaretler (düğmeyi basılı tut). Sonra çocuklar telefonla dolaşırken uygulama sıcak ya da soğuk der.</string>
 </resources>

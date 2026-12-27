@@ -68,4 +68,21 @@
     <string name="satellite">Foto aerea</string>
     <string name="g_sat_h">Foto aerea</string>
     <string name="g_sat_t">Mostra il terreno dall\'alto con una foto aerea invece della mappa, così vedi tetti, alberi e vialetti. Tocca di nuovo per la mappa.</string>
+    <string name="parent_mode">Modalità genitori</string>
+    <string name="parent_hold">Tieni premuto il pulsante per tre secondi</string>
+    <string name="parent_hint">Nascondi la bambola del folletto, poi tocca la mappa dove si trova. I bambini non vedono il punto.</string>
+    <string name="doll_remove">Rimuovi la bambola</string>
+    <string name="doll_none">Nessuna bambola segnata</string>
+    <string name="hunt_ice">Gelido</string>
+    <string name="hunt_cold">Freddo</string>
+    <string name="hunt_cool">Tiepido</string>
+    <string name="hunt_warm">Caldo</string>
+    <string name="hunt_hot">Caldissimo!</string>
+    <string name="hunt_found">Bollente! La bambola è proprio qui</string>
+    <string name="hunt_warmer">Più caldo …</string>
+    <string name="hunt_colder">Più freddo …</string>
+    <string name="hunt_title">Cerca la bambola del folletto!</string>
+    <string name="hunt_no_location">Attiva la posizione per cercare la bambola</string>
+    <string name="g_doll_h">Cerca la bambola del folletto</string>
+    <string name="g_doll_t">Un adulto nasconde una bambola del folletto e segna il punto in Modalità genitori sotto la rotella (tieni premuto il pulsante). Poi l\'app dice caldo o freddo mentre i bambini girano con il telefono.</string>
 </resources>

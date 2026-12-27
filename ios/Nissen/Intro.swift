@@ -7,7 +7,7 @@ struct GuideView: View {
 
     private let parts: [(LocalizedStringKey, LocalizedStringKey)] = [
         ("g_plot_h", "g_plot_t"), ("g_nisse_h", "g_nisse_t"), ("g_trail_h", "g_trail_t"),
-        ("g_close_h", "g_close_t"), ("g_sat_h", "g_sat_t"), ("g_chase_h", "g_chase_t"), ("g_sv_h", "g_sv_t"), ("g_lang_h", "g_lang_t"),
+        ("g_close_h", "g_close_t"), ("g_sat_h", "g_sat_t"), ("g_chase_h", "g_chase_t"), ("g_sv_h", "g_sv_t"), ("g_doll_h", "g_doll_t"), ("g_lang_h", "g_lang_t"),
     ]
 
     var body: some View {
@@ -37,10 +37,18 @@ struct GuideView: View {
 struct LanguageView: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage("lang") private var lang = ""
+    var onParent: () -> Void = {}
 
     var body: some View {
         NavigationStack {
             List {
+                // Föräldraläget öppnas först när knappen hållits inne i tre sekunder
+                Section(footer: Text("parent_hold")) {
+                    Label("parent_mode", systemImage: "figure.and.child.holdinghands")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                        .onLongPressGesture(minimumDuration: 3) { onParent() }
+                }
                 Section(header: Text("language")) {
                     row("", Text("system_language"))
                     ForEach(AppLanguage.all, id: \.code) { l in row(l.code, Text(verbatim: l.name)) }

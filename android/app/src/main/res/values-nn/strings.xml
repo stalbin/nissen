@@ -68,4 +68,21 @@
     <string name="satellite">Flyfoto</string>
     <string name="g_sat_h">Flyfoto</string>
     <string name="g_sat_t">Viser tomta ovanfrå som flyfoto i staden for kart, så du ser tak, tre og stigar. Trykk igjen for kartet.</string>
+    <string name="parent_mode">Foreldremodus</string>
+    <string name="parent_hold">Hald inne knappen i tre sekund</string>
+    <string name="parent_hint">Gøym nissedokka og trykk på kartet der ho ligg. Borna ser ikkje staden.</string>
+    <string name="doll_remove">Fjern dokka</string>
+    <string name="doll_none">Inga dokke merkt enno</string>
+    <string name="hunt_ice">Iskaldt</string>
+    <string name="hunt_cold">Kaldt</string>
+    <string name="hunt_cool">Lunkent</string>
+    <string name="hunt_warm">Varmt</string>
+    <string name="hunt_hot">Varmare og varmare!</string>
+    <string name="hunt_found">Brennheitt! Dokka er rett her</string>
+    <string name="hunt_warmer">Varmare …</string>
+    <string name="hunt_colder">Kaldare …</string>
+    <string name="hunt_title">Leit etter nissedokka!</string>
+    <string name="hunt_no_location">Slå på posisjon for å leite etter dokka</string>
+    <string name="g_doll_h">Leit etter nissedokka</string>
+    <string name="g_doll_t">Ein vaksen gøymer ei nissedokke og merkjer staden i Foreldremodus under tannhjulet (hald inne knappen). Så seier appen varmt eller kaldt når borna går rundt med telefonen.</string>
 </resources>

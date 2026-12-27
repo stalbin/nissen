@@ -52,6 +52,17 @@ class Settings(context: Context) {
         get() = prefs.getBoolean("trail", true)
         set(v) = prefs.edit().putBoolean("trail", v).apply()
 
+    /** Var nissedockan är gömd (bara i telefonen). */
+    var doll: Pair<Double, Double>?
+        get() = if (!prefs.contains("docka.lat")) null else
+            Double.fromBits(prefs.getLong("docka.lat", 0L)) to Double.fromBits(prefs.getLong("docka.lon", 0L))
+        set(v) {
+            val e = prefs.edit()
+            if (v == null) e.remove("docka.lat").remove("docka.lon")
+            else e.putLong("docka.lat", v.first.toRawBits()).putLong("docka.lon", v.second.toRawBits())
+            e.apply()
+        }
+
     /** Om välkomstrutan har visats. */
     var welcomed: Boolean
         get() = prefs.getBoolean("welcomed", false)

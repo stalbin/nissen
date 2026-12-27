@@ -145,6 +145,10 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
     var chase by remember { mutableStateOf<Chase?>(null) }
     var closeUp by remember { mutableStateOf(false) }
     var aerial by remember { mutableStateOf(false) }
+    // Nissedockan: föräldern märker ut var den är gömd, barnen letar med varmt och kallt
+    var doll by remember { mutableStateOf(settings.doll) }
+    var parentMode by remember { mutableStateOf(false) }
+    val dollTracker = remember(doll) { DollHunt.Tracker() }
     var hasLocation by remember { mutableStateOf(hasLocationPermission(context)) }
     val phone by rememberPhoneLocation(hasLocation)
     val chaseNoLocation = stringResource(R.string.chase_no_location)
@@ -210,6 +214,28 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
         else -> NisseWalk.position(settings.seed, now)
     }
 
+    val hunt: Pair<String, String?>? = doll?.takeIf { !parentMode && !editing && chase == null }?.let { d ->
+        val ph = phone
+        if (ph == null) stringResource(R.string.hunt_no_location) to null
+        else {
+            val m = DollHunt.distance(ph.latitude, ph.longitude, d.first, d.second)
+            val trend = dollTracker.update(m)
+            stringResource(when (DollHunt.level(m)) {
+                DollHunt.Level.ICE -> R.string.hunt_ice
+                DollHunt.Level.COLD -> R.string.hunt_cold
+                DollHunt.Level.COOL -> R.string.hunt_cool
+                DollHunt.Level.WARM -> R.string.hunt_warm
+                DollHunt.Level.HOT -> R.string.hunt_hot
+                DollHunt.Level.FOUND -> R.string.hunt_found
+            }) to when (trend) {
+                DollHunt.Trend.WARMER -> stringResource(R.string.hunt_warmer)
+                DollHunt.Trend.COLDER -> stringResource(R.string.hunt_colder)
+                DollHunt.Trend.NONE -> null
+            }
+        }
+    }
+    val setDoll: (Double, Double) -> Unit = { lat, lon -> doll = lat to lon; settings.doll = doll }
+
     val legStep = NisseWalk.legStep(chase?.dashing(now) ?: NisseWalk.isMoving(settings.seed, now), now)
 
     Box(Modifier.fillMaxSize()) {
@@ -222,8 +248,10 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
             showTrail = showTrail && chase == null,
             closeUp = closeUp,
             legStep = legStep,
+            doll = doll.takeIf { parentMode },
             onTap = { ll ->
-                if (editing) savePlot(Plot(ll.first, ll.second, plot?.radius ?: Plot.DEFAULT_RADIUS))
+                if (parentMode) setDoll(ll.first, ll.second)
+                else if (editing) savePlot(Plot(ll.first, ll.second, plot?.radius ?: Plot.DEFAULT_RADIUS))
             },
         ) else NisseMap(
             plot = plot,
@@ -234,8 +262,10 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
             showTrail = showTrail && chase == null,
             closeUp = closeUp,
             legStep = legStep,
+            doll = doll.takeIf { parentMode },
             onTap = { ll ->
-                if (editing) savePlot(Plot(ll.latitude, ll.longitude, plot?.radius ?: Plot.DEFAULT_RADIUS))
+                if (parentMode) setDoll(ll.latitude, ll.longitude)
+                else if (editing) savePlot(Plot(ll.latitude, ll.longitude, plot?.radius ?: Plot.DEFAULT_RADIUS))
             },
         )
 
@@ -245,7 +275,7 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
         ) {
             // (i) och kugghjulet uppe till höger, alltid synliga
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Box(Modifier.weight(1f)) { StatusCard(plot, settings.seed, now, editing, chase) }
+                Box(Modifier.weight(1f)) { StatusCard(plot, settings.seed, now, editing, chase, hunt, parentMode) }
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     FilledTonalButton({ showGuide = true }, contentPadding = PaddingValues(0.dp), modifier = Modifier.size(44.dp)) {
                         Text("i", fontWeight = FontWeight.Bold)
@@ -276,7 +306,26 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
                         }
                     }
                 }
-                if (editing) {
+                if (parentMode) {
+                    // Föräldraläget: tryck på kartan där dockan är gömd
+                    Card(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(12.dp)) {
+                            Text(stringResource(R.string.parent_hint), style = MaterialTheme.typography.bodyMedium)
+                            if (doll == null) Text(
+                                stringResource(R.string.doll_none),
+                                Modifier.padding(top = 6.dp),
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                            Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                FilledTonalButton({ doll = null; settings.doll = null }, enabled = doll != null) {
+                                    Text(stringResource(R.string.doll_remove))
+                                }
+                                Spacer(Modifier.weight(1f))
+                                Button({ parentMode = false }) { Text(stringResource(R.string.done)) }
+                            }
+                        }
+                    }
+                } else if (editing) {
                     Card(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(12.dp)) {
                             Text(stringResource(R.string.edit_hint), style = MaterialTheme.typography.bodyMedium)
@@ -352,7 +401,9 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
         showWelcome = false; settings.welcomed = true; showGuide = true
     }
     if (showGuide) GuideDialog(onAbout = { showGuide = false; showAbout = true }) { showGuide = false }
-    if (showSettings) LanguageDialog { showSettings = false }
+    if (showSettings) LanguageDialog(onParent = { showSettings = false; editing = false; chase = null; parentMode = true }) {
+        showSettings = false
+    }
 
     if (showAbout) AlertDialog(
         onDismissRequest = { showAbout = false },
@@ -369,8 +420,13 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
 }
 
 @Composable
-private fun StatusCard(plot: Plot?, seed: Int, now: Long, editing: Boolean, chase: Chase?) {
+private fun StatusCard(
+    plot: Plot?, seed: Int, now: Long, editing: Boolean, chase: Chase?,
+    hunt: Pair<String, String?>?, parentMode: Boolean,
+) {
     val text = when {
+        parentMode -> stringResource(R.string.parent_mode)
+        hunt != null -> hunt.first
         plot == null -> stringResource(R.string.first_hint)
         editing -> stringResource(R.string.move_plot)
         chase != null && now - chase.lastDash < 4000 -> stringResource(R.string.chase_fled)
@@ -388,12 +444,13 @@ private fun StatusCard(plot: Plot?, seed: Int, now: Long, editing: Boolean, chas
     ) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
             Text(text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            if (hunt?.second != null) Text(hunt.second!!, style = MaterialTheme.typography.bodyMedium)
             if (chase != null && chase.dashes > 0) Text(
                 stringResource(R.string.chase_count, chase.dashes),
                 style = MaterialTheme.typography.bodyMedium,
             )
             Text(
-                stringResource(R.string.pretend),
+                stringResource(if (hunt != null) R.string.hunt_title else R.string.pretend),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -414,6 +471,7 @@ private fun NisseMap(
     showTrail: Boolean,
     closeUp: Boolean,
     legStep: Int,
+    doll: Pair<Double, Double>?,
     onTap: (LatLng) -> Unit,
 ) {
     val context = LocalContext.current
@@ -460,6 +518,7 @@ private fun NisseMap(
                 s.addSource(GeoJsonSource("spar"))
                 s.addSource(GeoJsonSource("nisse"))
                 s.addSource(GeoJsonSource("telefon"))
+                s.addSource(GeoJsonSource("docka"))
                 s.addLayer(FillLayer("tomt-yta", "tomt").withProperties(
                     PropertyFactory.fillColor("#2E7D32"), PropertyFactory.fillOpacity(0.10f),
                 ))
@@ -476,6 +535,11 @@ private fun NisseMap(
                 s.addLayer(CircleLayer("telefon-prick", "telefon").withProperties(
                     PropertyFactory.circleRadius(8f), PropertyFactory.circleColor("#1E88E5"),
                     PropertyFactory.circleStrokeColor("#FFFFFF"), PropertyFactory.circleStrokeWidth(3f),
+                ))
+                // Dockans gömställe, bara i föräldraläget: en guldprick
+                s.addLayer(CircleLayer("docka-prick", "docka").withProperties(
+                    PropertyFactory.circleRadius(9f), PropertyFactory.circleColor("#FFB300"),
+                    PropertyFactory.circleStrokeColor("#5D4037"), PropertyFactory.circleStrokeWidth(3f),
                 ))
                 s.addLayer(SymbolLayer("nisse-ikon", "nisse").withProperties(
                     PropertyFactory.iconImage("tomte0"), PropertyFactory.iconAnchor("bottom"),
@@ -549,6 +613,15 @@ private fun NisseMap(
     LaunchedEffect(style, legStep) {
         val s = style ?: return@LaunchedEffect
         s.getLayer("nisse-ikon")?.setProperties(PropertyFactory.iconImage("tomte$legStep"))
+    }
+
+    LaunchedEffect(style, doll) {
+        val s = style ?: return@LaunchedEffect
+        val src = s.getSourceAs<GeoJsonSource>("docka") ?: return@LaunchedEffect
+        src.setGeoJson(
+            if (doll == null) FeatureCollection.fromFeatures(emptyList())
+            else FeatureCollection.fromFeature(Feature.fromGeometry(point(doll)))
+        )
     }
 
     // Telefonens position

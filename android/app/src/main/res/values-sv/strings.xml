@@ -68,4 +68,21 @@
     <string name="satellite">Flygbild</string>
     <string name="g_sat_h">Flygbild</string>
     <string name="g_sat_t">Visar tomten från ovan med flygfoto i stället för karta, så att du ser tak, träd och gångar. Tryck igen för kartan.</string>
+    <string name="parent_mode">Föräldraläge</string>
+    <string name="parent_hold">Håll inne knappen i tre sekunder</string>
+    <string name="parent_hint">Göm nissedockan och tryck sedan på kartan där den ligger. Barnen ser inte platsen.</string>
+    <string name="doll_remove">Ta bort dockan</string>
+    <string name="doll_none">Ingen docka utmärkt än</string>
+    <string name="hunt_ice">Iskallt</string>
+    <string name="hunt_cold">Kallt</string>
+    <string name="hunt_cool">Ljummet</string>
+    <string name="hunt_warm">Varmt</string>
+    <string name="hunt_hot">Hett!</string>
+    <string name="hunt_found">Brännhett! Dockan är alldeles här</string>
+    <string name="hunt_warmer">Varmare …</string>
+    <string name="hunt_colder">Kallare …</string>
+    <string name="hunt_title">Leta efter nissedockan!</string>
+    <string name="hunt_no_location">Slå på platsen för att leta efter dockan</string>
+    <string name="g_doll_h">Leta efter nissedockan</string>
+    <string name="g_doll_t">En vuxen gömmer en nissedocka och märker ut platsen i Föräldraläge under kugghjulet (håll inne knappen). Sedan säger appen varmt eller kallt när barnen går runt med telefonen.</string>
 </resources>

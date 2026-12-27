@@ -68,4 +68,21 @@
     <string name="satellite">Аерофото</string>
     <string name="g_sat_h">Аерофото</string>
     <string name="g_sat_t">Показує ділянку згори на аерофото замість мапи, тож видно дахи, дерева й доріжки. Торкнися ще раз, щоб повернути мапу.</string>
+    <string name="parent_mode">Батьківський режим</string>
+    <string name="parent_hold">Утримуй кнопку три секунди</string>
+    <string name="parent_hint">Сховай ляльку-домовика, а потім торкнися мапи там, де вона лежить. Діти не бачать цього місця.</string>
+    <string name="doll_remove">Прибрати ляльку</string>
+    <string name="doll_none">Ляльку ще не позначено</string>
+    <string name="hunt_ice">Крижано</string>
+    <string name="hunt_cold">Холодно</string>
+    <string name="hunt_cool">Прохолодно</string>
+    <string name="hunt_warm">Тепло</string>
+    <string name="hunt_hot">Гаряче!</string>
+    <string name="hunt_found">Пече! Лялька просто тут</string>
+    <string name="hunt_warmer">Тепліше …</string>
+    <string name="hunt_colder">Холодніше …</string>
+    <string name="hunt_title">Шукай ляльку-домовика!</string>
+    <string name="hunt_no_location">Увімкни геолокацію, щоб шукати ляльку</string>
+    <string name="g_doll_h">Шукай ляльку-домовика</string>
+    <string name="g_doll_t">Дорослий ховає ляльку-домовика й позначає місце в розділі «Батьківський режим» під зубчастим колесом (утримуй кнопку). Потім застосунок каже тепло чи холодно, поки діти ходять із телефоном.</string>
 </resources>

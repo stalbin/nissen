@@ -68,4 +68,21 @@
     <string name="satellite">Flyfoto</string>
     <string name="g_sat_h">Flyfoto</string>
     <string name="g_sat_t">Viser tomten ovenfra som flyfoto i stedet for kart, så du ser tak, trær og stier. Trykk igjen for kartet.</string>
+    <string name="parent_mode">Foreldremodus</string>
+    <string name="parent_hold">Hold inne knappen i tre sekunder</string>
+    <string name="parent_hint">Gjem nissedukken og trykk på kartet der den ligger. Barna ser ikke stedet.</string>
+    <string name="doll_remove">Fjern dukken</string>
+    <string name="doll_none">Ingen dukke merket ennå</string>
+    <string name="hunt_ice">Iskaldt</string>
+    <string name="hunt_cold">Kaldt</string>
+    <string name="hunt_cool">Lunkent</string>
+    <string name="hunt_warm">Varmt</string>
+    <string name="hunt_hot">Varmere og varmere!</string>
+    <string name="hunt_found">Brennhett! Dukken er rett her</string>
+    <string name="hunt_warmer">Varmere …</string>
+    <string name="hunt_colder">Kaldere …</string>
+    <string name="hunt_title">Let etter nissedukken!</string>
+    <string name="hunt_no_location">Slå på posisjon for å lete etter dukken</string>
+    <string name="g_doll_h">Let etter nissedukken</string>
+    <string name="g_doll_t">En voksen gjemmer en nissedukke og merker stedet i Foreldremodus under tannhjulet (hold inne knappen). Så sier appen varmt eller kaldt når barna går rundt med telefonen.</string>
 </resources>
