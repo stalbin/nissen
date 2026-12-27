@@ -86,6 +86,8 @@ dependencies {
     implementation("com.android.billingclient:billing:8.0.0")
     // Gatubilden (Street View) från Google
     implementation("com.google.android.gms:play-services-maps:19.2.0")
+    // Flygbilden: Googles karta som Compose-vy (sköter kartans livscykel)
+    implementation("com.google.maps.android:maps-compose:6.12.2")
     // Kartan (MapLibre med kartbilder från OpenFreeMap, utan nyckel)
     implementation("org.maplibre.gl:android-sdk:13.8.0")
     testImplementation("junit:junit:4.13.2")
