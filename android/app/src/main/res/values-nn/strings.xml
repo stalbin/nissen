@@ -72,6 +72,7 @@
     <string name="parent_hold">Hald inne knappen i tre sekund</string>
     <string name="parent_hint">Gøym nissedokka og trykk på kartet der ho ligg. Borna ser ikkje staden.</string>
     <string name="doll_remove">Fjern dokka</string>
+    <string name="doll_here">Dokka ligg der eg står</string>
     <string name="doll_none">Inga dokke merkt enno</string>
     <string name="hunt_ice">Iskaldt</string>
     <string name="hunt_cold">Kaldt</string>

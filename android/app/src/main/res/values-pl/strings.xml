@@ -72,6 +72,7 @@
     <string name="parent_hold">Przytrzymaj przycisk przez trzy sekundy</string>
     <string name="parent_hint">Schowaj lalkę skrzata, a potem dotknij mapy w miejscu, gdzie leży. Dzieci nie widzą tego miejsca.</string>
     <string name="doll_remove">Usuń lalkę</string>
+    <string name="doll_here">Lalka leży tam, gdzie stoję</string>
     <string name="doll_none">Nie zaznaczono jeszcze lalki</string>
     <string name="hunt_ice">Lodowato</string>
     <string name="hunt_cold">Zimno</string>

@@ -72,6 +72,7 @@
     <string name="parent_hold">Mantém o botão premido durante três segundos</string>
     <string name="parent_hint">Esconde o boneco do duende e depois toca no mapa onde ele está. As crianças não veem o sítio.</string>
     <string name="doll_remove">Remover o boneco</string>
+    <string name="doll_here">O boneco está onde estou</string>
     <string name="doll_none">Ainda não há nenhum boneco marcado</string>
     <string name="hunt_ice">Gelado</string>
     <string name="hunt_cold">Frio</string>

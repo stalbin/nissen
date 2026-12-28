@@ -70,6 +70,7 @@
 "parent_hold" = "Håll inne knappen i tre sekunder";
 "parent_hint" = "Göm nissedockan och tryck sedan på kartan där den ligger. Barnen ser inte platsen.";
 "doll_remove" = "Ta bort dockan";
+"doll_here" = "Dockan ligger där jag står";
 "doll_none" = "Ingen docka utmärkt än";
 "hunt_ice" = "Iskallt";
 "hunt_cold" = "Kallt";

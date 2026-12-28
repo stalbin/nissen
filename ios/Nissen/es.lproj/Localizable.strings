@@ -70,6 +70,7 @@
 "parent_hold" = "Mantén pulsado el botón tres segundos";
 "parent_hint" = "Esconde el muñeco del duende y luego toca el mapa donde está. Los niños no ven el lugar.";
 "doll_remove" = "Quitar el muñeco";
+"doll_here" = "El muñeco está donde estoy";
 "doll_none" = "Aún no hay ningún muñeco marcado";
 "hunt_ice" = "Helado";
 "hunt_cold" = "Frío";

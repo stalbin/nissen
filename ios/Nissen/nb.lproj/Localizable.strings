@@ -70,6 +70,7 @@
 "parent_hold" = "Hold inne knappen i tre sekunder";
 "parent_hint" = "Gjem nissedukken og trykk på kartet der den ligger. Barna ser ikke stedet.";
 "doll_remove" = "Fjern dukken";
+"doll_here" = "Dukken ligger der jeg står";
 "doll_none" = "Ingen dukke merket ennå";
 "hunt_ice" = "Iskaldt";
 "hunt_cold" = "Kaldt";

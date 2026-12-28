@@ -72,6 +72,7 @@
     <string name="parent_hold">Haltu hnappinum inni í þrjár sekúndur</string>
     <string name="parent_hint">Feldu búálfsdúkkuna og ýttu svo á kortið þar sem hún er. Börnin sjá ekki staðinn.</string>
     <string name="doll_remove">Fjarlægja dúkkuna</string>
+    <string name="doll_here">Dúkkan er þar sem ég stend</string>
     <string name="doll_none">Engin dúkka merkt enn</string>
     <string name="hunt_ice">Ískalt</string>
     <string name="hunt_cold">Kalt</string>

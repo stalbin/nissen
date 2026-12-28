@@ -72,6 +72,7 @@
     <string name="parent_hold">Pidä painiketta painettuna kolme sekuntia</string>
     <string name="parent_hint">Piilota tonttunukke ja napauta sitten karttaa siinä kohdassa, jossa se on. Lapset eivät näe paikkaa.</string>
     <string name="doll_remove">Poista nukke</string>
+    <string name="doll_here">Nukke on tässä missä seison</string>
     <string name="doll_none">Nukkea ei ole vielä merkitty</string>
     <string name="hunt_ice">Jäätävän kylmä</string>
     <string name="hunt_cold">Kylmä</string>

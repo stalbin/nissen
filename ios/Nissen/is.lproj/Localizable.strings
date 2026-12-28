@@ -70,6 +70,7 @@
 "parent_hold" = "Haltu hnappinum inni í þrjár sekúndur";
 "parent_hint" = "Feldu búálfsdúkkuna og ýttu svo á kortið þar sem hún er. Börnin sjá ekki staðinn.";
 "doll_remove" = "Fjarlægja dúkkuna";
+"doll_here" = "Dúkkan er þar sem ég stend";
 "doll_none" = "Engin dúkka merkt enn";
 "hunt_ice" = "Ískalt";
 "hunt_cold" = "Kalt";

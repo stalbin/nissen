@@ -70,6 +70,7 @@
 "parent_hold" = "Düğmeyi üç saniye basılı tut";
 "parent_hint" = "Cüce bebeği sakla, sonra haritada olduğu yere dokun. Çocuklar yeri görmez.";
 "doll_remove" = "Bebeği kaldır";
+"doll_here" = "Bebek durduğum yerde";
 "doll_none" = "Henüz işaretlenmiş bebek yok";
 "hunt_ice" = "Buz gibi";
 "hunt_cold" = "Soğuk";

@@ -72,6 +72,7 @@
     <string name="parent_hold">Maintiens le bouton appuyé trois secondes</string>
     <string name="parent_hint">Cache la poupée lutin, puis touche la carte là où elle se trouve. Les enfants ne voient pas l\'endroit.</string>
     <string name="doll_remove">Retirer la poupée</string>
+    <string name="doll_here">La poupée est là où je suis</string>
     <string name="doll_none">Aucune poupée marquée pour l\'instant</string>
     <string name="hunt_ice">Glacial</string>
     <string name="hunt_cold">Froid</string>

@@ -70,6 +70,7 @@
 "parent_hold" = "Tieni premuto il pulsante per tre secondi";
 "parent_hint" = "Nascondi la bambola del folletto, poi tocca la mappa dove si trova. I bambini non vedono il punto.";
 "doll_remove" = "Rimuovi la bambola";
+"doll_here" = "La bambola è dove sono io";
 "doll_none" = "Nessuna bambola segnata";
 "hunt_ice" = "Gelido";
 "hunt_cold" = "Freddo";

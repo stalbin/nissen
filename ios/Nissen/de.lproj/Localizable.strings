@@ -70,6 +70,7 @@
 "parent_hold" = "Halte die Taste drei Sekunden gedrückt";
 "parent_hint" = "Versteck die Wichtelpuppe und tippe dann auf die Karte, wo sie liegt. Die Kinder sehen die Stelle nicht.";
 "doll_remove" = "Puppe entfernen";
+"doll_here" = "Die Puppe liegt, wo ich stehe";
 "doll_none" = "Noch keine Puppe markiert";
 "hunt_ice" = "Eiskalt";
 "hunt_cold" = "Kalt";

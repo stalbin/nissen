@@ -72,6 +72,7 @@
     <string name="parent_hold">Düğmeyi üç saniye basılı tut</string>
     <string name="parent_hint">Cüce bebeği sakla, sonra haritada olduğu yere dokun. Çocuklar yeri görmez.</string>
     <string name="doll_remove">Bebeği kaldır</string>
+    <string name="doll_here">Bebek durduğum yerde</string>
     <string name="doll_none">Henüz işaretlenmiş bebek yok</string>
     <string name="hunt_ice">Buz gibi</string>
     <string name="hunt_cold">Soğuk</string>

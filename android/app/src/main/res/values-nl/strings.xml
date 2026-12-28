@@ -72,6 +72,7 @@
     <string name="parent_hold">Houd de knop drie seconden ingedrukt</string>
     <string name="parent_hint">Verstop de kabouterpop en tik dan op de kaart waar hij ligt. De kinderen zien de plek niet.</string>
     <string name="doll_remove">Pop verwijderen</string>
+    <string name="doll_here">De pop ligt waar ik sta</string>
     <string name="doll_none">Nog geen pop gemarkeerd</string>
     <string name="hunt_ice">IJskoud</string>
     <string name="hunt_cold">Koud</string>

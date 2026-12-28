@@ -70,6 +70,7 @@
 "parent_hold" = "Przytrzymaj przycisk przez trzy sekundy";
 "parent_hint" = "Schowaj lalkę skrzata, a potem dotknij mapy w miejscu, gdzie leży. Dzieci nie widzą tego miejsca.";
 "doll_remove" = "Usuń lalkę";
+"doll_here" = "Lalka leży tam, gdzie stoję";
 "doll_none" = "Nie zaznaczono jeszcze lalki";
 "hunt_ice" = "Lodowato";
 "hunt_cold" = "Zimno";

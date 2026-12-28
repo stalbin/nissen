@@ -72,6 +72,7 @@
     <string name="parent_hold">Утримуй кнопку три секунди</string>
     <string name="parent_hint">Сховай ляльку-домовика, а потім торкнися мапи там, де вона лежить. Діти не бачать цього місця.</string>
     <string name="doll_remove">Прибрати ляльку</string>
+    <string name="doll_here">Лялька там, де я стою</string>
     <string name="doll_none">Ляльку ще не позначено</string>
     <string name="hunt_ice">Крижано</string>
     <string name="hunt_cold">Холодно</string>

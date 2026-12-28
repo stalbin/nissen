@@ -72,6 +72,7 @@
     <string name="parent_hold">Tartsd lenyomva a gombot három másodpercig</string>
     <string name="parent_hint">Rejtsd el a manóbabát, majd koppints a térképen oda, ahol van. A gyerekek nem látják a helyet.</string>
     <string name="doll_remove">Baba törlése</string>
+    <string name="doll_here">A baba ott van, ahol állok</string>
     <string name="doll_none">Még nincs megjelölt baba</string>
     <string name="hunt_ice">Jéghideg</string>
     <string name="hunt_cold">Hideg</string>

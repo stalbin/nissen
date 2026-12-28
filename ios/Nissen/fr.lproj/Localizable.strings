@@ -70,6 +70,7 @@
 "parent_hold" = "Maintiens le bouton appuyé trois secondes";
 "parent_hint" = "Cache la poupée lutin, puis touche la carte là où elle se trouve. Les enfants ne voient pas l'endroit.";
 "doll_remove" = "Retirer la poupée";
+"doll_here" = "La poupée est là où je suis";
 "doll_none" = "Aucune poupée marquée pour l'instant";
 "hunt_ice" = "Glacial";
 "hunt_cold" = "Froid";

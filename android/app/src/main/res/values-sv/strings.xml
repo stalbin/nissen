@@ -72,6 +72,7 @@
     <string name="parent_hold">Håll inne knappen i tre sekunder</string>
     <string name="parent_hint">Göm nissedockan och tryck sedan på kartan där den ligger. Barnen ser inte platsen.</string>
     <string name="doll_remove">Ta bort dockan</string>
+    <string name="doll_here">Dockan ligger där jag står</string>
     <string name="doll_none">Ingen docka utmärkt än</string>
     <string name="hunt_ice">Iskallt</string>
     <string name="hunt_cold">Kallt</string>

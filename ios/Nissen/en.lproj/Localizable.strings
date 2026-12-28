@@ -70,6 +70,7 @@
 "parent_hold" = "Hold the button for three seconds";
 "parent_hint" = "Hide the nisse doll, then tap the map where it is. The children won't see the spot.";
 "doll_remove" = "Remove the doll";
+"doll_here" = "The doll is where I'm standing";
 "doll_none" = "No doll marked yet";
 "hunt_ice" = "Freezing";
 "hunt_cold" = "Cold";

@@ -72,6 +72,7 @@
     <string name="parent_hold">Hold the button for three seconds</string>
     <string name="parent_hint">Hide the nisse doll, then tap the map where it is. The children won\'t see the spot.</string>
     <string name="doll_remove">Remove the doll</string>
+    <string name="doll_here">The doll is where I\'m standing</string>
     <string name="doll_none">No doll marked yet</string>
     <string name="hunt_ice">Freezing</string>
     <string name="hunt_cold">Cold</string>

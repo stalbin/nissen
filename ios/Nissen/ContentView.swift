@@ -270,6 +270,11 @@ struct NissenView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("parent_hint").font(.subheadline)
             if doll == nil { Text("doll_none").font(.footnote).foregroundStyle(.secondary) }
+            // Föräldern står vid dockan: telefonens position blir gömstället
+            Button { if let c = locator.live?.coordinate { setDoll(c) } } label: {
+                Label("doll_here", systemImage: "location.fill").frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered).disabled(locator.live == nil)
             HStack {
                 Button("doll_remove") { doll = nil; DollHunt.spot = nil; dollTracker = DollHunt.Tracker() }
                     .buttonStyle(.bordered).disabled(doll == nil)

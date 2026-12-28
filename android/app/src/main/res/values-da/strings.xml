@@ -72,6 +72,7 @@
     <string name="parent_hold">Hold knappen inde i tre sekunder</string>
     <string name="parent_hint">Gem nissedukken, og tryk derefter på kortet, hvor den ligger. Børnene kan ikke se stedet.</string>
     <string name="doll_remove">Fjern dukken</string>
+    <string name="doll_here">Dukken ligger, hvor jeg står</string>
     <string name="doll_none">Ingen dukke markeret endnu</string>
     <string name="hunt_ice">Iskoldt</string>
     <string name="hunt_cold">Koldt</string>

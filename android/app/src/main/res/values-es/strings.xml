@@ -72,6 +72,7 @@
     <string name="parent_hold">Mantén pulsado el botón tres segundos</string>
     <string name="parent_hint">Esconde el muñeco del duende y luego toca el mapa donde está. Los niños no ven el lugar.</string>
     <string name="doll_remove">Quitar el muñeco</string>
+    <string name="doll_here">El muñeco está donde estoy</string>
     <string name="doll_none">Aún no hay ningún muñeco marcado</string>
     <string name="hunt_ice">Helado</string>
     <string name="hunt_cold">Frío</string>

@@ -70,6 +70,7 @@
 "parent_hold" = "Podrž tlačítko tři sekundy";
 "parent_hint" = "Schovej panenku skřítka a pak klepni na mapu tam, kde leží. Děti to místo neuvidí.";
 "doll_remove" = "Odstranit panenku";
+"doll_here" = "Panenka leží tam, kde stojím";
 "doll_none" = "Zatím není označená žádná panenka";
 "hunt_ice" = "Ledově";
 "hunt_cold" = "Zima";

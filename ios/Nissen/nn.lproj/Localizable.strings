@@ -70,6 +70,7 @@
 "parent_hold" = "Hald inne knappen i tre sekund";
 "parent_hint" = "Gøym nissedokka og trykk på kartet der ho ligg. Borna ser ikkje staden.";
 "doll_remove" = "Fjern dokka";
+"doll_here" = "Dokka ligg der eg står";
 "doll_none" = "Inga dokke merkt enno";
 "hunt_ice" = "Iskaldt";
 "hunt_cold" = "Kaldt";

@@ -72,6 +72,7 @@
     <string name="parent_hold">Podrž tlačítko tři sekundy</string>
     <string name="parent_hint">Schovej panenku skřítka a pak klepni na mapu tam, kde leží. Děti to místo neuvidí.</string>
     <string name="doll_remove">Odstranit panenku</string>
+    <string name="doll_here">Panenka leží tam, kde stojím</string>
     <string name="doll_none">Zatím není označená žádná panenka</string>
     <string name="hunt_ice">Ledově</string>
     <string name="hunt_cold">Zima</string>

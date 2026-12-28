@@ -72,6 +72,7 @@
     <string name="parent_hold">Tieni premuto il pulsante per tre secondi</string>
     <string name="parent_hint">Nascondi la bambola del folletto, poi tocca la mappa dove si trova. I bambini non vedono il punto.</string>
     <string name="doll_remove">Rimuovi la bambola</string>
+    <string name="doll_here">La bambola è dove sono io</string>
     <string name="doll_none">Nessuna bambola segnata</string>
     <string name="hunt_ice">Gelido</string>
     <string name="hunt_cold">Freddo</string>

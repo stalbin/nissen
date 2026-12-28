@@ -70,6 +70,7 @@
 "parent_hold" = "Houd de knop drie seconden ingedrukt";
 "parent_hint" = "Verstop de kabouterpop en tik dan op de kaart waar hij ligt. De kinderen zien de plek niet.";
 "doll_remove" = "Pop verwijderen";
+"doll_here" = "De pop ligt waar ik sta";
 "doll_none" = "Nog geen pop gemarkeerd";
 "hunt_ice" = "IJskoud";
 "hunt_cold" = "Koud";

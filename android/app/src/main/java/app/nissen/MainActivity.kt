@@ -36,6 +36,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -332,6 +333,12 @@ fun NissenScreen(settings: Settings, billing: Billing, reminder: Boolean) {
                                 Modifier.padding(top = 6.dp),
                                 style = MaterialTheme.typography.bodySmall,
                             )
+                            // Föräldern står vid dockan: telefonens position blir gömstället
+                            OutlinedButton(
+                                { phone?.let { setDoll(it.latitude, it.longitude) } },
+                                Modifier.fillMaxWidth().padding(top = 8.dp),
+                                enabled = phone != null,
+                            ) { Text("📍 " + stringResource(R.string.doll_here)) }
                             Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 FilledTonalButton({ doll = null; settings.doll = null }, enabled = doll != null) {
                                     Text(stringResource(R.string.doll_remove))

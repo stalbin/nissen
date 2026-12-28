@@ -70,6 +70,7 @@
 "parent_hold" = "Tartsd lenyomva a gombot három másodpercig";
 "parent_hint" = "Rejtsd el a manóbabát, majd koppints a térképen oda, ahol van. A gyerekek nem látják a helyet.";
 "doll_remove" = "Baba törlése";
+"doll_here" = "A baba ott van, ahol állok";
 "doll_none" = "Még nincs megjelölt baba";
 "hunt_ice" = "Jéghideg";
 "hunt_cold" = "Hideg";

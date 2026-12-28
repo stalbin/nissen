@@ -72,6 +72,7 @@
     <string name="parent_hold">Halte die Taste drei Sekunden gedrückt</string>
     <string name="parent_hint">Versteck die Wichtelpuppe und tippe dann auf die Karte, wo sie liegt. Die Kinder sehen die Stelle nicht.</string>
     <string name="doll_remove">Puppe entfernen</string>
+    <string name="doll_here">Die Puppe liegt, wo ich stehe</string>
     <string name="doll_none">Noch keine Puppe markiert</string>
     <string name="hunt_ice">Eiskalt</string>
     <string name="hunt_cold">Kalt</string>
