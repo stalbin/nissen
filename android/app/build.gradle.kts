@@ -25,7 +25,7 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
-        versionName = "1.0.0"
+        versionName = "1.0.1"
         // Google-nyckeln för gatubilden (Street View). Från miljövariabeln MAPS_API_KEY i GitHub Actions eller
         // mapsApiKey i keystore.properties lokalt. Saknas den byggs appen utan gatubild.
         val mapsKey = signingValue("mapsApiKey", "MAPS_API_KEY") ?: ""
