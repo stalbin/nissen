@@ -19,7 +19,7 @@ No login, no credentials and no sample files are needed.
 3. "Close up" zooms to about ten metres around the nisse. "Aerial" switches to satellite imagery.
 4. "Chase the nisse": walk toward him; he slips away when you get close.
 5. Street view: when the nisse is at the front of the house, a red "Look" button appears (he visits the front for 2 minutes every 7 minutes; the row shows a countdown). It opens Google Street View facing the yard. Limited to two views per day. Street View is only available where Google has imagery.
-6. Parent mode: hold the parent button (top right) for three seconds, tap where a doll is hidden, tap Done. The top box then shows warm/cold as you get closer.
+6. Parent mode: hold the parent button (top right) for three seconds. Hide a doll, then either stand next to it and tap "The doll is where I'm standing" (uses the phone's position), or tap the spot on the map. Tap Done. The top box then shows warm/cold, and a thermometer rises, as you get closer.
 7. "Move the yard" lets the user point out the yard on the map and change its size.
 8. The gear icon changes the language (18 languages); the guide (?) explains everything.
 
