@@ -417,7 +417,7 @@ struct NissenView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     TomteView().frame(width: 70, height: 80).frame(maxWidth: .infinity)
                     Text("about_text")
-                    Text("about_privacy").font(.footnote).foregroundStyle(.secondary)
+                    Text("about_privacy_ios").font(.footnote).foregroundStyle(.secondary)
                 }
                 .padding()
             }
