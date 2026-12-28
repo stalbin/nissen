@@ -86,7 +86,7 @@
     <string name="hunt_title">¡Busca el muñeco del duende!</string>
     <string name="hunt_no_location">Activa la ubicación para buscar el muñeco</string>
     <string name="g_doll_h">Modo padres: Busca el muñeco del duende</string>
-    <string name="g_doll_t">1. Esconde un muñeco del duende en el terreno.\n2. Mantén pulsado tres segundos el botón de padres de arriba a la derecha.\n3. Toca el mapa donde está el muñeco y luego Listo.\n4. Deja que los niños caminen con el teléfono. El recuadro de arriba dice frío o caliente, y el termómetro sube del azul al rojo fuego cuando se acercan.\nLos últimos metros los niños buscan con los ojos, porque el GPS del teléfono suele fallar unos metros.</string>
+    <string name="g_doll_t">1. Esconde un muñeco del duende en el terreno.\n2. Mantén pulsado tres segundos el botón de padres de arriba a la derecha.\n3. Ponte junto al muñeco y toca «El muñeco está donde estoy», o toca el mapa donde está. Luego toca Listo.\n4. Deja que los niños caminen con el teléfono. El recuadro de arriba dice frío o caliente, y el termómetro sube del azul al rojo fuego cuando se acercan.\nLos últimos metros los niños buscan con los ojos, porque el GPS del teléfono suele fallar unos metros.</string>
     <string name="status_peeking">El duende se asoma a la calle</string>
     <string name="sv_look">Mirar</string>
     <string name="sv_next_in">Se asomará a la calle en %1$d min</string>

@@ -86,7 +86,7 @@
     <string name="hunt_title">Keresd a manóbabát!</string>
     <string name="hunt_no_location">Kapcsold be a helymeghatározást a baba kereséséhez</string>
     <string name="g_doll_h">Szülői mód: Keresd a manóbabát</string>
-    <string name="g_doll_t">1. Rejts el egy manóbabát a telken.\n2. Tartsd lenyomva három másodpercig a jobb felső sarokban lévő szülői gombot.\n3. Koppints a térképen oda, ahol a baba van, majd a „Kész” gombra.\n4. Hagyd, hogy a gyerekek a telefonnal járkáljanak. A felső mező meleget vagy hideget mond, és a hőmérő kéktől tűzpirosig emelkedik, ahogy közelednek.\nAz utolsó métereken a gyerekek a szemükkel keresnek, mert a telefon GPS-e gyakran néhány métert téved.</string>
+    <string name="g_doll_t">1. Rejts el egy manóbabát a telken.\n2. Tartsd lenyomva három másodpercig a jobb felső sarokban lévő szülői gombot.\n3. Állj a baba mellé, és koppints a „A baba ott van, ahol állok” gombra, vagy koppints a térképen oda, ahol van. Utána koppints a „Kész” gombra.\n4. Hagyd, hogy a gyerekek a telefonnal járkáljanak. A felső mező meleget vagy hideget mond, és a hőmérő kéktől tűzpirosig emelkedik, ahogy közelednek.\nAz utolsó métereken a gyerekek a szemükkel keresnek, mert a telefon GPS-e gyakran néhány métert téved.</string>
     <string name="status_peeking">A manó kikukucskál az útra</string>
     <string name="sv_look">Megnézem</string>
     <string name="sv_next_in">%1$d perc múlva kikukucskál az útra</string>

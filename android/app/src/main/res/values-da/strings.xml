@@ -86,7 +86,7 @@
     <string name="hunt_title">Led efter nissedukken!</string>
     <string name="hunt_no_location">Slå placering til for at lede efter dukken</string>
     <string name="g_doll_h">Forældretilstand: Led efter nissedukken</string>
-    <string name="g_doll_t">1. Gem en nissedukke på grunden.\n2. Hold forældreknappen øverst til højre inde i tre sekunder.\n3. Tryk på kortet, hvor dukken ligger, og derefter på Færdig.\n4. Lad børnene gå rundt med telefonen. Feltet øverst siger varmt eller koldt, og termometeret stiger fra blåt til ildrødt, når de nærmer sig.\nDe sidste meter må børnene lede med øjnene, fordi telefonens GPS ofte rammer et par meter ved siden af.</string>
+    <string name="g_doll_t">1. Gem en nissedukke på grunden.\n2. Hold forældreknappen øverst til højre inde i tre sekunder.\n3. Stil dig ved dukken og tryk på »Dukken ligger, hvor jeg står«, eller tryk på kortet, hvor den ligger. Tryk derefter på Færdig.\n4. Lad børnene gå rundt med telefonen. Feltet øverst siger varmt eller koldt, og termometeret stiger fra blåt til ildrødt, når de nærmer sig.\nDe sidste meter må børnene lede med øjnene, fordi telefonens GPS ofte rammer et par meter ved siden af.</string>
     <string name="status_peeking">Nissen kigger ud mod vejen</string>
     <string name="sv_look">Se</string>
     <string name="sv_next_in">Han kigger ud mod vejen om %1$d min</string>

@@ -86,7 +86,7 @@
     <string name="hunt_title">Cherche la poupée lutin !</string>
     <string name="hunt_no_location">Active la localisation pour chercher la poupée</string>
     <string name="g_doll_h">Mode parent: Cherche la poupée lutin</string>
-    <string name="g_doll_t">1. Cache une poupée lutin sur le terrain.\n2. Maintiens le bouton parent en haut à droite pendant trois secondes.\n3. Touche la carte là où se trouve la poupée, puis OK.\n4. Laisse les enfants se promener avec le téléphone. Le cadre en haut dit chaud ou froid, et le thermomètre monte du bleu au rouge vif quand ils s\'approchent.\nPour les derniers mètres, les enfants cherchent avec leurs yeux, car le GPS du téléphone se trompe souvent de quelques mètres.</string>
+    <string name="g_doll_t">1. Cache une poupée lutin sur le terrain.\n2. Maintiens le bouton parent en haut à droite pendant trois secondes.\n3. Place-toi près de la poupée et touche « La poupée est là où je suis », ou touche la carte là où elle se trouve. Puis touche OK.\n4. Laisse les enfants se promener avec le téléphone. Le cadre en haut dit chaud ou froid, et le thermomètre monte du bleu au rouge vif quand ils s\'approchent.\nPour les derniers mètres, les enfants cherchent avec leurs yeux, car le GPS du téléphone se trompe souvent de quelques mètres.</string>
     <string name="status_peeking">Le lutin jette un œil vers la route</string>
     <string name="sv_look">Voir</string>
     <string name="sv_next_in">Il jettera un œil vers la route dans %1$d min</string>

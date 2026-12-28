@@ -84,7 +84,7 @@
 "hunt_title" = "Cüce bebeği ara!";
 "hunt_no_location" = "Bebeği aramak için konumu aç";
 "g_doll_h" = "Ebeveyn modu: Cüce bebeği ara";
-"g_doll_t" = "1. Bahçeye bir cüce bebek sakla.\n2. Sağ üstteki ebeveyn düğmesini üç saniye basılı tut.\n3. Haritada bebeğin olduğu yere, sonra Tamam düğmesine dokun.\n4. Çocuklar telefonla dolaşsın. Üstteki kutu sıcak ya da soğuk der ve onlar yaklaştıkça termometre maviden ateş kırmızısına yükselir.\nSon birkaç metrede çocuklar gözleriyle arar, çünkü telefonun GPS'i çoğu zaman birkaç metre yanılır.";
+"g_doll_t" = "1. Bahçeye bir cüce bebek sakla.\n2. Sağ üstteki ebeveyn düğmesini üç saniye basılı tut.\n3. Bebeğin yanında dur ve “Bebek durduğum yerde” düğmesine dokun ya da haritada olduğu yere dokun. Sonra Tamam'a dokun.\n4. Çocuklar telefonla dolaşsın. Üstteki kutu sıcak ya da soğuk der ve onlar yaklaştıkça termometre maviden ateş kırmızısına yükselir.\nSon birkaç metrede çocuklar gözleriyle arar, çünkü telefonun GPS'i çoğu zaman birkaç metre yanılır.";
 "status_peeking" = "Cüce yola doğru bakıyor";
 "sv_look" = "Bak";
 "sv_next_in" = "%d dakika sonra yola bakacak";

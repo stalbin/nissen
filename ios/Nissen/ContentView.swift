@@ -26,7 +26,7 @@ struct NissenView: View {
     @State private var parentMode = false
     @State private var dollTracker = DollHunt.Tracker()
     /// Hur många meter kameran är från marken i läget Nära nissen (ungefär 12 meter i bredd)
-    private let closeUpDistance = 18.0
+    private let closeUpDistance = 35.0
     @Environment(\.scenePhase) private var scenePhase
     @State private var plot: Plot? = Settings.plot
     @State private var editing = Settings.plot == nil

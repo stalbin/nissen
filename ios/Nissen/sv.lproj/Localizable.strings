@@ -84,7 +84,7 @@
 "hunt_title" = "Leta efter nissedockan!";
 "hunt_no_location" = "Slå på platsen för att leta efter dockan";
 "g_doll_h" = "Föräldraläge: Leta efter nissedockan";
-"g_doll_t" = "1. Göm en nissedocka på tomten.\n2. Håll föräldraknappen uppe till höger intryckt i tre sekunder.\n3. Tryck på kartan där dockan ligger och sedan på Klar.\n4. Låt barnen gå runt med telefonen. Rutan överst säger varmt eller kallt, och termometern stiger från blått till eldrött när de närmar sig.\nDe sista metrarna får barnen leta med ögonen, eftersom telefonens GPS ofta missar med några meter.";
+"g_doll_t" = "1. Göm en nissedocka på tomten.\n2. Håll föräldraknappen uppe till höger intryckt i tre sekunder.\n3. Ställ dig vid dockan och tryck på ”Dockan ligger där jag står”, eller tryck på kartan där den ligger. Tryck sedan på Klar.\n4. Låt barnen gå runt med telefonen. Rutan överst säger varmt eller kallt, och termometern stiger från blått till eldrött när de närmar sig.\nDe sista metrarna får barnen leta med ögonen, eftersom telefonens GPS ofta missar med några meter.";
 "status_peeking" = "Nissen tittar ut mot vägen";
 "sv_look" = "Titta";
 "sv_next_in" = "Han tittar ut mot vägen om %d min";

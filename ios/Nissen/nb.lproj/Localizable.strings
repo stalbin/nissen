@@ -84,7 +84,7 @@
 "hunt_title" = "Let etter nissedukken!";
 "hunt_no_location" = "Slå på posisjon for å lete etter dukken";
 "g_doll_h" = "Foreldremodus: Let etter nissedukken";
-"g_doll_t" = "1. Gjem en nissedukke på tomten.\n2. Hold inne foreldreknappen øverst til høyre i tre sekunder.\n3. Trykk på kartet der dukken ligger, og deretter på Ferdig.\n4. La barna gå rundt med telefonen. Ruten øverst sier varmt eller kaldt, og termometeret stiger fra blått til ildrødt når de nærmer seg.\nDe siste meterne må barna lete med øynene, fordi GPS-en i telefonen ofte bommer med noen meter.";
+"g_doll_t" = "1. Gjem en nissedukke på tomten.\n2. Hold inne foreldreknappen øverst til høyre i tre sekunder.\n3. Still deg ved dukken og trykk på «Dukken ligger der jeg står», eller trykk på kartet der den ligger. Trykk deretter på Ferdig.\n4. La barna gå rundt med telefonen. Ruten øverst sier varmt eller kaldt, og termometeret stiger fra blått til ildrødt når de nærmer seg.\nDe siste meterne må barna lete med øynene, fordi GPS-en i telefonen ofte bommer med noen meter.";
 "status_peeking" = "Nissen kikker ut mot veien";
 "sv_look" = "Se";
 "sv_next_in" = "Han kikker ut mot veien om %d min";
