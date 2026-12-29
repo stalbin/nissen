@@ -54,6 +54,9 @@ INTEGRITET
 Ditt läge används bara i telefonen. Inget konto, ingen reklam, ingen analys.
 
 Nissen är på låtsas – men i folktron var han på riktigt för dem som trodde på honom.
+
+Användarvillkor (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Integritetspolicy: https://stalbin.github.io/nissen/integritet.html
 ```
 
 ## English – välj *Engelska (USA och Storbritannien)*
@@ -106,6 +109,9 @@ PRIVACY
 Your location is used only on the phone. No account, no ads, no analytics.
 
 The nisse is make-believe – but in folklore he was real to those who believed in him.
+
+Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy Policy: https://stalbin.github.io/nissen/integritet.html
 ```
 
 ## Norsk – välj *Norska*
@@ -158,6 +164,9 @@ PERSONVERN
 Posisjonen din brukes bare på telefonen. Ingen konto, ingen reklame, ingen analyse.
 
 Nissen er på liksom – men i folketroen var han ekte for dem som trodde på ham.
+
+Brukervilkår (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Personvernerklæring: https://stalbin.github.io/nissen/integritet.html
 ```
 
 ## Dansk – välj *Danska*
@@ -210,6 +219,9 @@ PRIVATLIV
 Din placering bruges kun på telefonen. Ingen konto, ingen reklamer, ingen analyse.
 
 Nissen er på skrømt – men i folketroen var han ægte for dem, der troede på ham.
+
+Brugsvilkår (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privatlivspolitik: https://stalbin.github.io/nissen/integritet.html
 ```
 
 ## Suomi – välj *Finska*
@@ -262,6 +274,9 @@ YKSITYISYYS
 Sijaintiasi käytetään vain puhelimessa. Ei tiliä, ei mainoksia, ei analytiikkaa.
 
 Tonttu on leikkiä – mutta kansanperinteessä se oli totta niille, jotka uskoivat siihen.
+
+Käyttöehdot (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Tietosuojakäytäntö: https://stalbin.github.io/nissen/integritet.html
 ```
 
 ## Deutsch – välj *Tyska*
@@ -314,6 +329,9 @@ DATENSCHUTZ
 Dein Standort wird nur auf dem Handy verwendet. Kein Konto, keine Werbung, keine Analyse.
 
 Der Wichtel ist nur ein Spiel – aber im Volksglauben war er echt für alle, die an ihn glaubten.
+
+Nutzungsbedingungen (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Datenschutzerklärung: https://stalbin.github.io/nissen/integritet.html
 ```
 
 ## Français – välj *Franska (och Franska, Kanada)*
@@ -366,6 +384,9 @@ CONFIDENTIALITÉ
 Ta position n'est utilisée que sur le téléphone. Pas de compte, pas de publicité, pas de statistiques.
 
 Le lutin est pour de faux – mais dans le folklore, il était bien réel pour ceux qui croyaient en lui.
+
+Conditions d'utilisation (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Politique de confidentialité: https://stalbin.github.io/nissen/integritet.html
 ```
 
 ## Italiano – välj *Italienska*
@@ -418,6 +439,9 @@ PRIVACY
 La tua posizione viene usata solo sul telefono. Nessun account, nessuna pubblicità, nessuna analisi.
 
 Il folletto è per finta – ma nel folclore era vero per chi credeva in lui.
+
+Condizioni d'uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Informativa sulla privacy: https://stalbin.github.io/nissen/integritet.html
 ```
 
 ## Español – välj *Spanska (Spanien och Mexiko)*
@@ -470,6 +494,9 @@ PRIVACIDAD
 Tu ubicación solo se usa en el teléfono. Sin cuenta, sin anuncios, sin análisis.
 
 El duende es de mentira, pero en el folclore era real para quienes creían en él.
+
+Condiciones de uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Política de privacidad: https://stalbin.github.io/nissen/integritet.html
 ```
 
 ## Português – välj *Portugisiska (Portugal och Brasilien)*
@@ -522,6 +549,9 @@ PRIVACIDADE
 A tua localização só é usada no telemóvel. Sem conta, sem anúncios, sem análises.
 
 O duende é a fingir – mas no folclore era real para quem acreditava nele.
+
+Termos de utilização (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Política de privacidade: https://stalbin.github.io/nissen/integritet.html
 ```
 
 ## Nederlands – välj *Nederländska*
@@ -574,6 +604,9 @@ PRIVACY
 Je locatie wordt alleen op de telefoon gebruikt. Geen account, geen advertenties, geen analyse.
 
 De kabouter is maar een spel – maar in het volksgeloof was hij echt voor wie in hem geloofde.
+
+Gebruiksvoorwaarden (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacybeleid: https://stalbin.github.io/nissen/integritet.html
 ```
 
 ## Polski – välj *Polska*
@@ -626,6 +659,9 @@ PRYWATNOŚĆ
 Twoja lokalizacja jest używana tylko w telefonie. Bez konta, bez reklam, bez analityki.
 
 Skrzat jest na niby – ale w folklorze był prawdziwy dla tych, którzy w niego wierzyli.
+
+Warunki korzystania (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Polityka prywatności: https://stalbin.github.io/nissen/integritet.html
 ```
 
 ## Čeština – välj *Tjeckiska*
@@ -678,6 +714,9 @@ SOUKROMÍ
 Tvoje poloha se používá jen v telefonu. Žádný účet, žádné reklamy, žádná analytika.
 
 Skřítek je jen na hraní – ale v pověstech byl skutečný pro ty, kdo v něj věřili.
+
+Podmínky použití (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Zásady ochrany soukromí: https://stalbin.github.io/nissen/integritet.html
 ```
 
 ## Magyar – välj *Ungerska*
@@ -730,6 +769,9 @@ ADATVÉDELEM
 A helyzetedet csak a telefon használja. Nincs fiók, nincs reklám, nincs elemzés.
 
 A manó csak játék – de a néphitben valódi volt azoknak, akik hittek benne.
+
+Felhasználási feltételek (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Adatvédelmi irányelvek: https://stalbin.github.io/nissen/integritet.html
 ```
 
 ## Українська – välj *Ukrainska*
@@ -782,6 +824,9 @@ Nissen – домовик садиби
 Твоє місцезнаходження використовується лише в телефоні. Без облікового запису, без реклами, без аналітики.
 
 Домовик – це гра, але в повір'ях він був справжнім для тих, хто в нього вірив.
+
+Умови використання (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Політика конфіденційності: https://stalbin.github.io/nissen/integritet.html
 ```
 
 ## Türkçe – välj *Turkiska*
@@ -834,4 +879,7 @@ GİZLİLİK
 Konumun yalnızca telefonda kullanılır. Hesap yok, reklam yok, analiz yok.
 
 Cüce sadece bir oyun – ama halk inancında ona inananlar için gerçekti.
+
+Kullanım Koşulları (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Gizlilik Politikası: https://stalbin.github.io/nissen/integritet.html
 ```
