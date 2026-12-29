@@ -24,9 +24,9 @@
 "sv_behind" = "Nissen är på baksidan av huset just nu";
 "sv_out_of_view" = "Nissen är precis utanför bilden – vänd dig om";
 "sv_none" = "Google har ingen gatubild nära tomten";
-"trial_reminder" = "Provperioden slutar snart. Sedan kostar Nissen %s per år.";
+"trial_reminder" = "Provperioden slutar snart. Sedan kostar Nissen %@ per år.";
 "locked_title" = "Provperioden är slut";
-"locked_text" = "Nissen kostar %s per år. Pengarna går till kartan och gatubilderna.";
+"locked_text" = "Nissen kostar %@ per år. Pengarna går till kartan och gatubilderna.";
 "subscribe" = "Prenumerera";
 "restore" = "Återställ köp";
 "terms" = "Förnyas automatiskt varje år tills du avslutar prenumerationen i butikens inställningar.";
@@ -42,7 +42,7 @@
 "chase_count" = "Nästan fångad: %d";
 "close_up" = "Nära nissen";
 "welcome_title" = "Välkommen till Nissen";
-"welcome_text" = "Nissen visar var gårdens nisse kanske tassar runt på din tomt just nu, och du kan försöka smyga dig på honom.\n\nDe första tre dygnen är gratis. Sedan kostar Nissen %s per år. Det är en prenumeration i appbutiken som förnyas automatiskt varje år tills du avslutar den. När provperioden är slut väljer du själv om du vill prenumerera.";
+"welcome_text" = "Nissen visar var gårdens nisse kanske tassar runt på din tomt just nu, och du kan försöka smyga dig på honom.\n\nDe första tre dygnen är gratis. Sedan kostar Nissen %@ per år. Det är en prenumeration i appbutiken som förnyas automatiskt varje år tills du avslutar den. När provperioden är slut väljer du själv om du vill prenumerera.";
 "welcome_ok" = "Sätt igång";
 "guide_title" = "Så fungerar Nissen";
 "g_plot_h" = "Tomten";
@@ -91,3 +91,6 @@
 "sv_coming" = "Han är på väg fram mot vägen";
 "sv_close" = "Tillbaka till kartan";
 "sv_gone" = "Nissen har gått tillbaka. Gatubilden stängs strax.";
+"sub_title" = "Prenumeration";
+"sub_trial" = "De första tre dygnen är gratis.";
+"sub_active" = "Du prenumererar på Nissen. Tack!";

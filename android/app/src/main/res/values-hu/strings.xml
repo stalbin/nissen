@@ -93,4 +93,7 @@
     <string name="sv_coming">Úton van az út felé</string>
     <string name="sv_close">Vissza a térképhez</string>
     <string name="sv_gone">A manó visszament. Az utcakép mindjárt bezárul.</string>
+    <string name="sub_title">Előfizetés</string>
+    <string name="sub_trial">Az első három nap ingyenes.</string>
+    <string name="sub_active">Előfizettél a Nissenre. Köszönjük!</string>
 </resources>

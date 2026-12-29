@@ -24,9 +24,9 @@
 "sv_behind" = "O duende está atrás da casa neste momento";
 "sv_out_of_view" = "O duende está mesmo fora da imagem – vira-te";
 "sv_none" = "A Google não tem vista de rua perto do terreno";
-"trial_reminder" = "O teu período de teste gratuito termina em breve. Depois, o Nissen custa %s por ano.";
+"trial_reminder" = "O teu período de teste gratuito termina em breve. Depois, o Nissen custa %@ por ano.";
 "locked_title" = "O período de teste terminou";
-"locked_text" = "O Nissen custa %s por ano. O dinheiro paga o mapa e as vistas de rua.";
+"locked_text" = "O Nissen custa %@ por ano. O dinheiro paga o mapa e as vistas de rua.";
 "subscribe" = "Subscrever";
 "restore" = "Restaurar compra";
 "terms" = "Renova-se automaticamente todos os anos até cancelares a subscrição nas definições da loja.";
@@ -42,7 +42,7 @@
 "chase_count" = "Quase apanhado: %d";
 "close_up" = "Perto do duende";
 "welcome_title" = "Bem-vindo ao Nissen";
-"welcome_text" = "O Nissen mostra por onde o duende da quinta talvez ande neste momento no teu terreno, e podes tentar aproximar-te dele às escondidas.\n\nOs três primeiros dias são gratuitos. Depois, o Nissen custa %s por ano. É uma subscrição na loja de apps que se renova automaticamente todos os anos até a cancelares. Quando o período de teste terminar, és tu que decides se queres subscrever.";
+"welcome_text" = "O Nissen mostra por onde o duende da quinta talvez ande neste momento no teu terreno, e podes tentar aproximar-te dele às escondidas.\n\nOs três primeiros dias são gratuitos. Depois, o Nissen custa %@ por ano. É uma subscrição na loja de apps que se renova automaticamente todos os anos até a cancelares. Quando o período de teste terminar, és tu que decides se queres subscrever.";
 "welcome_ok" = "Vamos lá";
 "guide_title" = "Como funciona o Nissen";
 "g_plot_h" = "O terreno";
@@ -91,3 +91,6 @@
 "sv_coming" = "Está a caminho da rua";
 "sv_close" = "Voltar ao mapa";
 "sv_gone" = "O duende voltou para trás. A vista da rua vai fechar já.";
+"sub_title" = "Subscrição";
+"sub_trial" = "Os três primeiros dias são grátis.";
+"sub_active" = "Tens uma subscrição do Nissen. Obrigado!";

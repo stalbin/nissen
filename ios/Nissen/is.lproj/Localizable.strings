@@ -24,9 +24,9 @@
 "sv_behind" = "Búálfurinn er bak við húsið einmitt núna";
 "sv_out_of_view" = "Búálfurinn er rétt utan myndarinnar – snúðu þér við";
 "sv_none" = "Google er ekki með götumynd nálægt lóðinni";
-"trial_reminder" = "Prufutímanum lýkur bráðum. Eftir það kostar Nissen %s á ári.";
+"trial_reminder" = "Prufutímanum lýkur bráðum. Eftir það kostar Nissen %@ á ári.";
 "locked_title" = "Prufutímanum er lokið";
-"locked_text" = "Nissen kostar %s á ári. Peningarnir fara í kortið og götumyndirnar.";
+"locked_text" = "Nissen kostar %@ á ári. Peningarnir fara í kortið og götumyndirnar.";
 "subscribe" = "Gerast áskrifandi";
 "restore" = "Endurheimta kaup";
 "terms" = "Endurnýjast sjálfkrafa á hverju ári þar til þú segir áskriftinni upp í stillingum verslunarinnar.";
@@ -42,7 +42,7 @@
 "chase_count" = "Næstum náð: %d";
 "close_up" = "Nálægt búálfinum";
 "welcome_title" = "Velkomin í Nissen";
-"welcome_text" = "Nissen sýnir hvar búálfurinn á bænum gæti verið að læðast um lóðina þína einmitt núna, og þú getur reynt að læðast að honum.\n\nFyrstu þrír sólarhringarnir eru ókeypis. Eftir það kostar Nissen %s á ári. Þetta er áskrift í appversluninni sem endurnýjast sjálfkrafa á hverju ári þar til þú segir henni upp. Þegar prufutímanum lýkur ræður þú hvort þú vilt gerast áskrifandi.";
+"welcome_text" = "Nissen sýnir hvar búálfurinn á bænum gæti verið að læðast um lóðina þína einmitt núna, og þú getur reynt að læðast að honum.\n\nFyrstu þrír sólarhringarnir eru ókeypis. Eftir það kostar Nissen %@ á ári. Þetta er áskrift í appversluninni sem endurnýjast sjálfkrafa á hverju ári þar til þú segir henni upp. Þegar prufutímanum lýkur ræður þú hvort þú vilt gerast áskrifandi.";
 "welcome_ok" = "Byrjum";
 "guide_title" = "Svona virkar Nissen";
 "g_plot_h" = "Lóðin";
@@ -91,3 +91,6 @@
 "sv_coming" = "Hann er á leið að veginum";
 "sv_close" = "Aftur á kortið";
 "sv_gone" = "Búálfurinn er farinn aftur. Götumyndin lokast brátt.";
+"sub_title" = "Áskrift";
+"sub_trial" = "Fyrstu þrír sólarhringarnir eru ókeypis.";
+"sub_active" = "Þú ert áskrifandi að Nissen. Takk!";

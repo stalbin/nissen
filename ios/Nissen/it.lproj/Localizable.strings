@@ -24,9 +24,9 @@
 "sv_behind" = "Il folletto ora è dietro la casa";
 "sv_out_of_view" = "Il folletto è appena fuori dall'immagine – girati";
 "sv_none" = "Google non ha una vista stradale vicino al terreno";
-"trial_reminder" = "La prova gratuita sta per finire. Poi Nissen costa %s all'anno.";
+"trial_reminder" = "La prova gratuita sta per finire. Poi Nissen costa %@ all'anno.";
 "locked_title" = "La prova gratuita è finita";
-"locked_text" = "Nissen costa %s all'anno. I soldi pagano la mappa e le viste stradali.";
+"locked_text" = "Nissen costa %@ all'anno. I soldi pagano la mappa e le viste stradali.";
 "subscribe" = "Abbonati";
 "restore" = "Ripristina acquisto";
 "terms" = "Si rinnova automaticamente ogni anno finché non annulli l'abbonamento nelle impostazioni dello store.";
@@ -42,7 +42,7 @@
 "chase_count" = "Quasi preso: %d";
 "close_up" = "Vicino al folletto";
 "welcome_title" = "Benvenuto in Nissen";
-"welcome_text" = "Nissen mostra dove il folletto della fattoria potrebbe gironzolare sul tuo terreno in questo momento, e puoi provare ad avvicinarti di soppiatto.\n\nI primi tre giorni sono gratuiti. Poi Nissen costa %s all'anno. È un abbonamento nello store delle app che si rinnova automaticamente ogni anno finché non lo annulli. Alla fine della prova decidi tu se abbonarti.";
+"welcome_text" = "Nissen mostra dove il folletto della fattoria potrebbe gironzolare sul tuo terreno in questo momento, e puoi provare ad avvicinarti di soppiatto.\n\nI primi tre giorni sono gratuiti. Poi Nissen costa %@ all'anno. È un abbonamento nello store delle app che si rinnova automaticamente ogni anno finché non lo annulli. Alla fine della prova decidi tu se abbonarti.";
 "welcome_ok" = "Cominciamo";
 "guide_title" = "Come funziona Nissen";
 "g_plot_h" = "Il terreno";
@@ -91,3 +91,6 @@
 "sv_coming" = "Sta andando verso la strada";
 "sv_close" = "Torna alla mappa";
 "sv_gone" = "Il folletto è tornato indietro. La vista stradale si chiude a breve.";
+"sub_title" = "Abbonamento";
+"sub_trial" = "I primi tre giorni sono gratuiti.";
+"sub_active" = "Sei abbonato a Nissen. Grazie!";

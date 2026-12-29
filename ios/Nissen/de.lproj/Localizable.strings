@@ -24,9 +24,9 @@
 "sv_behind" = "Der Wichtel ist gerade hinter dem Haus";
 "sv_out_of_view" = "Der Wichtel ist knapp außerhalb des Bildes – dreh dich um";
 "sv_none" = "Google hat keine Straßenansicht in der Nähe des Grundstücks";
-"trial_reminder" = "Dein kostenloser Test endet bald. Danach kostet Nissen %s pro Jahr.";
+"trial_reminder" = "Dein kostenloser Test endet bald. Danach kostet Nissen %@ pro Jahr.";
 "locked_title" = "Der kostenlose Test ist vorbei";
-"locked_text" = "Nissen kostet %s pro Jahr. Das Geld bezahlt die Karte und die Straßenansichten.";
+"locked_text" = "Nissen kostet %@ pro Jahr. Das Geld bezahlt die Karte und die Straßenansichten.";
 "subscribe" = "Abonnieren";
 "restore" = "Kauf wiederherstellen";
 "terms" = "Verlängert sich jedes Jahr automatisch, bis du das Abo in den Einstellungen des Stores kündigst.";
@@ -42,7 +42,7 @@
 "chase_count" = "Fast gefangen: %d";
 "close_up" = "Nah am Wichtel";
 "welcome_title" = "Willkommen bei Nissen";
-"welcome_text" = "Nissen zeigt, wo der Hofwichtel vielleicht gerade über dein Grundstück tappt, und du kannst versuchen, dich an ihn heranzuschleichen.\n\nDie ersten drei Tage sind kostenlos. Danach kostet Nissen %s pro Jahr. Es ist ein Abo im App-Store, das sich jedes Jahr automatisch verlängert, bis du es kündigst. Wenn der Test vorbei ist, entscheidest du selbst, ob du abonnieren möchtest.";
+"welcome_text" = "Nissen zeigt, wo der Hofwichtel vielleicht gerade über dein Grundstück tappt, und du kannst versuchen, dich an ihn heranzuschleichen.\n\nDie ersten drei Tage sind kostenlos. Danach kostet Nissen %@ pro Jahr. Es ist ein Abo im App-Store, das sich jedes Jahr automatisch verlängert, bis du es kündigst. Wenn der Test vorbei ist, entscheidest du selbst, ob du abonnieren möchtest.";
 "welcome_ok" = "Los geht's";
 "guide_title" = "So funktioniert Nissen";
 "g_plot_h" = "Das Grundstück";
@@ -91,3 +91,6 @@
 "sv_coming" = "Er ist auf dem Weg zur Straße";
 "sv_close" = "Zurück zur Karte";
 "sv_gone" = "Der Wichtel ist zurückgegangen. Die Straßenansicht schließt gleich.";
+"sub_title" = "Abo";
+"sub_trial" = "Die ersten drei Tage sind kostenlos.";
+"sub_active" = "Du hast Nissen abonniert. Danke!";

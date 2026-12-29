@@ -24,9 +24,9 @@
 "sv_behind" = "Le lutin est derrière la maison en ce moment";
 "sv_out_of_view" = "Le lutin est juste hors de l'image – retourne-toi";
 "sv_none" = "Google n'a pas de vue de la rue près du terrain";
-"trial_reminder" = "Ton essai gratuit se termine bientôt. Ensuite, Nissen coûte %s par an.";
+"trial_reminder" = "Ton essai gratuit se termine bientôt. Ensuite, Nissen coûte %@ par an.";
 "locked_title" = "L'essai gratuit est terminé";
-"locked_text" = "Nissen coûte %s par an. L'argent paie la carte et les vues de la rue.";
+"locked_text" = "Nissen coûte %@ par an. L'argent paie la carte et les vues de la rue.";
 "subscribe" = "S'abonner";
 "restore" = "Restaurer l'achat";
 "terms" = "Se renouvelle automatiquement chaque année jusqu'à ce que tu résilies l'abonnement dans les réglages de la boutique.";
@@ -42,7 +42,7 @@
 "chase_count" = "Presque attrapé : %d";
 "close_up" = "Près du lutin";
 "welcome_title" = "Bienvenue dans Nissen";
-"welcome_text" = "Nissen montre où le lutin de la ferme trottine peut-être sur ton terrain en ce moment, et tu peux essayer de t'approcher de lui en douce.\n\nLes trois premiers jours sont gratuits. Ensuite, Nissen coûte %s par an. C'est un abonnement dans la boutique d'applis, renouvelé automatiquement chaque année jusqu'à ce que tu le résilies. À la fin de l'essai, c'est toi qui décides si tu veux t'abonner.";
+"welcome_text" = "Nissen montre où le lutin de la ferme trottine peut-être sur ton terrain en ce moment, et tu peux essayer de t'approcher de lui en douce.\n\nLes trois premiers jours sont gratuits. Ensuite, Nissen coûte %@ par an. C'est un abonnement dans la boutique d'applis, renouvelé automatiquement chaque année jusqu'à ce que tu le résilies. À la fin de l'essai, c'est toi qui décides si tu veux t'abonner.";
 "welcome_ok" = "C'est parti";
 "guide_title" = "Comment fonctionne Nissen";
 "g_plot_h" = "Le terrain";
@@ -91,3 +91,6 @@
 "sv_coming" = "Il se dirige vers la route";
 "sv_close" = "Retour à la carte";
 "sv_gone" = "Le lutin est reparti. La vue de la rue va se fermer.";
+"sub_title" = "Abonnement";
+"sub_trial" = "Les trois premiers jours sont gratuits.";
+"sub_active" = "Tu es abonné à Nissen. Merci !";

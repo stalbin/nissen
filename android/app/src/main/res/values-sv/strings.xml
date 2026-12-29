@@ -93,4 +93,7 @@
     <string name="sv_coming">Han är på väg fram mot vägen</string>
     <string name="sv_close">Tillbaka till kartan</string>
     <string name="sv_gone">Nissen har gått tillbaka. Gatubilden stängs strax.</string>
+    <string name="sub_title">Prenumeration</string>
+    <string name="sub_trial">De första tre dygnen är gratis.</string>
+    <string name="sub_active">Du prenumererar på Nissen. Tack!</string>
 </resources>

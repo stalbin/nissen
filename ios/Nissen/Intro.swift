@@ -74,10 +74,23 @@ struct GuideView: View {
 struct LanguageView: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage("lang") private var lang = ""
+    @ObservedObject var store: Store
 
     var body: some View {
         NavigationStack {
             List {
+                // Prenumerationen: pris, villkor, köp och återställ, när som helst
+                Section(header: Text("sub_title")) {
+                    NavigationLink {
+                        ScrollView { LockedView(store: store, locked: false) }
+                    } label: {
+                        HStack {
+                            Text(LocalizedStringKey(store.subscribed ? "sub_title" : "subscribe"))
+                            Spacer()
+                            Text(store.subscribed ? "✓" : store.price).foregroundStyle(.secondary)
+                        }
+                    }
+                }
                 Section(header: Text("language")) {
                     row("", Text("system_language"))
                     ForEach(AppLanguage.all, id: \.code) { l in row(l.code, Text(verbatim: l.name)) }

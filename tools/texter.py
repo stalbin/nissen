@@ -29,7 +29,8 @@ for s in sprak:
     # iPhone
     def strings(par):
         def q(v):
-            return v.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
+            # Swift-strängar formateras med %@; %s skulle ge skräptecken i stället för priset
+            return v.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n").replace("%s", "%@")
         return "/* Skapad av tools/texter.py ur texter.json. Ändra inte här. */\n" + "".join(f'"{k}" = "{q(v)}";\n' for k, v in par)
     lp = ROT / "ios/Nissen" / f"{s}.lproj"
     lp.mkdir(parents=True, exist_ok=True)

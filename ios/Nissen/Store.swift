@@ -93,25 +93,32 @@ final class Store: ObservableObject {
 let privacyURL = URL(string: "https://stalbin.github.io/nissen/integritet.html")!
 let eulaURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
 
-/// Låssidan när provperioden är slut.
+/// Prenumerationssidan: låssidan när provperioden är slut, och samma sida från kugghjulet under provperioden
+/// (så att pris, villkor och köpknapp alltid går att nå).
 struct LockedView: View {
     @ObservedObject var store: Store
+    var locked = true
 
     var body: some View {
         VStack(spacing: 16) {
             Spacer()
             TomteView().frame(width: 100, height: 115)
-            Text("locked_title").font(.title2.weight(.semibold))
-            Text(String(format: String(localized: "locked_text"), store.price)).multilineTextAlignment(.center)
-            Button {
-                Task { await store.buy() }
-            } label: {
-                Text(String(localized: "subscribe") + " · " + store.price).frame(maxWidth: .infinity)
+            Text(LocalizedStringKey(locked ? "locked_title" : "sub_title")).font(.title2.weight(.semibold))
+            if store.subscribed {
+                Text("sub_active").multilineTextAlignment(.center)
+            } else {
+                if !locked { Text("sub_trial").multilineTextAlignment(.center) }
+                Text(String(format: String(localized: "locked_text"), store.price)).multilineTextAlignment(.center)
+                Button {
+                    Task { await store.buy() }
+                } label: {
+                    Text(String(localized: "subscribe") + " · " + store.price).frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .disabled(store.product == nil)
+                if let m = store.message { Text(m).font(.footnote).foregroundStyle(.red) }
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-            .disabled(store.product == nil)
-            if let m = store.message { Text(m).font(.footnote).foregroundStyle(.red) }
             Text("terms").font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
             HStack(spacing: 20) {
                 Button("restore") { Task { await store.restore() } }

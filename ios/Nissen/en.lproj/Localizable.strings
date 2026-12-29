@@ -24,9 +24,9 @@
 "sv_behind" = "The nisse is behind the house right now";
 "sv_out_of_view" = "The nisse is just outside the picture – turn around";
 "sv_none" = "Google has no street view near the yard";
-"trial_reminder" = "Your free trial ends soon. After that Nissen costs %s a year.";
+"trial_reminder" = "Your free trial ends soon. After that Nissen costs %@ a year.";
 "locked_title" = "The free trial is over";
-"locked_text" = "Nissen costs %s a year. The money pays for the map and the street views.";
+"locked_text" = "Nissen costs %@ a year. The money pays for the map and the street views.";
 "subscribe" = "Subscribe";
 "restore" = "Restore purchase";
 "terms" = "Renews automatically every year until you cancel it in the store's subscription settings.";
@@ -42,7 +42,7 @@
 "chase_count" = "Nearly caught: %d";
 "close_up" = "Close up";
 "welcome_title" = "Welcome to Nissen";
-"welcome_text" = "Nissen shows where the farm's nisse might be padding around your yard right now, and you can try to sneak up on him.\n\nThe first three days are free. After that Nissen costs %s a year. It is a subscription in the app store that renews automatically every year until you cancel it. When the trial is over, you decide whether you want to subscribe.";
+"welcome_text" = "Nissen shows where the farm's nisse might be padding around your yard right now, and you can try to sneak up on him.\n\nThe first three days are free. After that Nissen costs %@ a year. It is a subscription in the app store that renews automatically every year until you cancel it. When the trial is over, you decide whether you want to subscribe.";
 "welcome_ok" = "Let's go";
 "guide_title" = "How Nissen works";
 "g_plot_h" = "The yard";
@@ -91,3 +91,6 @@
 "sv_coming" = "He's on his way to the road";
 "sv_close" = "Back to the map";
 "sv_gone" = "The nisse has gone back. The street view will close shortly.";
+"sub_title" = "Subscription";
+"sub_trial" = "The first three days are free.";
+"sub_active" = "You subscribe to Nissen. Thank you!";

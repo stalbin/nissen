@@ -24,9 +24,9 @@
 "sv_behind" = "Cüce şu anda evin arkasında";
 "sv_out_of_view" = "Cüce resmin hemen dışında – arkana dön";
 "sv_none" = "Google'ın bahçenin yakınında sokak görünümü yok";
-"trial_reminder" = "Ücretsiz deneme süren yakında bitiyor. Sonrasında Nissen yılda %s.";
+"trial_reminder" = "Ücretsiz deneme süren yakında bitiyor. Sonrasında Nissen yılda %@.";
 "locked_title" = "Ücretsiz deneme süresi bitti";
-"locked_text" = "Nissen yılda %s. Bu para haritayı ve sokak görünümlerini karşılıyor.";
+"locked_text" = "Nissen yılda %@. Bu para haritayı ve sokak görünümlerini karşılıyor.";
 "subscribe" = "Abone ol";
 "restore" = "Satın alımı geri yükle";
 "terms" = "Mağaza ayarlarından aboneliği iptal edene kadar her yıl otomatik olarak yenilenir.";
@@ -42,7 +42,7 @@
 "chase_count" = "Neredeyse yakalandı: %d";
 "close_up" = "Cüceye yakın";
 "welcome_title" = "Nissen'e hoş geldin";
-"welcome_text" = "Nissen, çiftliğin cücesinin şu anda bahçende nerede dolaşıyor olabileceğini gösterir; ona gizlice yaklaşmayı da deneyebilirsin.\n\nİlk üç gün ücretsizdir. Sonrasında Nissen yılda %s. Bu, uygulama mağazasında, sen iptal edene kadar her yıl otomatik olarak yenilenen bir aboneliktir. Deneme süresi bittiğinde abone olup olmayacağına sen karar verirsin.";
+"welcome_text" = "Nissen, çiftliğin cücesinin şu anda bahçende nerede dolaşıyor olabileceğini gösterir; ona gizlice yaklaşmayı da deneyebilirsin.\n\nİlk üç gün ücretsizdir. Sonrasında Nissen yılda %@. Bu, uygulama mağazasında, sen iptal edene kadar her yıl otomatik olarak yenilenen bir aboneliktir. Deneme süresi bittiğinde abone olup olmayacağına sen karar verirsin.";
 "welcome_ok" = "Başlayalım";
 "guide_title" = "Nissen nasıl çalışır";
 "g_plot_h" = "Bahçe";
@@ -91,3 +91,6 @@
 "sv_coming" = "Yola doğru gidiyor";
 "sv_close" = "Haritaya dön";
 "sv_gone" = "Cüce geri gitti. Sokak görünümü birazdan kapanacak.";
+"sub_title" = "Abonelik";
+"sub_trial" = "İlk üç gün ücretsizdir.";
+"sub_active" = "Nissen abonesisin. Teşekkürler!";

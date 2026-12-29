@@ -24,9 +24,9 @@
 "sv_behind" = "Skřítek je teď za domem";
 "sv_out_of_view" = "Skřítek je těsně mimo záběr – otoč se";
 "sv_none" = "Google nemá v blízkosti pozemku pohled z ulice";
-"trial_reminder" = "Tvoje zkušební období brzy skončí. Potom stojí Nissen %s ročně.";
+"trial_reminder" = "Tvoje zkušební období brzy skončí. Potom stojí Nissen %@ ročně.";
 "locked_title" = "Zkušební období skončilo";
-"locked_text" = "Nissen stojí %s ročně. Peníze jdou na mapu a pohledy z ulice.";
+"locked_text" = "Nissen stojí %@ ročně. Peníze jdou na mapu a pohledy z ulice.";
 "subscribe" = "Předplatit";
 "restore" = "Obnovit nákup";
 "terms" = "Obnovuje se automaticky každý rok, dokud předplatné nezrušíš v nastavení obchodu.";
@@ -42,7 +42,7 @@
 "chase_count" = "Skoro chycen: %d";
 "close_up" = "Blízko skřítka";
 "welcome_title" = "Vítej v aplikaci Nissen";
-"welcome_text" = "Nissen ukazuje, kde se skřítek ze statku možná právě teď prochází po tvém pozemku, a ty se k němu můžeš zkusit připlížit.\n\nPrvní tři dny jsou zdarma. Potom stojí Nissen %s ročně. Je to předplatné v obchodě s aplikacemi, které se každý rok automaticky obnovuje, dokud ho nezrušíš. Po skončení zkušebního období je na tobě, jestli si ho předplatíš.";
+"welcome_text" = "Nissen ukazuje, kde se skřítek ze statku možná právě teď prochází po tvém pozemku, a ty se k němu můžeš zkusit připlížit.\n\nPrvní tři dny jsou zdarma. Potom stojí Nissen %@ ročně. Je to předplatné v obchodě s aplikacemi, které se každý rok automaticky obnovuje, dokud ho nezrušíš. Po skončení zkušebního období je na tobě, jestli si ho předplatíš.";
 "welcome_ok" = "Jdeme na to";
 "guide_title" = "Jak Nissen funguje";
 "g_plot_h" = "Pozemek";
@@ -91,3 +91,6 @@
 "sv_coming" = "Je na cestě k silnici";
 "sv_close" = "Zpět na mapu";
 "sv_gone" = "Skřítek odešel zpět. Pohled z ulice se brzy zavře.";
+"sub_title" = "Předplatné";
+"sub_trial" = "První tři dny jsou zdarma.";
+"sub_active" = "Máš předplatné Nissen. Děkujeme!";

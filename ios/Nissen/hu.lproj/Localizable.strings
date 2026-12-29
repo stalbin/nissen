@@ -24,9 +24,9 @@
 "sv_behind" = "A manó most a ház mögött van";
 "sv_out_of_view" = "A manó épp a képen kívül van – fordulj meg";
 "sv_none" = "A Google-nek nincs utcaképe a telek közelében";
-"trial_reminder" = "Az ingyenes próbaidőd hamarosan lejár. Utána a Nissen ára évi %s.";
+"trial_reminder" = "Az ingyenes próbaidőd hamarosan lejár. Utána a Nissen ára évi %@.";
 "locked_title" = "Az ingyenes próbaidő lejárt";
-"locked_text" = "A Nissen ára évi %s. A pénzből a térképet és az utcaképeket fizetjük.";
+"locked_text" = "A Nissen ára évi %@. A pénzből a térképet és az utcaképeket fizetjük.";
 "subscribe" = "Előfizetés";
 "restore" = "Vásárlás visszaállítása";
 "terms" = "Minden évben automatikusan megújul, amíg le nem mondod az előfizetést az áruház beállításaiban.";
@@ -42,7 +42,7 @@
 "chase_count" = "Majdnem elkapva: %d";
 "close_up" = "A manó közelében";
 "welcome_title" = "Üdv a Nissenben";
-"welcome_text" = "A Nissen megmutatja, hol totyoghat éppen a tanya manója a telkeden, és megpróbálhatsz odalopakodni hozzá.\n\nAz első három nap ingyenes. Utána a Nissen ára évi %s. Ez egy előfizetés az alkalmazásboltban, amely minden évben automatikusan megújul, amíg le nem mondod. A próbaidő végén te döntöd el, hogy előfizetsz-e.";
+"welcome_text" = "A Nissen megmutatja, hol totyoghat éppen a tanya manója a telkeden, és megpróbálhatsz odalopakodni hozzá.\n\nAz első három nap ingyenes. Utána a Nissen ára évi %@. Ez egy előfizetés az alkalmazásboltban, amely minden évben automatikusan megújul, amíg le nem mondod. A próbaidő végén te döntöd el, hogy előfizetsz-e.";
 "welcome_ok" = "Kezdjük";
 "guide_title" = "Így működik a Nissen";
 "g_plot_h" = "A telek";
@@ -91,3 +91,6 @@
 "sv_coming" = "Úton van az út felé";
 "sv_close" = "Vissza a térképhez";
 "sv_gone" = "A manó visszament. Az utcakép mindjárt bezárul.";
+"sub_title" = "Előfizetés";
+"sub_trial" = "Az első három nap ingyenes.";
+"sub_active" = "Előfizettél a Nissenre. Köszönjük!";

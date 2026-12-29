@@ -93,4 +93,7 @@
     <string name="sv_coming">Hän on matkalla tielle</string>
     <string name="sv_close">Takaisin karttaan</string>
     <string name="sv_gone">Tonttu on mennyt takaisin. Katunäkymä sulkeutuu pian.</string>
+    <string name="sub_title">Tilaus</string>
+    <string name="sub_trial">Kolme ensimmäistä vuorokautta ovat ilmaisia.</string>
+    <string name="sub_active">Tilaat Nisseniä. Kiitos!</string>
 </resources>

@@ -37,6 +37,6 @@ The app works the same in all regions. The only difference is that Street View i
 Not applicable. The nisse is traditional public-domain folklore. Map, aerial and street imagery are used through Apple's and Google's official SDKs and APIs under their terms, with attribution shown in the app.
 
 **7. In-App Purchase**
-One auto-renewable subscription, "nissen_yearly" (1 € / year in the euro zone). The app is free to use for 3 days from first launch, without any purchase. After that, the subscription unlocks the whole app (map, nisse, street view, parent mode). "Restore purchases" is available on the subscription screen. The subscription has been submitted together with this version.
+One auto-renewable subscription, "nissen_yearly" (1 € / year in the euro zone). The app is free to use for 3 days from first launch, without any purchase. After that, the subscription unlocks the whole app (map, nisse, street view, parent mode). The subscription screen, with price, terms, Terms of Use (EULA), Privacy Policy, Subscribe and Restore purchases, can be opened at any time during the trial: tap the gear icon (top right) → Subscription. After the trial it is shown automatically. The subscription has been submitted together with this version.
 
 Thank you!

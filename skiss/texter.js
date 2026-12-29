@@ -92,7 +92,10 @@ window.TEXTER = {
   "sv_next_in": "He'll peek out at the road in %d min",
   "sv_coming": "He's on his way to the road",
   "sv_close": "Back to the map",
-  "sv_gone": "The nisse has gone back. The street view will close shortly."
+  "sv_gone": "The nisse has gone back. The street view will close shortly.",
+  "sub_title": "Subscription",
+  "sub_trial": "The first three days are free.",
+  "sub_active": "You subscribe to Nissen. Thank you!"
  },
  "sv": {
   "app_name": "Nissen",
@@ -187,7 +190,10 @@ window.TEXTER = {
   "sv_next_in": "Han tittar ut mot vägen om %d min",
   "sv_coming": "Han är på väg fram mot vägen",
   "sv_close": "Tillbaka till kartan",
-  "sv_gone": "Nissen har gått tillbaka. Gatubilden stängs strax."
+  "sv_gone": "Nissen har gått tillbaka. Gatubilden stängs strax.",
+  "sub_title": "Prenumeration",
+  "sub_trial": "De första tre dygnen är gratis.",
+  "sub_active": "Du prenumererar på Nissen. Tack!"
  },
  "nb": {
   "app_name": "Nissen",
@@ -282,7 +288,10 @@ window.TEXTER = {
   "sv_next_in": "Han kikker ut mot veien om %d min",
   "sv_coming": "Han er på vei mot veien",
   "sv_close": "Tilbake til kartet",
-  "sv_gone": "Nissen har gått tilbake. Gatebildet lukkes snart."
+  "sv_gone": "Nissen har gått tilbake. Gatebildet lukkes snart.",
+  "sub_title": "Abonnement",
+  "sub_trial": "De tre første døgnene er gratis.",
+  "sub_active": "Du abonnerer på Nissen. Takk!"
  },
  "da": {
   "app_name": "Nissen",
@@ -377,7 +386,10 @@ window.TEXTER = {
   "sv_next_in": "Han kigger ud mod vejen om %d min",
   "sv_coming": "Han er på vej hen mod vejen",
   "sv_close": "Tilbage til kortet",
-  "sv_gone": "Nissen er gået tilbage. Gadebilledet lukkes om lidt."
+  "sv_gone": "Nissen er gået tilbage. Gadebilledet lukkes om lidt.",
+  "sub_title": "Abonnement",
+  "sub_trial": "De første tre døgn er gratis.",
+  "sub_active": "Du abonnerer på Nissen. Tak!"
  },
  "is": {
   "app_name": "Nissen",
@@ -472,7 +484,10 @@ window.TEXTER = {
   "sv_next_in": "Hann gægist út á veginn eftir %d mín",
   "sv_coming": "Hann er á leið að veginum",
   "sv_close": "Aftur á kortið",
-  "sv_gone": "Búálfurinn er farinn aftur. Götumyndin lokast brátt."
+  "sv_gone": "Búálfurinn er farinn aftur. Götumyndin lokast brátt.",
+  "sub_title": "Áskrift",
+  "sub_trial": "Fyrstu þrír sólarhringarnir eru ókeypis.",
+  "sub_active": "Þú ert áskrifandi að Nissen. Takk!"
  },
  "fi": {
   "app_name": "Nissen",
@@ -567,7 +582,10 @@ window.TEXTER = {
   "sv_next_in": "Hän kurkistaa tielle %d min kuluttua",
   "sv_coming": "Hän on matkalla tielle",
   "sv_close": "Takaisin karttaan",
-  "sv_gone": "Tonttu on mennyt takaisin. Katunäkymä sulkeutuu pian."
+  "sv_gone": "Tonttu on mennyt takaisin. Katunäkymä sulkeutuu pian.",
+  "sub_title": "Tilaus",
+  "sub_trial": "Kolme ensimmäistä vuorokautta ovat ilmaisia.",
+  "sub_active": "Tilaat Nisseniä. Kiitos!"
  },
  "de": {
   "app_name": "Nissen",
@@ -662,7 +680,10 @@ window.TEXTER = {
   "sv_next_in": "Er späht in %d Min. zur Straße",
   "sv_coming": "Er ist auf dem Weg zur Straße",
   "sv_close": "Zurück zur Karte",
-  "sv_gone": "Der Wichtel ist zurückgegangen. Die Straßenansicht schließt gleich."
+  "sv_gone": "Der Wichtel ist zurückgegangen. Die Straßenansicht schließt gleich.",
+  "sub_title": "Abo",
+  "sub_trial": "Die ersten drei Tage sind kostenlos.",
+  "sub_active": "Du hast Nissen abonniert. Danke!"
  },
  "fr": {
   "app_name": "Nissen",
@@ -757,7 +778,10 @@ window.TEXTER = {
   "sv_next_in": "Il jettera un œil vers la route dans %d min",
   "sv_coming": "Il se dirige vers la route",
   "sv_close": "Retour à la carte",
-  "sv_gone": "Le lutin est reparti. La vue de la rue va se fermer."
+  "sv_gone": "Le lutin est reparti. La vue de la rue va se fermer.",
+  "sub_title": "Abonnement",
+  "sub_trial": "Les trois premiers jours sont gratuits.",
+  "sub_active": "Tu es abonné à Nissen. Merci !"
  },
  "it": {
   "app_name": "Nissen",
@@ -852,7 +876,10 @@ window.TEXTER = {
   "sv_next_in": "Sbircerà verso la strada tra %d min",
   "sv_coming": "Sta andando verso la strada",
   "sv_close": "Torna alla mappa",
-  "sv_gone": "Il folletto è tornato indietro. La vista stradale si chiude a breve."
+  "sv_gone": "Il folletto è tornato indietro. La vista stradale si chiude a breve.",
+  "sub_title": "Abbonamento",
+  "sub_trial": "I primi tre giorni sono gratuiti.",
+  "sub_active": "Sei abbonato a Nissen. Grazie!"
  },
  "es": {
   "app_name": "Nissen",
@@ -947,7 +974,10 @@ window.TEXTER = {
   "sv_next_in": "Se asomará a la calle en %d min",
   "sv_coming": "Va de camino a la calle",
   "sv_close": "Volver al mapa",
-  "sv_gone": "El duende se ha ido. La vista de la calle se cerrará en breve."
+  "sv_gone": "El duende se ha ido. La vista de la calle se cerrará en breve.",
+  "sub_title": "Suscripción",
+  "sub_trial": "Los tres primeros días son gratis.",
+  "sub_active": "Estás suscrito a Nissen. ¡Gracias!"
  },
  "pt": {
   "app_name": "Nissen",
@@ -1042,7 +1072,10 @@ window.TEXTER = {
   "sv_next_in": "Vai espreitar para a rua daqui a %d min",
   "sv_coming": "Está a caminho da rua",
   "sv_close": "Voltar ao mapa",
-  "sv_gone": "O duende voltou para trás. A vista da rua vai fechar já."
+  "sv_gone": "O duende voltou para trás. A vista da rua vai fechar já.",
+  "sub_title": "Subscrição",
+  "sub_trial": "Os três primeiros dias são grátis.",
+  "sub_active": "Tens uma subscrição do Nissen. Obrigado!"
  },
  "nl": {
   "app_name": "Nissen",
@@ -1137,7 +1170,10 @@ window.TEXTER = {
   "sv_next_in": "Hij gluurt over %d min naar de weg",
   "sv_coming": "Hij is op weg naar de weg",
   "sv_close": "Terug naar de kaart",
-  "sv_gone": "De kabouter is teruggegaan. Het straatbeeld sluit zo."
+  "sv_gone": "De kabouter is teruggegaan. Het straatbeeld sluit zo.",
+  "sub_title": "Abonnement",
+  "sub_trial": "De eerste drie dagen zijn gratis.",
+  "sub_active": "Je hebt een abonnement op Nissen. Bedankt!"
  },
  "pl": {
   "app_name": "Nissen",
@@ -1232,7 +1268,10 @@ window.TEXTER = {
   "sv_next_in": "Zerknie na drogę za %d min",
   "sv_coming": "Idzie w stronę drogi",
   "sv_close": "Wróć do mapy",
-  "sv_gone": "Skrzat wrócił. Widok ulicy zaraz się zamknie."
+  "sv_gone": "Skrzat wrócił. Widok ulicy zaraz się zamknie.",
+  "sub_title": "Subskrypcja",
+  "sub_trial": "Pierwsze trzy doby są bezpłatne.",
+  "sub_active": "Subskrybujesz Nissen. Dziękujemy!"
  },
  "cs": {
   "app_name": "Nissen",
@@ -1327,7 +1366,10 @@ window.TEXTER = {
   "sv_next_in": "Na silnici vykoukne za %d min",
   "sv_coming": "Je na cestě k silnici",
   "sv_close": "Zpět na mapu",
-  "sv_gone": "Skřítek odešel zpět. Pohled z ulice se brzy zavře."
+  "sv_gone": "Skřítek odešel zpět. Pohled z ulice se brzy zavře.",
+  "sub_title": "Předplatné",
+  "sub_trial": "První tři dny jsou zdarma.",
+  "sub_active": "Máš předplatné Nissen. Děkujeme!"
  },
  "hu": {
   "app_name": "Nissen",
@@ -1422,7 +1464,10 @@ window.TEXTER = {
   "sv_next_in": "%d perc múlva kikukucskál az útra",
   "sv_coming": "Úton van az út felé",
   "sv_close": "Vissza a térképhez",
-  "sv_gone": "A manó visszament. Az utcakép mindjárt bezárul."
+  "sv_gone": "A manó visszament. Az utcakép mindjárt bezárul.",
+  "sub_title": "Előfizetés",
+  "sub_trial": "Az első három nap ingyenes.",
+  "sub_active": "Előfizettél a Nissenre. Köszönjük!"
  },
  "nn": {
   "app_name": "Nissen",
@@ -1517,7 +1562,10 @@ window.TEXTER = {
   "sv_next_in": "Han kikar ut mot vegen om %d min",
   "sv_coming": "Han er på veg mot vegen",
   "sv_close": "Tilbake til kartet",
-  "sv_gone": "Nissen har gått tilbake. Gatebiletet blir lukka snart."
+  "sv_gone": "Nissen har gått tilbake. Gatebiletet blir lukka snart.",
+  "sub_title": "Abonnement",
+  "sub_trial": "Dei tre første døgna er gratis.",
+  "sub_active": "Du abonnerer på Nissen. Takk!"
  },
  "uk": {
   "app_name": "Nissen",
@@ -1612,7 +1660,10 @@ window.TEXTER = {
   "sv_next_in": "Він визирне на дорогу за %d хв",
   "sv_coming": "Він іде до дороги",
   "sv_close": "Назад до мапи",
-  "sv_gone": "Домовик пішов назад. Панорама вулиці скоро закриється."
+  "sv_gone": "Домовик пішов назад. Панорама вулиці скоро закриється.",
+  "sub_title": "Передплата",
+  "sub_trial": "Перші три доби безкоштовні.",
+  "sub_active": "Ти маєш передплату Nissen. Дякуємо!"
  },
  "tr": {
   "app_name": "Nissen",
@@ -1707,6 +1758,9 @@ window.TEXTER = {
   "sv_next_in": "%d dakika sonra yola bakacak",
   "sv_coming": "Yola doğru gidiyor",
   "sv_close": "Haritaya dön",
-  "sv_gone": "Cüce geri gitti. Sokak görünümü birazdan kapanacak."
+  "sv_gone": "Cüce geri gitti. Sokak görünümü birazdan kapanacak.",
+  "sub_title": "Abonelik",
+  "sub_trial": "İlk üç gün ücretsizdir.",
+  "sub_active": "Nissen abonesisin. Teşekkürler!"
  }
 };

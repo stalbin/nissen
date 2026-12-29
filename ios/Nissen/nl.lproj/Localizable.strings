@@ -24,9 +24,9 @@
 "sv_behind" = "De kabouter is nu achter het huis";
 "sv_out_of_view" = "De kabouter is net buiten beeld – draai je om";
 "sv_none" = "Google heeft geen straatbeeld in de buurt van het erf";
-"trial_reminder" = "Je gratis proefperiode loopt bijna af. Daarna kost Nissen %s per jaar.";
+"trial_reminder" = "Je gratis proefperiode loopt bijna af. Daarna kost Nissen %@ per jaar.";
 "locked_title" = "De gratis proefperiode is voorbij";
-"locked_text" = "Nissen kost %s per jaar. Het geld betaalt de kaart en de straatbeelden.";
+"locked_text" = "Nissen kost %@ per jaar. Het geld betaalt de kaart en de straatbeelden.";
 "subscribe" = "Abonneren";
 "restore" = "Aankoop herstellen";
 "terms" = "Wordt elk jaar automatisch verlengd totdat je het abonnement opzegt in de instellingen van de winkel.";
@@ -42,7 +42,7 @@
 "chase_count" = "Bijna gevangen: %d";
 "close_up" = "Dicht bij de kabouter";
 "welcome_title" = "Welkom bij Nissen";
-"welcome_text" = "Nissen laat zien waar de kabouter van de boerderij nu misschien over je erf scharrelt, en je kunt proberen hem te besluipen.\n\nDe eerste drie dagen zijn gratis. Daarna kost Nissen %s per jaar. Het is een abonnement in de appwinkel dat elk jaar automatisch wordt verlengd totdat je het opzegt. Als de proefperiode voorbij is, beslis je zelf of je een abonnement wilt.";
+"welcome_text" = "Nissen laat zien waar de kabouter van de boerderij nu misschien over je erf scharrelt, en je kunt proberen hem te besluipen.\n\nDe eerste drie dagen zijn gratis. Daarna kost Nissen %@ per jaar. Het is een abonnement in de appwinkel dat elk jaar automatisch wordt verlengd totdat je het opzegt. Als de proefperiode voorbij is, beslis je zelf of je een abonnement wilt.";
 "welcome_ok" = "Aan de slag";
 "guide_title" = "Zo werkt Nissen";
 "g_plot_h" = "Het erf";
@@ -91,3 +91,6 @@
 "sv_coming" = "Hij is op weg naar de weg";
 "sv_close" = "Terug naar de kaart";
 "sv_gone" = "De kabouter is teruggegaan. Het straatbeeld sluit zo.";
+"sub_title" = "Abonnement";
+"sub_trial" = "De eerste drie dagen zijn gratis.";
+"sub_active" = "Je hebt een abonnement op Nissen. Bedankt!";

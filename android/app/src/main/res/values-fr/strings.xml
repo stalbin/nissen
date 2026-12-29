@@ -93,4 +93,7 @@
     <string name="sv_coming">Il se dirige vers la route</string>
     <string name="sv_close">Retour à la carte</string>
     <string name="sv_gone">Le lutin est reparti. La vue de la rue va se fermer.</string>
+    <string name="sub_title">Abonnement</string>
+    <string name="sub_trial">Les trois premiers jours sont gratuits.</string>
+    <string name="sub_active">Tu es abonné à Nissen. Merci !</string>
 </resources>

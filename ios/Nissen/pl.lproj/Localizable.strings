@@ -24,9 +24,9 @@
 "sv_behind" = "Skrzat jest teraz za domem";
 "sv_out_of_view" = "Skrzat jest tuż poza kadrem – odwróć się";
 "sv_none" = "Google nie ma widoku ulicy w pobliżu działki";
-"trial_reminder" = "Twój darmowy okres próbny wkrótce się kończy. Potem Nissen kosztuje %s rocznie.";
+"trial_reminder" = "Twój darmowy okres próbny wkrótce się kończy. Potem Nissen kosztuje %@ rocznie.";
 "locked_title" = "Darmowy okres próbny dobiegł końca";
-"locked_text" = "Nissen kosztuje %s rocznie. Pieniądze idą na mapę i widoki ulicy.";
+"locked_text" = "Nissen kosztuje %@ rocznie. Pieniądze idą na mapę i widoki ulicy.";
 "subscribe" = "Subskrybuj";
 "restore" = "Przywróć zakup";
 "terms" = "Odnawia się automatycznie co roku, dopóki nie anulujesz subskrypcji w ustawieniach sklepu.";
@@ -42,7 +42,7 @@
 "chase_count" = "Prawie złapany: %d";
 "close_up" = "Blisko skrzata";
 "welcome_title" = "Witaj w Nissen";
-"welcome_text" = "Nissen pokazuje, gdzie skrzat z gospodarstwa może teraz dreptać po twojej działce, a ty możesz spróbować się do niego podkraść.\n\nPierwsze trzy doby są bezpłatne. Potem Nissen kosztuje %s rocznie. To subskrypcja w sklepie z aplikacjami, która odnawia się automatycznie co roku, dopóki jej nie anulujesz. Po okresie próbnym decyzja o subskrypcji należy do ciebie.";
+"welcome_text" = "Nissen pokazuje, gdzie skrzat z gospodarstwa może teraz dreptać po twojej działce, a ty możesz spróbować się do niego podkraść.\n\nPierwsze trzy doby są bezpłatne. Potem Nissen kosztuje %@ rocznie. To subskrypcja w sklepie z aplikacjami, która odnawia się automatycznie co roku, dopóki jej nie anulujesz. Po okresie próbnym decyzja o subskrypcji należy do ciebie.";
 "welcome_ok" = "Zaczynamy";
 "guide_title" = "Jak działa Nissen";
 "g_plot_h" = "Działka";
@@ -91,3 +91,6 @@
 "sv_coming" = "Idzie w stronę drogi";
 "sv_close" = "Wróć do mapy";
 "sv_gone" = "Skrzat wrócił. Widok ulicy zaraz się zamknie.";
+"sub_title" = "Subskrypcja";
+"sub_trial" = "Pierwsze trzy doby są bezpłatne.";
+"sub_active" = "Subskrybujesz Nissen. Dziękujemy!";

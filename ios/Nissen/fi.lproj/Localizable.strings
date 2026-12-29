@@ -24,9 +24,9 @@
 "sv_behind" = "Tonttu on juuri nyt talon takana";
 "sv_out_of_view" = "Tonttu on aivan kuvan ulkopuolella – käänny ympäri";
 "sv_none" = "Googlella ei ole katunäkymää tontin lähellä";
-"trial_reminder" = "Kokeilujakso päättyy pian. Sen jälkeen Nissen maksaa %s vuodessa.";
+"trial_reminder" = "Kokeilujakso päättyy pian. Sen jälkeen Nissen maksaa %@ vuodessa.";
 "locked_title" = "Kokeilujakso on päättynyt";
-"locked_text" = "Nissen maksaa %s vuodessa. Rahat menevät karttaan ja katunäkymiin.";
+"locked_text" = "Nissen maksaa %@ vuodessa. Rahat menevät karttaan ja katunäkymiin.";
 "subscribe" = "Tilaa";
 "restore" = "Palauta osto";
 "terms" = "Uusiutuu automaattisesti joka vuosi, kunnes peruutat tilauksen kaupan asetuksista.";
@@ -42,7 +42,7 @@
 "chase_count" = "Melkein kiinni: %d";
 "close_up" = "Lähellä tonttua";
 "welcome_title" = "Tervetuloa Nisseniin";
-"welcome_text" = "Nissen näyttää, missä talon tonttu ehkä tassuttelee tontillasi juuri nyt, ja voit yrittää hiipiä hänen luokseen.\n\nKolme ensimmäistä vuorokautta ovat ilmaisia. Sen jälkeen Nissen maksaa %s vuodessa. Se on sovelluskaupan tilaus, joka uusiutuu automaattisesti joka vuosi, kunnes peruutat sen. Kun kokeilujakso päättyy, päätät itse, haluatko tilata.";
+"welcome_text" = "Nissen näyttää, missä talon tonttu ehkä tassuttelee tontillasi juuri nyt, ja voit yrittää hiipiä hänen luokseen.\n\nKolme ensimmäistä vuorokautta ovat ilmaisia. Sen jälkeen Nissen maksaa %@ vuodessa. Se on sovelluskaupan tilaus, joka uusiutuu automaattisesti joka vuosi, kunnes peruutat sen. Kun kokeilujakso päättyy, päätät itse, haluatko tilata.";
 "welcome_ok" = "Aloitetaan";
 "guide_title" = "Näin Nissen toimii";
 "g_plot_h" = "Tontti";
@@ -91,3 +91,6 @@
 "sv_coming" = "Hän on matkalla tielle";
 "sv_close" = "Takaisin karttaan";
 "sv_gone" = "Tonttu on mennyt takaisin. Katunäkymä sulkeutuu pian.";
+"sub_title" = "Tilaus";
+"sub_trial" = "Kolme ensimmäistä vuorokautta ovat ilmaisia.";
+"sub_active" = "Tilaat Nisseniä. Kiitos!";

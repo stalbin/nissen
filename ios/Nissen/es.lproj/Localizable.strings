@@ -24,9 +24,9 @@
 "sv_behind" = "El duende está detrás de la casa ahora mismo";
 "sv_out_of_view" = "El duende está justo fuera de la imagen: date la vuelta";
 "sv_none" = "Google no tiene vista de calle cerca del terreno";
-"trial_reminder" = "Tu prueba gratuita termina pronto. Después, Nissen cuesta %s al año.";
+"trial_reminder" = "Tu prueba gratuita termina pronto. Después, Nissen cuesta %@ al año.";
 "locked_title" = "La prueba gratuita ha terminado";
-"locked_text" = "Nissen cuesta %s al año. El dinero paga el mapa y las vistas de calle.";
+"locked_text" = "Nissen cuesta %@ al año. El dinero paga el mapa y las vistas de calle.";
 "subscribe" = "Suscribirse";
 "restore" = "Restaurar compra";
 "terms" = "Se renueva automáticamente cada año hasta que canceles la suscripción en los ajustes de la tienda.";
@@ -42,7 +42,7 @@
 "chase_count" = "Casi atrapado: %d";
 "close_up" = "Cerca del duende";
 "welcome_title" = "Te damos la bienvenida a Nissen";
-"welcome_text" = "Nissen muestra por dónde podría estar correteando ahora mismo el duende de la granja en tu terreno, y puedes intentar acercarte a él a hurtadillas.\n\nLos tres primeros días son gratis. Después, Nissen cuesta %s al año. Es una suscripción en la tienda de apps que se renueva automáticamente cada año hasta que la canceles. Cuando termine la prueba, tú decides si quieres suscribirte.";
+"welcome_text" = "Nissen muestra por dónde podría estar correteando ahora mismo el duende de la granja en tu terreno, y puedes intentar acercarte a él a hurtadillas.\n\nLos tres primeros días son gratis. Después, Nissen cuesta %@ al año. Es una suscripción en la tienda de apps que se renueva automáticamente cada año hasta que la canceles. Cuando termine la prueba, tú decides si quieres suscribirte.";
 "welcome_ok" = "Empezar";
 "guide_title" = "Cómo funciona Nissen";
 "g_plot_h" = "El terreno";
@@ -91,3 +91,6 @@
 "sv_coming" = "Va de camino a la calle";
 "sv_close" = "Volver al mapa";
 "sv_gone" = "El duende se ha ido. La vista de la calle se cerrará en breve.";
+"sub_title" = "Suscripción";
+"sub_trial" = "Los tres primeros días son gratis.";
+"sub_active" = "Estás suscrito a Nissen. ¡Gracias!";

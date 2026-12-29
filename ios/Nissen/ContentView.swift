@@ -139,7 +139,7 @@ struct NissenView: View {
             GuideView(onAbout: { showGuide = false; DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { showAbout = true } }) { showGuide = false }
         }
         .sheet(isPresented: $showSettings) {
-            LanguageView()
+            LanguageView(store: store)
         }
         .alert(Text("welcome_title"), isPresented: $showWelcome) {
             Button("welcome_ok") { Settings.welcomed = true; showGuide = true }
